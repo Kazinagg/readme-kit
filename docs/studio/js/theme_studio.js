@@ -33,7 +33,7 @@ async function loadDynamicPresets() {
 
     // 3. Keep active style & theme dropdown in sync
     const selGlobalStyle = document.getElementById("sel-global-style");
-    const activeStyle = selGlobalStyle ? selGlobalStyle.value : "pixel";
+    const activeStyle = (selGlobalStyle && selGlobalStyle.value) ? selGlobalStyle.value : "modern";
     if (typeof selectTopNavStyle === "function") {
       selectTopNavStyle(activeStyle);
     }
@@ -107,7 +107,7 @@ function createThemeStudioModal() {
         align-items: center;
       ">
         <div style="font-family:var(--studio-font-mono); font-weight:700; font-size:12px; color:var(--signal-teal); letter-spacing:0.5px;">
-          THEME STUDIO // PALETTE HARMONIZER & PRESETS
+          README PALETTE CREATOR // HARMONIZER &amp; PRESETS
         </div>
         <button onclick="closeThemeStudio()" style="
           background: transparent;

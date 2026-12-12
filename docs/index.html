@@ -841,6 +841,34 @@
       background: var(--signal-teal);
       color: #000000;
     }
+    .directive-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .directive-header-row .directive-label {
+      margin-bottom: 0;
+    }
+    .directive-textarea {
+      display: none;
+      width: 100%;
+      min-height: 92px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      padding: 10px 12px;
+      resize: vertical;
+      outline: none;
+    }
+    .directive-textarea:focus {
+      border-color: var(--signal-teal);
+    }
 
     /* PROPS TABLE */
     .props-table-wrap {
@@ -1329,11 +1357,21 @@
             </div>
 
             <div class="directive-card">
-              <div class="directive-label" data-i18n="directive_lbl">MARKDOWN DIRECTIVE (TEMPLATES):</div>
-              <div class="directive-code" id="viewer-directive">&lt;!-- readme-kit:header style="pixel" theme="cyberpunk" title="MY-PROJECT" subtitle="SYSTEM SPECIFICATION" spec1="ENGINE: PYTHON STDLIB" spec2="PIPELINE: CAMO IMMUNE" spec3="COMPLIANCE: DUAL THEME" --&gt;</div>
-              <button class="copy-directive-btn" onclick="copySnippet('viewer-directive', this)" data-i18n="directive_copy">Copy Directive</button>
+              <div class="directive-header-row">
+                <div class="directive-label" data-i18n="directive_lbl">MARKDOWN DIRECTIVE (LIVE GENERATED):</div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div class="segmented-control">
+                    <button class="seg-btn active" id="btn-dir-mode-view" onclick="setDirectiveEditMode(false)" data-i18n="dir_mode_view">Preview</button>
+                    <button class="seg-btn" id="btn-dir-mode-text" onclick="setDirectiveEditMode(true)" data-i18n="dir_mode_text">Text Edit</button>
+                  </div>
+                  <button class="copy-directive-btn" style="position:static;" onclick="copyActiveDirective(this)" data-i18n="directive_copy">Copy Directive</button>
+                </div>
+              </div>
+              <div class="directive-code" id="viewer-directive" style="padding-right:0;">&lt;!-- readme-kit:header style="pixel" theme="cyberpunk" title="MY-PROJECT" subtitle="SYSTEM SPECIFICATION" spec1="ENGINE: PYTHON STDLIB" spec2="PIPELINE: CAMO IMMUNE" spec3="COMPLIANCE: DUAL THEME" --&gt;</div>
+              <textarea class="directive-textarea" id="viewer-directive-textarea" spellcheck="false" oninput="onDirectiveTextareaInput()"></textarea>
               <div class="directive-actions">
                 <a id="viewer-studio-link" href="studio/?block=header&style=pixel&theme=cyberpunk&mode=dark" class="directive-studio-link" data-i18n="directive_try_studio">▶ Customize in Online Studio</a>
+                <button class="cli-copy-btn" id="btn-dir-reset" style="display:none;padding:4px 10px;font-size:11px;" onclick="resetDirectiveText()" data-i18n="dir_reset">Reset Text</button>
               </div>
             </div>
 
@@ -1582,6 +1620,9 @@ jobs:
         directive_lbl: "MARKDOWN DIRECTIVE (LIVE GENERATED):",
         directive_copy: "Copy Directive",
         directive_try_studio: "▶ Customize in Online Studio",
+        dir_mode_view: "Preview",
+        dir_mode_text: "Text Edit",
+        dir_reset: "Reset Text",
         props_lbl: "DIRECTIVE PARAMETER REFERENCE:",
         th_param: "Parameter",
         th_type: "Type",
@@ -1693,6 +1734,9 @@ jobs:
         directive_lbl: "ДИРЕКТИВА ДЛЯ MARKDOWN (АВТОСБОРКА):",
         directive_copy: "Скопировать директиву",
         directive_try_studio: "▶ Настроить в Онлайн-студии",
+        dir_mode_view: "Просмотр",
+        dir_mode_text: "Текст",
+        dir_reset: "Сбросить",
         props_lbl: "СПРАВОЧНИК ПАРАМЕТРОВ ДИРЕКТИВЫ:",
         th_param: "Параметр",
         th_type: "Тип",
@@ -2584,6 +2628,57 @@ jobs:
         .replace(/\{modeAttr\}/g, modeAttr);
     }
 
+    let isDirectiveTextMode = false;
+
+    function setDirectiveEditMode(isText) {
+      isDirectiveTextMode = !!isText;
+      const codeEl = document.getElementById('viewer-directive');
+      const areaEl = document.getElementById('viewer-directive-textarea');
+      const btnView = document.getElementById('btn-dir-mode-view');
+      const btnText = document.getElementById('btn-dir-mode-text');
+      const btnReset = document.getElementById('btn-dir-reset');
+      if (btnView) btnView.classList.toggle('active', !isDirectiveTextMode);
+      if (btnText) btnText.classList.toggle('active', isDirectiveTextMode);
+      if (isDirectiveTextMode) {
+        if (areaEl && codeEl) areaEl.value = codeEl.innerText;
+        if (codeEl) codeEl.style.display = 'none';
+        if (areaEl) areaEl.style.display = 'block';
+        if (btnReset) btnReset.style.display = 'inline-flex';
+      } else {
+        if (areaEl && codeEl && areaEl.value.trim()) codeEl.innerText = areaEl.value;
+        if (codeEl) codeEl.style.display = 'block';
+        if (areaEl) areaEl.style.display = 'none';
+        if (btnReset) btnReset.style.display = 'none';
+      }
+    }
+
+    function onDirectiveTextareaInput() {
+      const codeEl = document.getElementById('viewer-directive');
+      const areaEl = document.getElementById('viewer-directive-textarea');
+      if (codeEl && areaEl) codeEl.innerText = areaEl.value;
+    }
+
+    function resetDirectiveText() {
+      const data = CATALOG[currentComponentKey];
+      if (!data) return;
+      const fresh = buildDynamicDirective(data, currentViewerTheme, currentViewerMode);
+      const codeEl = document.getElementById('viewer-directive');
+      const areaEl = document.getElementById('viewer-directive-textarea');
+      if (codeEl) codeEl.innerText = fresh;
+      if (areaEl) areaEl.value = fresh;
+    }
+
+    function copyActiveDirective(btn) {
+      const areaEl = document.getElementById('viewer-directive-textarea');
+      const codeEl = document.getElementById('viewer-directive');
+      const text = isDirectiveTextMode && areaEl ? areaEl.value : (codeEl ? codeEl.innerText : '');
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = currentLang === 'ru' ? 'Скопировано' : 'Copied';
+        setTimeout(() => btn.innerText = orig, 1800);
+      });
+    }
+
     function updateViewerDisplay() {
       const data = CATALOG[currentComponentKey];
       if (!data) return;
@@ -2591,9 +2686,14 @@ jobs:
       document.getElementById('viewer-img').src = src;
 
       // Update live directive string & Online Studio deep-link
+      const generatedDirective = buildDynamicDirective(data, currentViewerTheme, currentViewerMode);
       const directiveEl = document.getElementById('viewer-directive');
       if (directiveEl) {
-        directiveEl.innerText = buildDynamicDirective(data, currentViewerTheme, currentViewerMode);
+        directiveEl.innerText = generatedDirective;
+      }
+      const areaEl = document.getElementById('viewer-directive-textarea');
+      if (areaEl) {
+        areaEl.value = generatedDirective;
       }
       const studioLink = document.getElementById('viewer-studio-link');
       if (studioLink) {

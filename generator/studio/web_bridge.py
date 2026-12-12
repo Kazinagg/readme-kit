@@ -70,29 +70,29 @@ class _MemoryResponseHandler:
         }
 
 
-DEFAULT_PLAYGROUND_TEMPLATE = """<!-- readme-kit:header style="pixel" theme="cyberpunk" title="MY-AWESOME-PROJECT" subtitle="Deterministic SVG Instrumentation & Zero-Dep Toolkit" tag="[V5.2]" spec1="RUNTIME: PYTHON STDLIB" spec2="THEMES: PIXEL / MODERN / SKETCH" spec3="CACHE: CAMO IMMUNE" -->
+DEFAULT_PLAYGROUND_TEMPLATE = """<!-- readme-kit:header style="modern" theme="modern-clean" title="MY-AWESOME-PROJECT" subtitle="Deterministic SVG Instrumentation & Zero-Dep Toolkit" tag="[V5.2]" spec1="RUNTIME: PYTHON STDLIB" spec2="THEMES: MODERN / PIXEL / SKETCH" spec3="CACHE: CAMO IMMUNE" -->
 
-<!-- readme-kit:metrics style="pixel" theme="cyberpunk" items="BUILD: PASSING | LATENCY: <40ms | DEPS: ZERO | MODES: DARK + LIGHT" -->
+<!-- readme-kit:metrics style="modern" theme="modern-clean" items="BUILD: PASSING | LATENCY: <40ms | DEPS: ZERO | MODES: DARK + LIGHT" -->
 
-<!-- readme-kit:window style="pixel" theme="cyberpunk" title="CORE // QUICKSTART" tag="[PLAYGROUND]" -->
+<!-- readme-kit:window style="modern" theme="modern-clean" title="CORE // QUICKSTART" tag="[PLAYGROUND]" -->
 
 Welcome to **ReadmeKit Online Studio** running 100% locally in your browser via **Python WebAssembly (Pyodide)**!
 
 - Click any block above or below to customize its text, geometry, and colors.
-- Drag new blocks from the **Catalog** on the left or switch between **Pixel / Modern / Sketch** in the toolbar.
+- Switch to the **TEXT** tab at any time to edit raw Markdown and directives directly.
 - Use **Export ZIP** in the top bar to download your compiled `README.md`, template, and all standalone SVGs.
 
 <!-- /readme-kit:window -->
 
-<!-- readme-kit:callout style="pixel" theme="cyberpunk" type="tip" title="PRO TIP: LIVE THEME SWITCHING" subtitle="Use STYLE, THEME, and COLOR controls above, then click SOFT APPLY or FORCE ALL." -->
+<!-- readme-kit:callout style="modern" theme="modern-clean" type="tip" title="PRO TIP: LIVE THEME SWITCHING" subtitle="Use STYLE, THEME, and COLOR controls above, then click SOFT APPLY or FORCE ALL." -->
 
-<!-- readme-kit:timeline style="pixel" theme="cyberpunk" -->
+<!-- readme-kit:timeline style="modern" theme="modern-clean" -->
 - title="PHASE 1: DESIGN" date="2026-Q1" status="COMPLETED" desc="Define components and adaptive dark/light tokens"
 - title="PHASE 2: BUILD" date="2026-Q2" status="ACTIVE" desc="Compile markdown templates into deterministic SVGs"
 - title="PHASE 3: SHIP" date="2026-Q3" status="PLANNED" desc="Publish README with GitHub Actions auto-sync"
 <!-- /readme-kit:timeline -->
 
-<!-- readme-kit:footer style="pixel" theme="cyberpunk" status="SESSION NOMINAL // WEB ASSEMBLY ENGINE" nav="RETURN TO TOP" sub="BUILT WITH READMEKIT v5.2.0" -->
+<!-- readme-kit:footer style="modern" theme="modern-clean" status="SESSION NOMINAL // WEB ASSEMBLY ENGINE" nav="RETURN TO TOP" sub="BUILT WITH READMEKIT v5.2.0" -->
 """
 
 

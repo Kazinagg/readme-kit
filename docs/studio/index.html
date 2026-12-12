@@ -49,7 +49,7 @@
     <!-- CENTER NAV ACTIONS -->
     <div class="site-nav-group">
       <button class="nav-btn btn-cyan" id="btn-toggle-catalog" onclick="toggleCatalogSidebar()" title="Toggle Component Catalog"><svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" style="vertical-align:-1px;margin-right:4px;"><path d="M1.5 2.5A.5.5 0 0 1 2 2h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5v-2zM2 1a1.5 1.5 0 0 0-1.5 1.5v2A1.5 1.5 0 0 0 2 6h12a1.5 1.5 0 0 0 1.5-1.5v-2A1.5 1.5 0 0 0 14 1H2zm-.5 7.5A.5.5 0 0 1 2 8h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5v-2zM2 7a1.5 1.5 0 0 0-1.5 1.5v2A1.5 1.5 0 0 0 2 12h12a1.5 1.5 0 0 0 1.5-1.5v-2A1.5 1.5 0 0 0 14 7H2zm-1.5 6.5a.5.5 0 0 1 .5-.5h12a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5v-1z"/></svg>Catalog</button>
-      <button class="nav-btn btn-purple" id="btn-theme-studio" onclick="openThemeStudio()" title="Theme Creator & Harmonizer">Theme Studio</button>
+      <button class="nav-btn btn-purple" id="btn-studio-appearance" onclick="openStudioAppearanceModal()" title="Customize Studio UI style (Modern / Pixel / Sketch) and accent — does not modify your README">Studio Theme</button>
       <button class="nav-btn btn-green" id="btn-git-push" onclick="pushReadmeToGit()" title="Safely stage only README and assets and push to git"><svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" style="vertical-align:-1px;margin-right:4px;"><path d="M1 2.75C1 1.784 1.784 1 2.75 1h10.5c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 13.25 15H2.75A1.75 1.75 0 0 1 1 13.25Zm7.75 2.5a.75.75 0 0 0-1.5 0v3.44l-1.22-1.22a.75.75 0 0 0-1.06 1.06l2.5 2.5a.75.75 0 0 0 1.06 0l2.5-2.5a.75.75 0 1 0-1.06-1.06L8.75 8.69Z"/></svg>Push to Git</button>
       <button class="nav-btn btn-green" id="btn-export-zip" style="display:none;" onclick="exportProjectZip()" title="Download compiled README.md, template, and all generated SVGs as ZIP">Export ZIP</button>
       <button class="nav-btn btn-cyan" id="btn-export-md" style="display:none;" onclick="exportCompiledMarkdown()" title="Download compiled README.md">Download MD</button>
@@ -127,6 +127,7 @@
           <div class="mode-switch-group">
             <button class="mode-tab active" id="tab-mode-edit" onclick="setStudioMode('edit')" title="Edit Mode: click-to-edit blocks, drag & drop, add block dividers"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25a1.75 1.75 0 0 1 .445-.758l8.61-8.61Zm1.414 1.06a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354l-1.086-1.086ZM11.189 6.25 9.75 4.81 3.292 11.268a.25.25 0 0 0-.063.108l-.547 1.912 1.912-.547a.25.25 0 0 0 .108-.063L11.189 6.25Z"/></svg>EDIT</button>
             <button class="mode-tab" id="tab-mode-view" onclick="setStudioMode('view')" title="View Mode: authentic GitHub render with inline chips"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M8 2c1.981 0 3.67.992 4.933 2.078 1.27 1.091 2.187 2.345 2.637 3.023a1.62 1.62 0 0 1 0 1.798c-.45.678-1.367 1.932-2.637 3.023C11.67 13.008 9.981 14 8 14c-1.981 0-3.67-.992-4.933-2.078C1.797 10.83.88 9.577.43 8.899a1.62 1.62 0 0 1 0-1.798c.45-.678 1.367-1.932 2.637-3.023C4.33 2.992 6.019 2 8 2ZM1.679 8c.373.534 1.144 1.554 2.21 2.47C4.945 11.379 6.37 12.25 8 12.25c1.63 0 3.055-.871 4.111-1.78 1.066-.916 1.837-1.936 2.21-2.47-.373-.534-1.144-1.554-2.21-2.47C10.945 4.621 9.52 3.75 8 3.75c-1.63 0-3.055.871-4.111 1.78C2.823 6.446 2.052 7.466 1.679 8ZM8 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 1.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>VIEW</button>
+            <button class="mode-tab" id="tab-mode-text" onclick="setStudioMode('text')" title="Text Mode: edit raw Markdown &amp; directives directly"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M4.72 3.22a.75.75 0 0 1 1.06 1.06L2.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06L.47 8.53a.75.75 0 0 1 0-1.06l4.25-4.25Zm6.56 0a.75.75 0 1 0-1.06 1.06L13.94 8l-3.72 3.72a.75.75 0 1 0 1.06 1.06l4.25-4.25a.75.75 0 0 0 0-1.06l-4.25-4.25Z"/></svg>TEXT</button>
           </div>
 
           <div class="preview-config-group">
@@ -143,8 +144,8 @@
           <div class="preview-config-group">
             <span class="preview-config-label">STYLE:</span>
             <div class="segmented-control style-switch-group">
-              <button class="seg-btn active" id="btn-top-style-pixel" onclick="selectTopNavStyle('pixel')">Pixel</button>
-              <button class="seg-btn" id="btn-top-style-modern" onclick="selectTopNavStyle('modern')">Modern</button>
+              <button class="seg-btn" id="btn-top-style-pixel" onclick="selectTopNavStyle('pixel')">Pixel</button>
+              <button class="seg-btn active" id="btn-top-style-modern" onclick="selectTopNavStyle('modern')">Modern</button>
               <button class="seg-btn" id="btn-top-style-sketch" onclick="selectTopNavStyle('sketch')">Sketch</button>
             </div>
           </div>
@@ -189,6 +190,7 @@
             <input type="color" id="picker-global-tertiary" value="#ff0055" oninput="syncGlobalColor('tertiary', 'picker')" style="width:24px;height:24px;border:none;cursor:pointer;">
             <input type="text" id="inp-global-tertiary" value="#ff0055" oninput="syncGlobalColor('tertiary', 'text')" style="width:72px;font-family:var(--studio-font-mono);font-size:11px;" class="nav-select">
           </div>
+          <button class="nav-btn" id="btn-theme-studio" onclick="openThemeStudio()" title="Create &amp; harmonize custom color presets for your README">README Palette Creator</button>
           <div style="display:none;">
             <!-- Hidden backward-compatibility elements for legacy scripts -->
             <select id="sel-global-style"></select>
@@ -219,6 +221,17 @@
         <article class="markdown-body entry-content" id="readme-preview-content" data-color-mode="dark">
           <!-- Compiled README HTML Injected Here -->
         </article>
+        <div class="readme-text-editor-wrap" id="readme-text-editor-wrap">
+          <div class="readme-text-editor-toolbar">
+            <span>RAW MARKDOWN TEMPLATE // <strong id="text-editor-status">SYNCED</strong></span>
+            <div class="readme-text-editor-actions">
+              <button class="nav-btn btn-save" onclick="applyFullTextEditorChanges(true)" title="Apply raw Markdown edits and recompile preview (Ctrl+S)">Apply &amp; Preview</button>
+              <button class="nav-btn" onclick="copyFullTemplateMarkdown()" title="Copy raw Markdown template">Copy MD</button>
+              <button class="nav-btn" onclick="discardFullTextEditorChanges()" title="Reset textarea to current saved template">Discard</button>
+            </div>
+          </div>
+          <textarea id="txt-full-template" class="readme-text-editor-area" spellcheck="false" oninput="onFullTextEditorInput()" placeholder="Write Markdown and <!-- readme-kit:... --> directives directly..."></textarea>
+        </div>
       </div>
     </main>
 

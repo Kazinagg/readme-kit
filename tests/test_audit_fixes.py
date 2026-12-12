@@ -183,10 +183,23 @@ class TestDocsAndWebStudioIntegrity(unittest.TestCase):
         for rel in ("index.html", "pyodide-worker.js", "css/studio.css", "js/pyodide-transport.js", "js/transport.js", "js/app.js", "readmekit-core.zip"):
             self.assertTrue(os.path.isfile(os.path.join(studio_dir, rel)), f"Missing docs/studio/{rel}")
 
+        with open(os.path.join(studio_dir, "css", "studio.css"), "r", encoding="utf-8") as f:
+            css = f.read()
+        self.assertIn(".preview-pane.light-theme article.markdown-body table tr", css)
+        self.assertIn('html[data-studio-style="modern"]', css)
+
+        with open(os.path.join(studio_dir, "index.html"), "r", encoding="utf-8") as f:
+            html = f.read()
+        self.assertIn('id="tab-mode-text"', html)
+        self.assertIn('id="txt-full-template"', html)
+        self.assertIn('onclick="openStudioAppearanceModal()"', html)
+
         with zipfile.ZipFile(os.path.join(studio_dir, "readmekit-core.zip"), "r") as zf:
             names = set(zf.namelist())
             self.assertIn("generator/studio/web_bridge.py", names)
             self.assertIn("generator/presets/synthwave.json", names)
+            wb_src = zf.read("generator/studio/web_bridge.py").decode("utf-8")
+            self.assertIn('style="modern" theme="modern-clean"', wb_src)
 
 
 if __name__ == "__main__":

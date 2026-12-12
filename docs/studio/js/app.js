@@ -10,6 +10,8 @@
     let isParsingRaw = false;
     let activePreviewTheme = 'dark';
     let initialTemplateSnapshot = null;
+    let currentTemplateRawContent = "";
+    let textEditorDirty = false;
     let currentTemplateIsStarter = false;
     let lastRenderedSvgText = "";
 
@@ -76,8 +78,10 @@
       }
     }
 
-    // --- Global Studio Theme Controller (Auto / Dark / Light) ---
+    // --- Global Studio Theme & Appearance Controller (Strictly Studio UI ONLY — never touches README) ---
     let currentStudioThemeMode = "dark";
+    let currentStudioUiStyle = "modern";
+    let currentStudioUiAccent = "";
     const studioSystemThemeMedia = window.matchMedia("(prefers-color-scheme: light)");
 
     function applyStudioTheme(isLight) {
@@ -88,10 +92,120 @@
       }
     }
 
+    function applyStudioUiStyle(styleName) {
+      const valid = ["modern", "pixel", "sketch"];
+      const st = valid.includes(styleName) ? styleName : "modern";
+      currentStudioUiStyle = st;
+      document.documentElement.setAttribute("data-studio-style", st);
+      try { localStorage.setItem("prk_studio_ui_style", st); } catch (_) {}
+      ["modern", "pixel", "sketch"].forEach(k => {
+        const btn = document.getElementById(`sa-style-${k}`);
+        if (btn) btn.classList.toggle("active", k === st);
+      });
+    }
+
+    function applyStudioUiAccent(hex) {
+      const clean = (hex || "").trim();
+      currentStudioUiAccent = clean;
+      if (/^#[0-9A-Fa-f]{6}$/.test(clean)) {
+        document.documentElement.style.setProperty("--studio-accent", clean);
+        try { localStorage.setItem("prk_studio_ui_accent", clean); } catch (_) {}
+      } else {
+        document.documentElement.style.removeProperty("--studio-accent");
+        try { localStorage.removeItem("prk_studio_ui_accent"); } catch (_) {}
+      }
+    }
+
+    function openStudioAppearanceModal() {
+      let modal = document.getElementById("studio-appearance-modal");
+      if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "studio-appearance-modal";
+        modal.style.cssText = `
+          display: none; position: fixed; inset: 0; z-index: 9999;
+          background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(6px);
+          align-items: center; justify-content: center; padding: 20px;
+        `;
+        modal.innerHTML = `
+          <div style="
+            background: var(--studio-elevated); border: 1px solid var(--studio-panel-border);
+            border-radius: 10px; width: 100%; max-width: 480px; overflow: hidden;
+            box-shadow: 0 20px 48px rgba(0,0,0,0.35); color: var(--studio-text);
+            font-family: var(--studio-font-sans);
+          ">
+            <div style="
+              background: var(--studio-surface); border-bottom: 1px solid var(--studio-panel-border);
+              padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
+            ">
+              <strong style="font-size:13px;">Studio UI Theme (Chrome Only)</strong>
+              <button class="nav-btn" onclick="closeStudioAppearanceModal()">Close</button>
+            </div>
+            <div style="padding: 18px; display: flex; flex-direction: column; gap: 16px;">
+              <p style="font-size: 12px; color: var(--studio-text-secondary); margin: 0;">
+                Changes only the Studio interface appearance. Your README template and blocks are never modified.
+              </p>
+              <div>
+                <div style="font-size: 11px; font-weight: 600; color: var(--studio-text-muted); margin-bottom: 8px; font-family: var(--studio-font-mono);">STUDIO VISUAL SKIN</div>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                  <button class="nav-btn" id="sa-style-modern" style="justify-content:center;padding:8px;" onclick="applyStudioUiStyle('modern')">Modern (Default)</button>
+                  <button class="nav-btn" id="sa-style-pixel" style="justify-content:center;padding:8px;" onclick="applyStudioUiStyle('pixel')">Pixel HUD</button>
+                  <button class="nav-btn" id="sa-style-sketch" style="justify-content:center;padding:8px;" onclick="applyStudioUiStyle('sketch')">Sketch Paper</button>
+                </div>
+              </div>
+              <div>
+                <div style="font-size: 11px; font-weight: 600; color: var(--studio-text-muted); margin-bottom: 8px; font-family: var(--studio-font-mono);">STUDIO COLOR MODE</div>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                  <button class="nav-btn" id="sa-mode-auto" style="justify-content:center;padding:7px;" onclick="setStudioTheme('auto'); syncStudioAppearanceModal();">Auto (OS)</button>
+                  <button class="nav-btn" id="sa-mode-dark" style="justify-content:center;padding:7px;" onclick="setStudioTheme('dark'); syncStudioAppearanceModal();">Dark</button>
+                  <button class="nav-btn" id="sa-mode-light" style="justify-content:center;padding:7px;" onclick="setStudioTheme('light'); syncStudioAppearanceModal();">Light</button>
+                </div>
+              </div>
+              <div>
+                <div style="font-size: 11px; font-weight: 600; color: var(--studio-text-muted); margin-bottom: 8px; font-family: var(--studio-font-mono);">STUDIO ACCENT COLOR</div>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <button class="nav-btn" style="padding:4px 8px;" onclick="applyStudioUiAccent('#3b82f6'); syncStudioAppearanceModal();">Blue</button>
+                  <button class="nav-btn" style="padding:4px 8px;" onclick="applyStudioUiAccent('#0d9488'); syncStudioAppearanceModal();">Teal</button>
+                  <button class="nav-btn" style="padding:4px 8px;" onclick="applyStudioUiAccent('#6366f1'); syncStudioAppearanceModal();">Indigo</button>
+                  <button class="nav-btn" style="padding:4px 8px;" onclick="applyStudioUiAccent('#64748b'); syncStudioAppearanceModal();">Slate</button>
+                  <input type="color" id="sa-accent-picker" value="#3b82f6" oninput="applyStudioUiAccent(this.value)" style="width:30px;height:26px;border:none;cursor:pointer;background:transparent;">
+                  <button class="nav-btn" style="margin-left:auto;" onclick="applyStudioUiStyle('modern'); applyStudioUiAccent(''); syncStudioAppearanceModal();">Reset</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeStudioAppearanceModal();
+        });
+        document.body.appendChild(modal);
+      }
+      modal.style.display = "flex";
+      syncStudioAppearanceModal();
+    }
+
+    function syncStudioAppearanceModal() {
+      ["modern", "pixel", "sketch"].forEach(k => {
+        const btn = document.getElementById(`sa-style-${k}`);
+        if (btn) btn.classList.toggle("active-btn", k === currentStudioUiStyle);
+      });
+      ["auto", "dark", "light"].forEach(m => {
+        const btn = document.getElementById(`sa-mode-${m}`);
+        if (btn) btn.classList.toggle("active-btn", m === currentStudioThemeMode);
+      });
+      const picker = document.getElementById("sa-accent-picker");
+      if (picker && /^#[0-9A-Fa-f]{6}$/.test(currentStudioUiAccent)) {
+        picker.value = currentStudioUiAccent;
+      }
+    }
+
+    function closeStudioAppearanceModal() {
+      const modal = document.getElementById("studio-appearance-modal");
+      if (modal) modal.style.display = "none";
+    }
+
     function handleStudioSystemThemeChange(e) {
       if (currentStudioThemeMode === "auto") {
         applyStudioTheme(e.matches);
-        switchPreviewTheme(e.matches ? "light" : "dark");
       }
     }
     if (studioSystemThemeMedia.addEventListener) {
@@ -113,11 +227,6 @@
 
       const isLight = (mode === "auto") ? studioSystemThemeMedia.matches : (mode === "light");
       applyStudioTheme(isLight);
-      if (activePreviewTheme === "sync") {
-        switchPreviewTheme("sync");
-      } else {
-        updateCatalogPreviews(true);
-      }
     }
 
     function switchPreviewTheme(theme) {
@@ -192,31 +301,50 @@
       updateCatalogPreviews(true);
     }
 
-    // --- View Mode vs Edit Mode Logic ---
+    // --- View Mode vs Edit Mode vs Text (Raw Markdown) Mode Logic ---
     let currentStudioMode = "edit";
     let cachedEditHtml = "";
     let cachedViewHtml = "";
 
-    function setStudioMode(mode) {
+    async function setStudioMode(mode) {
+      const prevMode = currentStudioMode;
+      if (prevMode === "text" && mode !== "text" && textEditorDirty) {
+        await applyFullTextEditorChanges(false);
+      }
       currentStudioMode = mode;
       try { localStorage.setItem("pk_studio_mode", mode); } catch (_) {}
       const editTab = document.getElementById("tab-mode-edit");
       const viewTab = document.getElementById("tab-mode-view");
+      const textTab = document.getElementById("tab-mode-text");
       const previewArea = document.getElementById("readme-preview-content");
+      const textWrap = document.getElementById("readme-text-editor-wrap");
+      const textArea = document.getElementById("txt-full-template");
 
-      if (mode === "view") {
-        if (editTab) editTab.classList.remove("active");
-        if (viewTab) viewTab.classList.add("active");
+      if (editTab) editTab.classList.toggle("active", mode === "edit");
+      if (viewTab) viewTab.classList.toggle("active", mode === "view");
+      if (textTab) textTab.classList.toggle("active", mode === "text");
+
+      if (mode === "text") {
+        if (previewArea) previewArea.style.display = "none";
+        if (textWrap) textWrap.style.display = "flex";
+        if (textArea && !textEditorDirty) {
+          textArea.value = currentTemplateRawContent || "";
+        }
+        const statusEl = document.getElementById("text-editor-status");
+        if (statusEl) statusEl.innerText = textEditorDirty ? "UNSAVED EDITS" : "SYNCED";
+      } else if (mode === "view") {
+        if (textWrap) textWrap.style.display = "none";
         if (previewArea) {
+          previewArea.style.display = "";
           previewArea.classList.add("view-mode");
           if (cachedViewHtml) {
             previewArea.innerHTML = cachedViewHtml;
           }
         }
       } else {
-        if (editTab) editTab.classList.add("active");
-        if (viewTab) viewTab.classList.remove("active");
+        if (textWrap) textWrap.style.display = "none";
         if (previewArea) {
+          previewArea.style.display = "";
           previewArea.classList.remove("view-mode");
           if (cachedEditHtml) {
             previewArea.innerHTML = cachedEditHtml;
@@ -226,6 +354,59 @@
           }
         }
       }
+    }
+
+    function onFullTextEditorInput() {
+      textEditorDirty = true;
+      const statusEl = document.getElementById("text-editor-status");
+      if (statusEl) statusEl.innerText = "MODIFIED (CTRL+S TO APPLY)";
+    }
+
+    async function applyFullTextEditorChanges(switchToPreview = false) {
+      const textArea = document.getElementById("txt-full-template");
+      if (!textArea) return;
+      const updated = textArea.value;
+      try {
+        const resp = await window.studioFetch("/api/template/restore", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ content: updated })
+        });
+        if (resp.ok) {
+          currentTemplateRawContent = updated;
+          textEditorDirty = false;
+          const statusEl = document.getElementById("text-editor-status");
+          if (statusEl) statusEl.innerText = "SYNCED";
+          markDraftDirty();
+          flashNotification("[OK] MARKDOWN UPDATED & RECOMPILED", "var(--studio-green)");
+          await loadTemplateBlocks(currentEditingBlockId);
+          await loadCompiledPreview();
+          if (switchToPreview) {
+            await setStudioMode("edit");
+          }
+        } else {
+          alert("Failed to apply Markdown changes: " + await resp.text());
+        }
+      } catch (err) {
+        alert("Error applying Markdown: " + err);
+      }
+    }
+
+    function copyFullTemplateMarkdown() {
+      const textArea = document.getElementById("txt-full-template");
+      const content = textArea ? textArea.value : (currentTemplateRawContent || "");
+      navigator.clipboard.writeText(content).then(() => {
+        flashNotification("[OK] RAW MARKDOWN COPIED", "var(--studio-cyan)");
+      });
+    }
+
+    function discardFullTextEditorChanges() {
+      const textArea = document.getElementById("txt-full-template");
+      if (textArea) textArea.value = currentTemplateRawContent || "";
+      textEditorDirty = false;
+      const statusEl = document.getElementById("text-editor-status");
+      if (statusEl) statusEl.innerText = "SYNCED";
+      flashNotification("[OK] TEXT EDITS DISCARDED", "var(--studio-amber)");
     }
 
     // --- 3-Tier Architecture: Style (3) -> Theme (5) -> Color Preset ---
@@ -850,8 +1031,15 @@
         if (resp.ok) {
           const data = await resp.json();
           templateBlocks = data.blocks || [];
-          if (typeof data.raw_content === "string" && (initialTemplateSnapshot === null || resetSnapshot)) {
-            initialTemplateSnapshot = data.raw_content;
+          if (typeof data.raw_content === "string") {
+            currentTemplateRawContent = data.raw_content;
+            if (initialTemplateSnapshot === null || resetSnapshot) {
+              initialTemplateSnapshot = data.raw_content;
+            }
+            const textArea = document.getElementById("txt-full-template");
+            if (textArea && !textEditorDirty) {
+              textArea.value = data.raw_content;
+            }
           }
           if (typeof data.is_starter === "boolean") {
             updateStarterBanner(data.is_starter);
@@ -2460,7 +2648,9 @@
     document.addEventListener("keydown", function(e) {
       if ((e.ctrlKey || e.metaKey) && e.key === "s") {
         e.preventDefault();
-        if (editorMode === "edit") {
+        if (currentStudioMode === "text") {
+          applyFullTextEditorChanges(false);
+        } else if (editorMode === "edit") {
           saveExistingBlockChanges();
         } else {
           executeInsertBlock();
@@ -2534,16 +2724,22 @@
     window.addEventListener("DOMContentLoaded", async () => {
       configureTransportUI();
       try {
+        const savedStudioUiStyle = localStorage.getItem("prk_studio_ui_style") || "modern";
+        applyStudioUiStyle(savedStudioUiStyle);
+        const savedStudioUiAccent = localStorage.getItem("prk_studio_ui_accent") || "";
+        applyStudioUiAccent(savedStudioUiAccent);
         const savedMode = localStorage.getItem("pk_studio_mode");
-        if (savedMode === "view") {
-          setStudioMode("view");
+        if (savedMode === "view" || savedMode === "text") {
+          setStudioMode(savedMode);
         }
         const savedTheme = localStorage.getItem("pk_preview_theme") || "dark";
         switchPreviewTheme(savedTheme);
         const savedStudioTheme = localStorage.getItem("prk_studio_theme") || "dark";
         setStudioTheme(savedStudioTheme);
-      } catch (_) {}
-      selectTopNavStyle("pixel");
+      } catch (_) {
+        applyStudioUiStyle("modern");
+      }
+      selectTopNavStyle("modern");
       onBlockStyleChange();
       if (window.STUDIO_TRANSPORT && window.STUDIO_TRANSPORT.readyPromise) {
         try { await window.STUDIO_TRANSPORT.readyPromise; } catch (_) {}
