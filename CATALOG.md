@@ -201,7 +201,7 @@
 
 ### 6.1 Cyberpunk Terminal
 <details open>
-<summary><kbd>▶ HUD.TERMINAL // DEPLOY.SYS</kbd> <b>[ НАЖМИТЕ ДЛЯ СВОРАЧИВАНИЯ / РАЗВОРАЧИВАНИЯ ]</b> <code>[STATE: EXPANDED]</code></summary>
+<summary><kbd>▶ HUD.TERMINAL // DEPLOY.SYS</kbd> <b>[ CLICK TO EXPAND / COLLAPSE ]</b> <code>[STATE: EXPANDED]</code></summary>
 
 <br/>
 
@@ -229,7 +229,7 @@ python -m generator.cli --help
 
 ### 6.2 Minimal Terminal (Свернутый по умолчанию)
 <details >
-<summary><kbd>▶ MINIMAL.TERMINAL // KERNEL</kbd> <b>[ НАЖМИТЕ ДЛЯ СВОРАЧИВАНИЯ / РАЗВОРАЧИВАНИЯ ]</b> <code>[CLICK TO EXPAND]</code></summary>
+<summary><kbd>▶ MINIMAL.TERMINAL // KERNEL</kbd> <b>[ CLICK TO EXPAND / COLLAPSE ]</b> <code>[CLICK TO EXPAND]</code></summary>
 
 <br/>
 

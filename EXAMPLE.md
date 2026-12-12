@@ -114,7 +114,7 @@ neo-kernel init --profile=cyberpunk
 
 <!-- 10. ИНТЕРАКТИВНЫЙ ДРОУЭР / ТЕРМИНАЛ (DETAILS / SUMMARY) -->
 <details open>
-<summary><kbd>▶ SYSTEM.CONFIG.YAML</kbd> <b>[ НАЖМИТЕ ДЛЯ СВОРАЧИВАНИЯ / РАЗВОРАЧИВАНИЯ ]</b> <code>[STATE: EXPANDED]</code></summary>
+<summary><kbd>▶ SYSTEM.CONFIG.YAML</kbd> <b>[ CLICK TO EXPAND / COLLAPSE ]</b> <code>[STATE: EXPANDED]</code></summary>
 
 <br/>
 
