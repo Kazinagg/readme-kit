@@ -9,6 +9,9 @@
     let targetInsertAfterId = -1;
     let isParsingRaw = false;
     let activePreviewTheme = 'dark';
+    let initialTemplateSnapshot = null;
+    let currentTemplateIsStarter = false;
+    let lastRenderedSvgText = "";
 
     const PRESET_COLORS = {
       cyberpunk:        { primary: "#00c8d7", accent: "#a855f7", tertiary: "#ff0055" },
@@ -505,14 +508,18 @@
       const activeStyleBtn = document.querySelector(".style-switch-group .seg-btn.active");
       const gStyle = activeStyleBtn ? (activeStyleBtn.id.replace("btn-top-style-", "") || "pixel") : (document.getElementById("sel-global-style") ? document.getElementById("sel-global-style").value : "pixel");
       const gTheme = document.getElementById("top-nav-theme-select") ? document.getElementById("top-nav-theme-select").value : (document.getElementById("sel-global-theme") ? document.getElementById("sel-global-theme").value : "cyberpunk");
-      const gPreset = document.getElementById("top-nav-preset-select") ? document.getElementById("top-nav-preset-select").value : (document.getElementById("sel-global-preset") ? document.getElementById("sel-global-preset").value : "cyberpunk");
+      const selGlobalPreset = document.getElementById("sel-global-preset");
+      const topNavPreset = document.getElementById("top-nav-preset-select");
+      const gPreset = (selGlobalPreset && selGlobalPreset.value === "custom")
+        ? "custom"
+        : (topNavPreset ? topNavPreset.value : (selGlobalPreset ? selGlobalPreset.value : "cyberpunk"));
       const gMode = document.getElementById("sel-global-mode") ? document.getElementById("sel-global-mode").value : "auto";
       const gPrim = document.getElementById("inp-global-primary").value.trim();
       const gAcc = document.getElementById("inp-global-accent").value.trim();
       const gTert = document.getElementById("inp-global-tertiary") ? document.getElementById("inp-global-tertiary").value.trim() : "";
 
       try {
-        const resp = await fetch("/api/template/apply_global_theme", {
+        const resp = await window.studioFetch("/api/template/apply_global_theme", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -529,6 +536,7 @@
         if (resp.ok) {
           const msg = force ? "[OK] FORCE OVERRIDE APPLIED TO ALL BLOCKS" : "[OK] SOFT APPLY COMPLETED (ACCENTS PRESERVED)";
           flashNotification(msg, "var(--studio-green)");
+          markDraftDirty();
           await loadTemplateBlocks(currentEditingBlockId);
           await loadCompiledPreview();
         } else {
@@ -836,12 +844,18 @@
       }
     }
 
-    async function loadTemplateBlocks(preferredId = null) {
+    async function loadTemplateBlocks(preferredId = null, resetSnapshot = false) {
       try {
-        const resp = await fetch("/api/template/blocks");
+        const resp = await window.studioFetch("/api/template/blocks");
         if (resp.ok) {
           const data = await resp.json();
           templateBlocks = data.blocks || [];
+          if (typeof data.raw_content === "string" && (initialTemplateSnapshot === null || resetSnapshot)) {
+            initialTemplateSnapshot = data.raw_content;
+          }
+          if (typeof data.is_starter === "boolean") {
+            updateStarterBanner(data.is_starter);
+          }
           const sel = document.getElementById("sel-existing-block");
           sel.innerHTML = "";
 
@@ -1069,10 +1083,29 @@
       document.getElementById("inp-footer-sub").value = attrs.sub || attrs.subtitle || "";
 
       // 15. Social
-      document.getElementById("inp-social-title").value = attrs.title || "PIXEL README KIT";
+      document.getElementById("inp-social-title").value = attrs.title || "READMEKIT";
       document.getElementById("inp-social-sub").value = attrs.subtitle || "";
-      document.getElementById("inp-social-repo").value = attrs.repo || "Kazinagg/pixel-readme-kit";
+      document.getElementById("inp-social-repo").value = attrs.repo || "Kazinagg/readme-kit";
       document.getElementById("inp-social-tags").value = attrs.tags || attrs.tag || "PYTHON,SVG";
+
+      // 16. Starchart
+      document.getElementById("inp-starchart-repo").value = attrs.repo || "Kazinagg/readme-kit";
+      document.getElementById("inp-starchart-title").value = attrs.title || "STAR GROWTH TRAJECTORY";
+      document.getElementById("inp-starchart-points").value = attrs.points || "15,65,190,480,950,1650";
+      document.getElementById("inp-starchart-current").value = attrs.current || "1,650";
+      document.getElementById("inp-starchart-delta").value = attrs.delta || "+78% past 6m";
+      document.getElementById("inp-starchart-period").value = attrs.period || "6M";
+      document.getElementById("chk-starchart-autofetch").checked = (attrs.auto_fetch === "true" || attrs.auto_fetch === "1");
+
+      // 17. Profile
+      document.getElementById("inp-profile-name").value = attrs.name || "ALEX DEVELOPER";
+      document.getElementById("inp-profile-role").value = attrs.role || "FULLSTACK & SYSTEMS ARCHITECT";
+      document.getElementById("inp-profile-bio").value = attrs.bio || "Building high-performance runtimes and resilient developer tooling.";
+      document.getElementById("inp-profile-status").value = attrs.status || "AVAILABLE FOR HIRE";
+      document.getElementById("inp-profile-location").value = attrs.location || "REMOTE // UTC+3";
+      document.getElementById("inp-profile-badge").value = attrs.badge || attrs.badges || "LEVEL_99";
+      document.getElementById("inp-profile-username").value = attrs.username || attrs.user || "";
+      document.getElementById("chk-profile-autofetch").checked = (attrs.auto_fetch === "true" || attrs.auto_fetch === "1");
 
       // Generic container body
       document.getElementById("inp-body").value = blk.body || "";
@@ -1101,6 +1134,8 @@
         splitter: document.getElementById("section-splitter"),
         footer: document.getElementById("section-footer"),
         social: document.getElementById("section-social"),
+        starchart: document.getElementById("section-starchart"),
+        profile: document.getElementById("section-profile"),
         body: document.getElementById("section-body")
       };
 
@@ -1110,10 +1145,6 @@
 
       if (sections[type]) {
         sections[type].style.display = "flex";
-      }
-
-      if (type === "header" || type === "starchart" || type === "profile") {
-        if (sections.header) sections.header.style.display = "flex";
       }
 
       // Container markdown body section
@@ -1300,12 +1331,35 @@
         const tags = document.getElementById("inp-social-tags").value.trim();
         opening += ` title="${title}" subtitle="${sub}" repo="${repo}" tags="${tags}"`;
       } else if (btype === "starchart") {
-        const repo = document.getElementById("inp-title").value.trim() || "Kazinagg/pixel-readme-kit";
-        opening += ` repo="${repo}" points="15,65,190,480,950,1650" current="1,650" delta="+78% past 6m" title="STAR GROWTH TRAJECTORY"`;
+        const repo = document.getElementById("inp-starchart-repo").value.trim() || "Kazinagg/readme-kit";
+        const title = document.getElementById("inp-starchart-title").value.trim() || "STAR GROWTH TRAJECTORY";
+        const points = document.getElementById("inp-starchart-points").value.trim();
+        const current = document.getElementById("inp-starchart-current").value.trim();
+        const delta = document.getElementById("inp-starchart-delta").value.trim();
+        const period = document.getElementById("inp-starchart-period").value.trim();
+        const autoFetch = document.getElementById("chk-starchart-autofetch").checked;
+        opening += ` repo="${repo}" title="${title}"`;
+        if (points) opening += ` points="${points}"`;
+        if (current) opening += ` current="${current}"`;
+        if (delta) opening += ` delta="${delta}"`;
+        if (period) opening += ` period="${period}"`;
+        if (autoFetch) opening += ` auto_fetch="true"`;
       } else if (btype === "profile") {
-        const name = document.getElementById("inp-title").value.trim() || "ALEX DEVELOPER";
-        const role = document.getElementById("inp-subtitle").value.trim() || "FULLSTACK & SYSTEMS ARCHITECT";
-        opening += ` name="${name}" role="${role}" bio="Building high-performance runtimes and resilient developer tooling." status="AVAILABLE FOR HIRE" location="REMOTE" badge="LEVEL_99"`;
+        const name = document.getElementById("inp-profile-name").value.trim() || "ALEX DEVELOPER";
+        const role = document.getElementById("inp-profile-role").value.trim() || "FULLSTACK & SYSTEMS ARCHITECT";
+        const bio = document.getElementById("inp-profile-bio").value.trim();
+        const status = document.getElementById("inp-profile-status").value.trim();
+        const loc = document.getElementById("inp-profile-location").value.trim();
+        const badge = document.getElementById("inp-profile-badge").value.trim();
+        const username = document.getElementById("inp-profile-username").value.trim();
+        const autoFetch = document.getElementById("chk-profile-autofetch").checked;
+        opening += ` name="${name}" role="${role}"`;
+        if (bio) opening += ` bio="${bio}"`;
+        if (status) opening += ` status="${status}"`;
+        if (loc) opening += ` location="${loc}"`;
+        if (badge) opening += ` badge="${badge}"`;
+        if (username) opening += ` username="${username}"`;
+        if (autoFetch) opening += ` auto_fetch="true"`;
       }
 
       if (origAttrs.out) opening += ` out="${origAttrs.out}"`;
@@ -1321,7 +1375,7 @@
     function onRawDirectiveManualEdit() {
       if (isParsingRaw) return;
       const raw = document.getElementById("txt-raw-directive").value;
-      const m = raw.match(/<!--\s*pixel-kit:([a-zA-Z0-9_\-]+)\b([\s\S]*?)-->/i);
+      const m = raw.match(/<!--\s*(?:pixel-kit|readme-kit):([a-zA-Z0-9_\-]+)\b([\s\S]*?)-->/i);
       if (!m) return;
 
       isParsingRaw = true;
@@ -1381,6 +1435,21 @@
         if (parsed.spec2) document.getElementById("inp-spec2").value = parsed.spec2;
         if (parsed.spec3) document.getElementById("inp-spec3").value = parsed.spec3;
         if (parsed.compact !== undefined) document.getElementById("chk-compact").checked = (parsed.compact === "true" || parsed.compact === "1");
+        if (btype === "starchart") {
+          if (parsed.repo) document.getElementById("inp-starchart-repo").value = parsed.repo;
+          if (parsed.title) document.getElementById("inp-starchart-title").value = parsed.title;
+          if (parsed.points) document.getElementById("inp-starchart-points").value = parsed.points;
+          if (parsed.current) document.getElementById("inp-starchart-current").value = parsed.current;
+          if (parsed.delta) document.getElementById("inp-starchart-delta").value = parsed.delta;
+          if (parsed.period) document.getElementById("inp-starchart-period").value = parsed.period;
+        } else if (btype === "profile") {
+          if (parsed.name) document.getElementById("inp-profile-name").value = parsed.name;
+          if (parsed.role) document.getElementById("inp-profile-role").value = parsed.role;
+          if (parsed.bio) document.getElementById("inp-profile-bio").value = parsed.bio;
+          if (parsed.status) document.getElementById("inp-profile-status").value = parsed.status;
+          if (parsed.location) document.getElementById("inp-profile-location").value = parsed.location;
+          if (parsed.badge || parsed.badges) document.getElementById("inp-profile-badge").value = parsed.badge || parsed.badges;
+        }
 
         updateCharCounters();
         updateContextualVisibility();
@@ -1565,23 +1634,26 @@
         params.set("repo", document.getElementById("inp-social-repo").value);
         params.set("tags", document.getElementById("inp-social-tags").value);
       } else if (btype === "starchart") {
-        params.set("repo", document.getElementById("inp-title").value || "Kazinagg/pixel-readme-kit");
-        params.set("title", "STAR GROWTH TRAJECTORY");
-        params.set("points", "15,65,190,480,950,1650");
-        params.set("current", "1,650");
-        params.set("delta", "+78% past 6m");
+        params.set("repo", document.getElementById("inp-starchart-repo").value.trim() || "Kazinagg/readme-kit");
+        params.set("title", document.getElementById("inp-starchart-title").value.trim() || "STAR GROWTH TRAJECTORY");
+        params.set("points", document.getElementById("inp-starchart-points").value.trim() || "15,65,190,480,950,1650");
+        params.set("current", document.getElementById("inp-starchart-current").value.trim() || "1,650");
+        params.set("delta", document.getElementById("inp-starchart-delta").value.trim() || "+78% past 6m");
+        params.set("period", document.getElementById("inp-starchart-period").value.trim() || "6M");
       } else if (btype === "profile") {
-        params.set("name", document.getElementById("inp-title").value || "ALEX DEVELOPER");
-        params.set("role", document.getElementById("inp-subtitle").value || "FULLSTACK & SYSTEMS ARCHITECT");
-        params.set("status", "AVAILABLE FOR HIRE");
-        params.set("location", "REMOTE // UTC+3");
-        params.set("badge", "LEVEL_99");
+        params.set("name", document.getElementById("inp-profile-name").value.trim() || "ALEX DEVELOPER");
+        params.set("role", document.getElementById("inp-profile-role").value.trim() || "FULLSTACK & SYSTEMS ARCHITECT");
+        params.set("bio", document.getElementById("inp-profile-bio").value.trim() || "Building high-performance runtimes and resilient developer tooling.");
+        params.set("status", document.getElementById("inp-profile-status").value.trim() || "AVAILABLE FOR HIRE");
+        params.set("location", document.getElementById("inp-profile-location").value.trim() || "REMOTE // UTC+3");
+        params.set("badge", document.getElementById("inp-profile-badge").value.trim() || "LEVEL_99");
       }
 
       try {
-        const resp = await fetch(`/api/render?${params.toString()}`);
+        const resp = await window.studioFetch(`/api/render?${params.toString()}`);
         if (resp.ok) {
           const svgText = await resp.text();
+          lastRenderedSvgText = svgText;
           const mount = document.getElementById("svg-render-mount");
           // Use Shadow DOM to prevent any <style>:root in SVG from leaking into Studio UI
           if (!mount.shadowRoot) {
@@ -1603,7 +1675,7 @@
       }
       const newRaw = document.getElementById("txt-raw-directive").value.trim() || generateDirectiveCode();
       try {
-        const resp = await fetch("/api/template/update_block", {
+        const resp = await window.studioFetch("/api/template/update_block", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -1630,7 +1702,7 @@
     async function executeInsertBlock() {
       const newRaw = document.getElementById("txt-raw-directive").value.trim() || generateDirectiveCode();
       try {
-        const resp = await fetch("/api/template/insert_block", {
+        const resp = await window.studioFetch("/api/template/insert_block", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -1663,7 +1735,7 @@
       if (currentEditingBlockId === null) return;
       if (!confirm(`Delete block #${currentEditingBlockId} from template?`)) return;
       try {
-        const resp = await fetch("/api/template/delete_block", {
+        const resp = await window.studioFetch("/api/template/delete_block", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ id: currentEditingBlockId })
@@ -1714,7 +1786,7 @@
       flashNotification("SYNCING README & PUSHING TO GIT...", "var(--studio-amber)");
 
       try {
-        const resp = await fetch("/api/git/push_readme", {
+        const resp = await window.studioFetch("/api/git/push_readme", {
           method: "POST",
           headers: { "Content-Type": "application/json" }
         });
@@ -1737,13 +1809,16 @@
 
     async function loadCompiledPreview() {
       try {
-        const resp = await fetch(`/api/preview?theme=${activePreviewTheme}&t=${Date.now()}`, { cache: "no-store" });
+        const resp = await window.studioFetch(`/api/preview?theme=${activePreviewTheme}&t=${Date.now()}`, { cache: "no-store" });
         if (resp.ok) {
           const data = await resp.json();
           const bustTimestamp = Date.now();
           const applyTheme = (htmlStr) => (htmlStr || "").replace(
             /(<img\b[^>]*?\bsrc=")([^"]+)(\")/gi,
             function(match, p1, p2, p3) {
+              if (p2.startsWith("data:") || p2.startsWith("blob:")) {
+                return match;
+              }
               const cleanUrl = p2.split("?")[0];
               return `${p1}${cleanUrl}?theme=${activePreviewTheme}&t=${bustTimestamp}${p3}`;
             }
@@ -1796,6 +1871,11 @@
 
     let sseReloadTimer = null;
     function initSSE() {
+      if (window.STUDIO_TRANSPORT && !window.STUDIO_TRANSPORT.supportsSSE) {
+        const el = document.getElementById("sse-status");
+        if (el) { el.innerText = "WASM ENGINE: ONLINE"; el.style.color = "var(--studio-green)"; }
+        return;
+      }
       if (sseSource) sseSource.close();
       sseSource = new EventSource("/events");
       sseSource.addEventListener("reload", () => {
@@ -1825,7 +1905,7 @@
         category: "hero",
         catName: "Hero & Banners",
         desc: "Flagship master title banner with telemetry specs, status badge, and radar.",
-        snippet: '<!-- readme-kit:header title="READMEKIT // STUDIO" subtitle="Universal Customization System for GitHub" tag="[V5.1]" spec1="PYTHON 3.10+" spec2="100% SVG" spec3="NOMINAL" -->'
+        snippet: '<!-- readme-kit:header title="READMEKIT // STUDIO" subtitle="Universal Customization System for GitHub" tag="[V5.2]" spec1="PYTHON 3.10+" spec2="100% SVG" spec3="NOMINAL" -->'
       },
       {
         id: "window",
@@ -1841,7 +1921,7 @@
         category: "containers",
         catName: "Containers",
         desc: "Interactive details/summary terminal console for deployment commands and logs.",
-        snippet: '<!-- readme-kit:terminal title="BASH // PRODUCTION_DEPLOY" tag="[ONLINE]" -->\n\n```bash\n$ python -m generator.cli compile --clean-assets\n$ pytest tests/\n```\n\n<!-- /readme-kit:terminal -->'
+        snippet: '<!-- readme-kit:terminal title="BASH // PRODUCTION_DEPLOY" state="open" -->\n\n```bash\n$ python -m generator.cli compile --clean-assets\n$ python -m unittest discover -s tests\n```\n\n<!-- /readme-kit:terminal -->'
       },
       {
         id: "frame",
@@ -1849,7 +1929,7 @@
         category: "containers",
         catName: "Containers",
         desc: "Standalone top or bottom cap plate for enclosing custom tables.",
-        snippet: '<!-- readme-kit:frame frame_type="top" title="SYSTEM.CORE" tag="[OPEN_HUD]" -->'
+        snippet: '<!-- readme-kit:frame type="top" title="SYSTEM.CORE" tag="[OPEN_HUD]" -->'
       },
       {
         id: "quote",
@@ -1857,7 +1937,7 @@
         category: "content",
         catName: "Callouts & Content",
         desc: "Markdown-friendly quote box with 45° rail, dashed bottom, and alert badge.",
-        snippet: '<!-- readme-kit:quote title="ARCHITECTURAL NOTICE" subtitle="Component standard guarantees deterministic SVG rendering across modes." badge="NOTE" -->'
+        snippet: '<!-- readme-kit:quote title="ARCHITECTURAL NOTICE" subtitle="Component standard guarantees deterministic SVG rendering across modes." badge="NOTE" -->\nDeterministic SVG assets compile cleanly into GitHub Dark and Light modes.\n<!-- /readme-kit:quote -->'
       },
       {
         id: "callout",
@@ -1865,7 +1945,7 @@
         category: "content",
         catName: "Callouts & Content",
         desc: "Autonomous alert card with GitHub standard alert levels (NOTE, TIP, WARNING).",
-        snippet: '<!-- readme-kit:callout title="SECURITY ADVISORY" subtitle="Update dependency versions to latest patch to ensure integrity." callout_type="warning" -->'
+        snippet: '<!-- readme-kit:callout type="warning" title="SECURITY ADVISORY" subtitle="Update dependency versions to latest patch to ensure integrity." -->'
       },
       {
         id: "footer",
@@ -1873,7 +1953,7 @@
         category: "navigation",
         catName: "Navigation",
         desc: "Monumental closing tray with session status, build info, and return-to-top button.",
-        snippet: '<!-- readme-kit:footer status="SYSTEM NOMINAL // ALL TESTS GREEN" nav_text="BACK TO TOP [^]" sub_text="BUILD 2026.10" -->'
+        snippet: '<!-- readme-kit:footer status="SYSTEM NOMINAL // ALL TESTS GREEN" nav="BACK TO TOP [^]" sub="BUILD 5.2.0" -->'
       },
       {
         id: "divider",
@@ -1913,15 +1993,15 @@
         category: "metrics",
         catName: "Metrics & Status",
         desc: "Multi-segment progress meter with percentage display and label.",
-        snippet: '<!-- readme-kit:progress label="ENGINE CORE UPGRADE" value="78" max_val="100" status="ACTIVE" -->'
+        snippet: '<!-- readme-kit:progress value="78" label="ENGINE CORE UPGRADE" sub="ACTIVE // 78% COMPLETE" -->'
       },
       {
         id: "techstack",
         name: "Tech Stack Matrix",
         category: "metrics",
         catName: "Metrics & Status",
-        desc: "Visual tech stack badges matrix organized by category.",
-        snippet: '<!-- readme-kit:techstack categories="LANGUAGES: Python, Rust, TypeScript | INFRA: Docker, K8s, Linux | FRAMEWORKS: React, FastAPI" -->'
+        desc: "Visual tech stack badges matrix with crisp vector icons.",
+        snippet: '<!-- readme-kit:techstack items="python,rust,typescript,docker,git" columns="5" -->'
       },
       {
         id: "timeline",
@@ -1929,7 +2009,7 @@
         category: "metrics",
         catName: "Metrics & Status",
         desc: "Milestone board with circuit traces and chronological phases.",
-        snippet: '<!-- readme-kit:timeline body=\'milestone title="ALPHA" date="2026-Q1" status="COMPLETED" desc="Testing"\\nmilestone title="BETA" date="2026-Q2" status="IN_PROGRESS" desc="Launch"\' -->'
+        snippet: '<!-- readme-kit:timeline -->\n- title="ALPHA" date="2026-Q1" status="COMPLETED" desc="Core architecture and SVG engine"\n- title="BETA" date="2026-Q2" status="IN_PROGRESS" desc="Online Web Studio and CI launch"\n<!-- /readme-kit:timeline -->'
       },
       {
         id: "starchart",
@@ -1937,7 +2017,7 @@
         category: "social",
         catName: "Profiles & Social",
         desc: "Star history growth trend curve with coordinate grid, peaks, and gain metric.",
-        snippet: '<!-- readme-kit:starchart repo="Kazinagg/pixel-readme-kit" points="120, 240, 480, 890, 1450, 2100" labels="Jan, Feb, Mar, Apr, May, Jun" gain="+180%" -->'
+        snippet: '<!-- readme-kit:starchart repo="Kazinagg/readme-kit" title="STAR GROWTH TRAJECTORY" points="120,240,480,890,1450,2100" current="2,100" delta="+180% past 6m" period="6M" -->'
       },
       {
         id: "profile",
@@ -1945,7 +2025,7 @@
         category: "social",
         catName: "Profiles & Social",
         desc: "Developer dossier profile card with cyber avatar, status LED, and tech badges.",
-        snippet: '<!-- readme-kit:profile name="KAZINAGG" role="SENIOR SYSTEMS ARCHITECT" status="ONLINE" location="TOKYO / BERLIN" badges="PYTHON,RUST,SYSTEMS" bio="Architecting deterministic SVG graphics and resilient systems." -->'
+        snippet: '<!-- readme-kit:profile name="KAZINAGG" role="SENIOR SYSTEMS ARCHITECT" status="ONLINE" location="TOKYO / BERLIN" badge="CORE_DEV" bio="Architecting deterministic SVG graphics and resilient systems." -->'
       },
       {
         id: "social",
@@ -1953,7 +2033,7 @@
         category: "social",
         catName: "Profiles & Social",
         desc: "1280x640 OpenGraph social media preview banner with repo branding.",
-        snippet: '<!-- readme-kit:social title="READMEKIT" subtitle="Universal Customization System for GitHub" repo="Kazinagg/pixel-readme-kit" tags="PYTHON,SVG,CYBERPUNK" -->'
+        snippet: '<!-- readme-kit:social title="READMEKIT" subtitle="Universal Customization System for GitHub" repo="Kazinagg/readme-kit" tags="PYTHON,SVG,CYBERPUNK" -->'
       }
     ];
 
@@ -2025,7 +2105,7 @@
       COMPONENT_CATALOG.forEach(b => {
         const img = document.getElementById(`cat-thumb-${b.id}`);
         if (img) {
-          img.src = getBlockPreviewUrl(b.id, b.name);
+          window.studioSetRenderImage(img, getBlockPreviewUrl(b.id, b.name));
         }
       });
     }
@@ -2060,7 +2140,7 @@
           </div>
           <div class="catalog-card-desc">${b.desc}</div>
           <div class="${(activePreviewTheme === 'light' || (activePreviewTheme === 'sync' && ((currentStudioThemeMode === 'auto') ? studioSystemThemeMedia.matches : (currentStudioThemeMode === 'light')))) ? 'catalog-card-preview light-preview' : 'catalog-card-preview'}" title="Live SVG preview in active theme">
-            <img id="cat-thumb-${b.id}" src="${thumbUrl}" alt="${b.name}" loading="lazy" />
+            <img id="cat-thumb-${b.id}" alt="${b.name}" loading="lazy" />
           </div>
           <div class="catalog-card-footer">
             <span class="catalog-card-pill">drag or click &rarr;</span>
@@ -2070,14 +2150,52 @@
         card.addEventListener("dragstart", (e) => onBlockDragStart(e, b.id));
         card.addEventListener("dragend", onBlockDragEnd);
         listEl.appendChild(card);
+        const imgEl = card.querySelector(`#cat-thumb-${b.id}`);
+        if (imgEl) window.studioSetRenderImage(imgEl, thumbUrl);
       });
+    }
+
+    function updateStarterBanner(isStarter) {
+      currentTemplateIsStarter = !!isStarter;
+      const banner = document.getElementById("starter-readonly-banner");
+      if (banner) {
+        const showBanner = currentTemplateIsStarter && (!window.STUDIO_TRANSPORT || window.STUDIO_TRANSPORT.supportsDiskSave);
+        banner.style.display = showBanner ? "flex" : "none";
+      }
+    }
+
+    async function cloneCurrentStarterTemplate() {
+      const sel = document.getElementById("sel-template-file");
+      const src = sel ? sel.value : "";
+      const suggested = src ? src.split("/").pop() : "CUSTOM.template.md";
+      const dest = prompt("Enter destination filename in workspace root:", suggested);
+      if (!dest) return;
+      try {
+        const resp = await window.studioFetch("/api/template/clone", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ src: src, dest: dest })
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          flashNotification(`[OK] CLONED TO ${data.template}`, "var(--studio-green)");
+          clearDraftDirty();
+          await fetchTemplatesList();
+          await loadTemplateBlocks(0, true);
+          await loadCompiledPreview();
+        } else {
+          alert("Clone failed: " + await resp.text());
+        }
+      } catch (err) {
+        alert("Clone error: " + err);
+      }
     }
 
     async function fetchTemplatesList() {
       const sel = document.getElementById("sel-template-file");
       if (!sel) return;
       try {
-        const res = await fetch("/api/templates");
+        const res = await window.studioFetch("/api/templates");
         if (!res.ok) return;
         const data = await res.json();
         sel.innerHTML = "";
@@ -2088,6 +2206,7 @@
           if (t.is_active) opt.selected = true;
           sel.appendChild(opt);
         });
+        updateStarterBanner(!!data.is_starter);
         if (data.current) {
           const filename = data.current.split("/").pop().split("\\").pop();
           const lbl = document.getElementById("template-filename");
@@ -2103,18 +2222,20 @@
       if (!sel || !sel.value) return;
       const newPath = sel.value;
       try {
-        const res = await fetch("/api/template/switch", {
+        const res = await window.studioFetch("/api/template/switch", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ file: newPath, path: newPath })
         });
         if (res.ok) {
+          const swData = await res.json();
+          updateStarterBanner(!!swData.is_starter);
           const filename = newPath.split("/").pop().split("\\").pop();
           flashNotification(`Active file: ${filename}`, "var(--studio-green)");
           const lbl = document.getElementById("template-filename");
           if (lbl) lbl.textContent = filename;
           clearDraftDirty();
-          await loadTemplateBlocks();
+          await loadTemplateBlocks(0, true);
           await loadCompiledPreview();
         } else {
           const err = await res.text();
@@ -2190,7 +2311,7 @@
       }
 
       try {
-        const resp = await fetch("/api/template/insert_block", {
+        const resp = await window.studioFetch("/api/template/insert_block", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -2212,6 +2333,70 @@
       }
     }
 
+    function downloadCurrentBlockSvg() {
+      if (!lastRenderedSvgText) {
+        alert("No rendered SVG available yet.");
+        return;
+      }
+      const btype = document.getElementById("sel-type") ? document.getElementById("sel-type").value : "block";
+      const blob = new Blob([lastRenderedSvgText], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `readmekit-${btype}.svg`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      flashNotification(`[OK] DOWNLOADED readmekit-${btype}.svg`, "var(--studio-cyan)");
+    }
+
+    async function exportCompiledMarkdown() {
+      try {
+        const resp = await window.studioFetch("/api/export/md");
+        if (!resp.ok) {
+          alert("Export MD failed: " + await resp.text());
+          return;
+        }
+        const mdText = await resp.text();
+        const blob = new Blob([mdText], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "README.md";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        flashNotification("[OK] DOWNLOADED README.md", "var(--studio-green)");
+      } catch (e) {
+        alert("Export MD error: " + e);
+      }
+    }
+
+    async function exportProjectZip() {
+      try {
+        flashNotification("PACKAGING README.md + SVGs...", "var(--studio-amber)");
+        const resp = await window.studioFetch("/api/export/zip");
+        if (!resp.ok) {
+          alert("Export ZIP failed: " + await resp.text());
+          return;
+        }
+        const blob = await resp.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "readmekit-bundle.zip";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        flashNotification("[OK] DOWNLOADED readmekit-bundle.zip", "var(--studio-green)");
+      } catch (e) {
+        alert("Export ZIP error: " + e);
+      }
+    }
+
     function markDraftDirty() {
       draftIsDirty = true;
       const badge = document.getElementById("draft-dirty-badge");
@@ -2230,11 +2415,11 @@
 
     async function saveTemplateToFile() {
       try {
-        const resp = await fetch("/api/recompile", { method: "POST" });
+        const resp = await window.studioFetch("/api/recompile", { method: "POST" });
         if (resp.ok) {
-          flashNotification("[OK] TEMPLATE & README SAVED TO DISK", "var(--studio-green)");
+          flashNotification("[OK] TEMPLATE & README SAVED", "var(--studio-green)");
           clearDraftDirty();
-          await loadTemplateBlocks(currentEditingBlockId);
+          await loadTemplateBlocks(currentEditingBlockId, true);
           await loadCompiledPreview();
         } else {
           alert("Recompile failed");
@@ -2245,11 +2430,30 @@
     }
 
     async function revertDraftChanges() {
-      if (!confirm("Revert unsaved draft changes and reload template from disk?")) return;
-      clearDraftDirty();
-      await loadTemplateBlocks();
-      await loadCompiledPreview();
-      flashNotification("[OK] REVERTED TO DISK VERSION", "var(--studio-amber)");
+      if (initialTemplateSnapshot === null) {
+        clearDraftDirty();
+        await loadTemplateBlocks();
+        await loadCompiledPreview();
+        return;
+      }
+      if (!confirm("Revert changes made in this session back to the last saved snapshot?")) return;
+      try {
+        const resp = await window.studioFetch("/api/template/restore", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ content: initialTemplateSnapshot })
+        });
+        if (resp.ok) {
+          clearDraftDirty();
+          await loadTemplateBlocks(0, true);
+          await loadCompiledPreview();
+          flashNotification("[OK] REVERTED TO LAST SAVED SNAPSHOT", "var(--studio-amber)");
+        } else {
+          alert("Revert failed: " + await resp.text());
+        }
+      } catch (e) {
+        alert("Revert error: " + e);
+      }
     }
 
     // Global Keyboard Shortcuts
@@ -2264,7 +2468,71 @@
       }
     });
 
-    window.addEventListener("DOMContentLoaded", () => {
+    function applyUrlDeepLink() {
+      try {
+        const sp = new URLSearchParams(window.location.search);
+        const dlStyle = sp.get("style");
+        const dlTheme = sp.get("theme");
+        const dlMode = sp.get("mode");
+        const dlBlock = sp.get("block");
+        if (dlMode === "light" || dlMode === "dark") {
+          switchPreviewTheme(dlMode);
+        }
+        if (dlStyle && ["pixel", "modern", "sketch"].includes(dlStyle)) {
+          selectTopNavStyle(dlStyle);
+        }
+        if (dlTheme) {
+          const topTheme = document.getElementById("top-nav-theme-select");
+          if (topTheme && Array.from(topTheme.options).some(o => o.value === dlTheme)) {
+            topTheme.value = dlTheme;
+            onTopNavThemeChange();
+          }
+        }
+        if (dlBlock) {
+          const selType = document.getElementById("sel-type");
+          const mappedBlock = dlBlock.startsWith("callout_") ? "callout" : (dlBlock === "header_compact" ? "header" : dlBlock);
+          if (selType && Array.from(selType.options).some(o => o.value === mappedBlock)) {
+            openInspector();
+            switchEditorMode("insert");
+            selType.value = mappedBlock;
+            onTypeChange(false);
+            if (dlBlock === "header_compact") {
+              const chk = document.getElementById("chk-compact");
+              if (chk) chk.checked = true;
+            }
+            if (dlBlock.startsWith("callout_")) {
+              const selC = document.getElementById("sel-callout-type");
+              if (selC) selC.value = dlBlock.replace("callout_", "");
+            }
+            updateContextualVisibility();
+            renderCurrentBlock();
+          }
+        }
+      } catch (_) {}
+    }
+
+    function configureTransportUI() {
+      const t = window.STUDIO_TRANSPORT;
+      if (!t) return;
+      if (!t.supportsGitPush) {
+        const btnGit = document.getElementById("btn-git-push");
+        if (btnGit) btnGit.style.display = "none";
+      }
+      if (t.mode === "pyodide") {
+        const btnZip = document.getElementById("btn-export-zip");
+        const btnMd = document.getElementById("btn-export-md");
+        const btnSave = document.getElementById("btn-save-file");
+        if (btnZip) btnZip.style.display = "inline-flex";
+        if (btnMd) btnMd.style.display = "inline-flex";
+        if (btnSave) {
+          btnSave.innerText = "Save Draft";
+          btnSave.title = "Save current template draft to browser localStorage";
+        }
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      configureTransportUI();
       try {
         const savedMode = localStorage.getItem("pk_studio_mode");
         if (savedMode === "view") {
@@ -2277,11 +2545,15 @@
       } catch (_) {}
       selectTopNavStyle("pixel");
       onBlockStyleChange();
+      if (window.STUDIO_TRANSPORT && window.STUDIO_TRANSPORT.readyPromise) {
+        try { await window.STUDIO_TRANSPORT.readyPromise; } catch (_) {}
+      }
       renderCatalogDrawer();
-      fetchTemplatesList();
-      loadTemplateBlocks();
-      loadCompiledPreview();
+      await fetchTemplatesList();
+      await loadTemplateBlocks(null, true);
+      await loadCompiledPreview();
       updateCatalogPreviews(true);
       attachPreviewClickInterceptor();
       initSSE();
+      applyUrlDeepLink();
     });

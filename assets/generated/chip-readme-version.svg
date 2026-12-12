@@ -74,5 +74,5 @@
   <rect x="1" y="22" width="3" height="3" fill="var(--accent)"/>
   <rect x="182" y="22" width="3" height="3" fill="var(--primary)"/>
   <circle cx="14" cy="13" r="3.5" fill="var(--primary)" class="led"/>
-  <text x="97" y="17" fill="var(--primary)" text-anchor="middle" class="chip-text">● v5.1.0 STABLE</text>
+  <text x="97" y="17" fill="var(--primary)" text-anchor="middle" class="chip-text">● v5.2.0 STABLE</text>
 </svg>

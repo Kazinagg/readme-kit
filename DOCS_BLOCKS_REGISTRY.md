@@ -130,12 +130,12 @@
 - **Назначение**: Однострочный информационный баннер для привлечения внимания.
 - **Синтаксис директивы**:
   ```html
-  <!-- pixel-kit:callout title="SECURITY ADVISORY" subtitle="Update dependency versions to latest patch" callout_type="warning" style="pixel" theme="tactical" -->
+  <!-- pixel-kit:callout title="SECURITY ADVISORY" subtitle="Update dependency versions to latest patch" type="warning" style="pixel" theme="tactical" -->
   ```
 - **Параметры**:
   - `title` (str): Заголовок уведомления.
   - `subtitle` (str): Поясняющий текст.
-  - `callout_type` (str): Тип (`tip`, `note`, `warning`, `danger`).
+  - `type` (str, алиас `callout_type`): Тип (`note`, `tip`, `important`, `warning`, `caution`, `critical`, `success`).
   - `badge_color` (str): Пользовательский цвет бейджа.
 
 ---
@@ -144,12 +144,12 @@
 - **Назначение**: Закрывающий блок README с навигацией «Наверх» и системным статусом.
 - **Синтаксис директивы**:
   ```html
-  <!-- pixel-kit:footer status="SYSTEM NOMINAL // ALL TESTS GREEN" nav_text="BACK TO TOP [^]" sub_text="BUILD 2026.10" style="pixel" theme="minimal" -->
+  <!-- pixel-kit:footer status="SYSTEM NOMINAL // ALL TESTS GREEN" nav="BACK TO TOP [^]" sub="BUILD 5.2.0" style="pixel" theme="minimal" -->
   ```
 - **Параметры**:
   - `status` (str): Статусный текст слева.
-  - `nav_text` (str): Текст ссылки возврата наверх справа.
-  - `sub_text` (str): Вторичная техническая информация.
+  - `nav` (str, алиас `nav_text`): Текст ссылки возврата наверх справа.
+  - `sub` (str, алиас `sub_text`): Вторичная техническая информация.
 
 ---
 
@@ -252,7 +252,7 @@
 - **Назначение**: Визуализация роста популярности репозитория.
 - **Синтаксис директивы**:
   ```html
-  <!-- pixel-kit:starchart repo="Kazinagg/pixel-readme-kit" title="TELEMETRY // STAR GROWTH" style="modern" theme="modern-clean" -->
+  <!-- pixel-kit:starchart repo="Kazinagg/readme-kit" title="TELEMETRY // STAR GROWTH" style="modern" theme="modern-clean" -->
   ```
 - **Параметры**:
   - `repo` (str): Репозиторий GitHub в формате `owner/repo`.
@@ -282,7 +282,7 @@
 - **Назначение**: Создание превью-карточки репозитория для соцсетей и GitHub.
 - **Синтаксис директивы**:
   ```html
-  <!-- pixel-kit:social title="PIXEL README KIT" subtitle="Modular Vector & Pixel HUD Components for GitHub" repo="Kazinagg/pixel-readme-kit" tags="PYTHON,SVG,STUDIO,GITHUB" style="pixel" theme="cyberpunk" -->
+  <!-- pixel-kit:social title="PIXEL README KIT" subtitle="Modular Vector & Pixel HUD Components for GitHub" repo="Kazinagg/readme-kit" tags="PYTHON,SVG,STUDIO,GITHUB" style="pixel" theme="cyberpunk" -->
   ```
 - **Параметры**:
   - `title` (str): Главное название проекта.

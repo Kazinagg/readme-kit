@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 48" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      .font-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+    </style>
+  </defs>
+  <!-- Body Chassis -->
+  <rect x="1" y="2" width="848" height="44" fill="rgba(15, 18, 28, 0.92)" stroke="rgba(42, 49, 78, 0.85)" stroke-width="1.5"/>
+  <!-- Badges & Accents -->
+  <rect x="16" y="11" width="140" height="26" fill="rgba(23, 27, 44, 0.85)" stroke="#d29922" stroke-width="1"/><text x="86" y="28" fill="#d29922" font-size="11" font-weight="bold" text-anchor="middle" class="font-mono">WARNING // MINIMAL</text>
+  <path d="M 5 12 L 5 5 L 14 5" fill="none" stroke="#7AA2F7" stroke-width="1.5"/><path d="M 845 12 L 845 5 L 836 5" fill="none" stroke="#7AA2F7" stroke-width="1.5"/>
+  <!-- Text Content (Properly offset past badge edge) -->
+  <text x="170" y="22" fill="#C0CAF5" font-size="11" font-weight="bold" letter-spacing="0.5" class="font-mono">EXTERNAL API DEPENDENCY WARNING</text>
+  <text x="170" y="36" fill="#7DCFFF" font-size="11" class="font-mono">Dynamic remote badge services suffer rate-limits. Standalone SVGs do not.</text>
+</svg>

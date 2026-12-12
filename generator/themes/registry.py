@@ -793,6 +793,74 @@ BASE_THEME_PALETTES: Dict[str, Dict[str, Dict[str, str]]] = {
             "warning": "#D97706",
             "grid_op": "0.06"
         }
+    },
+    "synthwave": {
+        "dark": {
+            "bg": "rgba(22, 10, 38, 0.90)",
+            "panel": "rgba(36, 16, 62, 0.85)",
+            "border": "rgba(90, 36, 128, 0.85)",
+            "primary": "#FF71CE",
+            "accent": "#01CDFE",
+            "tertiary": "#05FFA1",
+            "title_front": "#FF71CE",
+            "title_mid": "#B967FF",
+            "title_dark": "#4A154B",
+            "text_main": "#FFF5FB",
+            "text_dim": "#D6BCFA",
+            "success": "#05FFA1",
+            "warning": "#FFFB96",
+            "grid_op": "0.09"
+        },
+        "light": {
+            "bg": "#FDF4FF",
+            "panel": "#FAE8FF",
+            "border": "#F0ABFC",
+            "primary": "#C026D3",
+            "accent": "#0284C7",
+            "tertiary": "#059669",
+            "title_front": "#A21CAF",
+            "title_mid": "#C026D3",
+            "title_dark": "#701A75",
+            "text_main": "#3B0764",
+            "text_dim": "#7E22CE",
+            "success": "#059669",
+            "warning": "#CA8A04",
+            "grid_op": "0.08"
+        }
+    },
+    "neon-matrix": {
+        "dark": {
+            "bg": "rgba(5, 20, 10, 0.92)",
+            "panel": "rgba(10, 32, 16, 0.85)",
+            "border": "rgba(20, 60, 30, 0.85)",
+            "primary": "#00FF66",
+            "accent": "#79FFE1",
+            "tertiary": "#00DD44",
+            "title_front": "#00FF66",
+            "title_mid": "#00AA44",
+            "title_dark": "#005522",
+            "text_main": "#E8FDF0",
+            "text_dim": "#55FF99",
+            "success": "#00FF66",
+            "warning": "#FFE600",
+            "grid_op": "0.08"
+        },
+        "light": {
+            "bg": "#F0FDF4",
+            "panel": "#DCFCE7",
+            "border": "#BBF7D0",
+            "primary": "#15803D",
+            "accent": "#0D9488",
+            "tertiary": "#166534",
+            "title_front": "#166534",
+            "title_mid": "#15803D",
+            "title_dark": "#14532D",
+            "text_main": "#14532D",
+            "text_dim": "#166534",
+            "success": "#15803D",
+            "warning": "#CA8A04",
+            "grid_op": "0.08"
+        }
     }
 }
 
@@ -870,6 +938,8 @@ STYLE_ALL_THEMES: Dict[str, List[str]] = {
         "amber",
         "tokyo",
         "matrix",
+        "neon-matrix",
+        "synthwave",
         "clean-mono",
     ],
     "modern": [

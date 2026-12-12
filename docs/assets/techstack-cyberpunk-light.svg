@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 60" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      .font-tech-name { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 11px; font-weight: bold; letter-spacing: 0.5px; }
+      .font-tech-sub { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 10px; font-weight: bold; }
+    </style>
+  </defs>
+  <g id="tech-0">
+    <rect x="1" y="6" width="161" height="40" fill="#EAEFF5" stroke="#D0D7DE" stroke-width="1.2"/>
+    <line x1="1" y1="10" x2="1" y2="6" stroke="#0969DA" stroke-width="1.5"/>
+    <line x1="1" y1="6" x2="5" y2="6" stroke="#0969DA" stroke-width="1.5"/>
+    <line x1="158" y1="46" x2="162" y2="46" stroke="#0969DA" stroke-width="1.5"/>
+    <line x1="162" y1="42" x2="162" y2="46" stroke="#0969DA" stroke-width="1.5"/>
+    <g transform="translate(11, 16)" color="#0969DA">
+      <path d="M10 2C6.5 2 6.5 3.5 6.5 3.5V5H10.5V6H4.5C3 6 3 8 3 8V11C3 12.5 4.5 12.5 4.5 12.5H6V11C6 9.5 7.5 9.5 7.5 9.5H11.5C13 9.5 13 8 13 8V5C13 3.5 11.5 2 10 2ZM8 3.5C8.4 3.5 8.7 3.8 8.7 4.2C8.7 4.6 8.4 4.9 8 4.9C7.6 4.9 7.3 4.6 7.3 4.2C7.3 3.8 7.6 3.5 8 3.5Z" fill="currentColor"/><path d="M10 18C13.5 18 13.5 16.5 13.5 16.5V15H9.5V14H15.5C17 14 17 12 17 12V9C17 7.5 15.5 7.5 15.5 7.5H14V9C14 10.5 12.5 10.5 12.5 10.5H8.5C7 10.5 7 12 7 12V15C7 16.5 8.5 18 10 18ZM12 16.5C11.6 16.5 11.3 16.2 11.3 15.8C11.3 15.4 11.6 15.1 12 15.1C12.4 15.1 12.7 15.4 12.7 15.8C12.7 16.2 12.4 16.5 12 16.5Z" fill="currentColor"/>
+    </g>
+    <text x="37" y="31" fill="#1F2328" class="font-tech-name">PYTHON</text>
+    
+  </g>
+  <g id="tech-1">
+    <rect x="172" y="6" width="161" height="40" fill="#EAEFF5" stroke="#D0D7DE" stroke-width="1.2"/>
+    <line x1="172" y1="10" x2="172" y2="6" stroke="#0969DA" stroke-width="1.5"/>
+    <line x1="172" y1="6" x2="176" y2="6" stroke="#0969DA" stroke-width="1.5"/>
+    <line x1="329" y1="46" x2="333" y2="46" stroke="#0969DA" stroke-width="1.5"/>
+    <line x1="333" y1="42" x2="333" y2="46" stroke="#0969DA" stroke-width="1.5"/>
+    <g transform="translate(182, 16)" color="#0969DA">
+      <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M7 7H11C12.5 7 13 8 13 9C13 10 12.2 10.5 11 10.5L13 13H11L9.5 11H8.5V13H7V7ZM8.5 8.2V9.8H10.5C11.2 9.8 11.5 9.5 11.5 9C11.5 8.5 11.2 8.2 10.5 8.2H8.5Z" fill="currentColor"/>
+    </g>
+    <text x="208" y="31" fill="#1F2328" class="font-tech-name">RUST</text>
+    
+  </g>
+  <g id="tech-2">
+    <rect x="343" y="6" width="161" height="40" fill="#EAEFF5" stroke="#D0D7DE" stroke-width="1.2"/>
+    <line x1="343" y1="10" x2="343" y2="6" stroke="#0969DA" stroke-width="1.5"/>
+    <line x1="343" y1="6" x2="347" y2="6" stroke="#0969DA" stroke-width="1.5"/>
+    <line x1="500" y1="46" x2="504" y2="46" stroke="#0969DA" stroke-width="1.5"/>
+    <line x1="504" y1="42" x2="504" y2="46" stroke="#0969DA" stroke-width="1.5"/>
+    <g transform="translate(353, 16)" color="#0969DA">
+      <rect x="4" y="9" width="2" height="2" fill="currentColor"/><rect x="7" y="9" width="2" height="2" fill="currentColor"/><rect x="10" y="9" width="2" height="2" fill="currentColor"/><rect x="7" y="6" width="2" height="2" fill="currentColor"/><rect x="10" y="6" width="2" height="2" fill="currentColor"/><path d="M2 12C3 15 6 16 10 16C15 16 18 14 18 12C16 11.5 14 12 12 12C12 11 10 11 8 12C5 12 3 11.5 2 12Z" fill="currentColor"/>
+    </g>
+    <text x="379" y="31" fill="#1F2328" class="font-tech-name">DOCKER</text>
+    
+  </g>
+  <g id="tech-3">
+    <rect x="514" y="6" width="161" height="40" fill="#EAEFF5" stroke="#D0D7DE" stroke-width="1.2"/>
+    <line x1="514" y1="10" x2="514" y2="6" stroke="#0969DA" stroke-width="1.5"/>
+    <line x1="514" y1="6" x2="518" y2="6" stroke="#0969DA" stroke-width="1.5"/>
+    <line x1="671" y1="46" x2="675" y2="46" stroke="#0969DA" stroke-width="1.5"/>
+    <line x1="675" y1="42" x2="675" y2="46" stroke="#0969DA" stroke-width="1.5"/>
+    <g transform="translate(524, 16)" color="#0969DA">
+      <path d="M17.5 9.2L10.8 2.5C10.4 2.1 9.6 2.1 9.2 2.5L2.5 9.2C2.1 9.6 2.1 10.4 2.5 10.8L9.2 17.5C9.6 17.9 10.4 17.9 10.8 17.5L17.5 10.8C17.9 10.4 17.9 9.6 17.5 9.2ZM9.5 14.2C8.7 14.2 8.2 13.6 8.2 13C8.2 12.6 8.4 12.2 8.7 12V8.5L7.5 9.7C7.4 10.2 7 10.5 6.5 10.5C5.7 10.5 5.2 10 5.2 9.2C5.2 8.5 5.7 8 6.5 8C6.9 8 7.2 8.2 7.4 8.4L9.2 6.6V5.8C8.9 5.6 8.7 5.2 8.7 4.8C8.7 4 9.3 3.5 10 3.5C10.7 3.5 11.3 4 11.3 4.8C11.3 5.2 11.1 5.6 10.8 5.8V12C11.1 12.2 11.3 12.6 11.3 13C11.3 13.6 10.8 14.2 9.5 14.2Z" fill="currentColor"/>
+    </g>
+    <text x="550" y="31" fill="#1F2328" class="font-tech-name">GIT</text>
+    
+  </g>
+  <g id="tech-4">
+    <rect x="685" y="6" width="161" height="40" fill="#EAEFF5" stroke="#D0D7DE" stroke-width="1.2"/>
+    <line x1="685" y1="10" x2="685" y2="6" stroke="#0969DA" stroke-width="1.5"/>
+    <line x1="685" y1="6" x2="689" y2="6" stroke="#0969DA" stroke-width="1.5"/>
+    <line x1="842" y1="46" x2="846" y2="46" stroke="#0969DA" stroke-width="1.5"/>
+    <line x1="846" y1="42" x2="846" y2="46" stroke="#0969DA" stroke-width="1.5"/>
+    <g transform="translate(695, 16)" color="#0969DA">
+      <rect x="4" y="4" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" fill="currentColor"/><path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2"/>
+    </g>
+    <text x="721" y="31" fill="#1F2328" class="font-tech-name">FASTAPI</text>
+    
+  </g>
+</svg>

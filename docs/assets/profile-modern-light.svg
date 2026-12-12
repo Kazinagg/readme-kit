@@ -37,21 +37,21 @@
 
   <!-- STATUS PILL (UNDER AVATAR) -->
   <g transform="translate(53, 144)">
-    <rect x="0" y="0" width="84" height="20" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="0" y="0" width="85" height="20" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
     <circle cx="12" cy="10" r="3" fill="#16A34A"/>
-    <text x="20" y="13.5" fill="#16A34A" font-size="9.5" font-weight="700" class="font-sans">ACTIVE</text>
+    <text x="20" y="13.5" fill="#16A34A" font-size="9.5" font-weight="700" class="font-sans">AVAILABLE</text>
   </g>
 
   <!-- BADGE AND LOCATION PILLS (TOP RIGHT) -->
   <g transform="translate(636, 24)">
     <rect x="0" y="0" width="68" height="24" rx="12" fill="#F1F5F9" stroke="#4F46E5" stroke-width="1"/>
-    <text x="34" y="16" fill="#4F46E5" font-size="10.5" font-weight="700" text-anchor="middle" class="font-sans">TIER_1</text>
+    <text x="34" y="16" fill="#4F46E5" font-size="10.5" font-weight="700" text-anchor="middle" class="font-sans">LVL_99</text>
     <rect x="76" y="0" width="114" height="24" rx="12" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
     <text x="133" y="16" fill="#64748B" font-size="10.5" font-weight="500" text-anchor="middle" class="font-sans">REMOTE // UTC+3</text>
   </g>
 
   <!-- NAME TYPOGRAPHY -->
-  <text x="180" y="56" fill="url(#modern-profile-accent-grad)" font-size="26" font-weight="800" letter-spacing="-0.02em" class="font-sans">MODERN DEVELOPER</text>
+  <text x="180" y="56" fill="url(#modern-profile-accent-grad)" font-size="26" font-weight="800" letter-spacing="-0.02em" class="font-sans">ALEX DEVELOPER</text>
 
   <!-- ROLE PILL -->
   <g transform="translate(180, 72)">

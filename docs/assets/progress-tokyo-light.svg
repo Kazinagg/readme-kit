@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 68" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      .font-prog-lbl { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 11px; font-weight: bold; letter-spacing: 0.5px; }
+      .font-prog-val { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 12px; font-weight: 900; }
+      .font-prog-sub { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 11px; font-weight: bold; }
+    </style>
+  </defs>
+  
+  <rect x="1" y="2" width="848" height="65" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="1" y1="2" x2="849" y2="2" stroke="#2E56B6" stroke-width="2"/>
+
+  <!-- Label & Percentage Header -->
+  <text x="14" y="19" fill="#1E3A8A" class="font-prog-lbl">■ V5.2 RELEASE PIPELINE</text>
+  <rect x="776" y="7" width="60" height="15" fill="#F1F5F9" stroke="#0284C7" stroke-width="1"/>
+  <text x="806" y="19" fill="#0284C7" text-anchor="middle" class="font-prog-val">88%</text>
+
+  <!-- Track & Segments -->
+  <rect x="13" y="27" width="824" height="16" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+  <g id="segments">
+    <rect x="14.0" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="39.8" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="65.5" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="91.2" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="117.0" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="142.8" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="168.5" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="194.2" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="220.0" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="245.8" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="271.5" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="297.2" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="323.0" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="348.8" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="374.5" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="400.2" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="426.0" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="451.8" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="477.5" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="503.2" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="529.0" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="554.8" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="580.5" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="606.2" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="632.0" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="657.8" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="683.5" y="28" width="23.8" height="14" fill="#2E56B6" fill-opacity="1.0"/>
+    <rect x="709.2" y="28" width="23.8" height="14" fill="#0284C7" fill-opacity="1.0"/>
+    <rect x="735.0" y="28" width="23.8" height="14" fill="#E2E8F0" fill-opacity="0.2"/>
+    <rect x="760.8" y="28" width="23.8" height="14" fill="#E2E8F0" fill-opacity="0.2"/>
+    <rect x="786.5" y="28" width="23.8" height="14" fill="#E2E8F0" fill-opacity="0.2"/>
+    <rect x="812.2" y="28" width="23.8" height="14" fill="#E2E8F0" fill-opacity="0.2"/>
+  </g>
+
+  <!-- Subtext & Milestone Ticks -->
+  <text x="14" y="56" fill="#64748B" class="font-prog-sub">All styles, full docs matrix &amp; Pyodide Studio ready</text>
+  <text x="836" y="56" fill="#64748B" text-anchor="end" class="font-prog-sub">0% ── 50% ── 100%</text>
+</svg>

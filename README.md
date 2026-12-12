@@ -4,17 +4,19 @@
 
 <div align="center">
 
-<img src="assets/generated/header-readme.svg?v=c50c81a4" width="100%" alt="README KIT" />
+<img src="assets/generated/header-readme.svg?v=cbc1e847" width="100%" alt="README KIT" />
 
 <br/><br/>
 
 <a href="https://kazinagg.github.io/readme-kit/"><img src="assets/generated/chip-readme-demo.svg?v=b8cb657b" alt="🌐 ИНТЕРАКТИВНЫЙ САЙТ / ДЕМО" /></a>
 &nbsp;&nbsp;
+<a href="https://kazinagg.github.io/readme-kit/studio/"><img src="assets/generated/chip-readme-studio.svg?v=1e0bfe4b" alt="▶ ONLINE STUDIO (WASM)" /></a>
+&nbsp;&nbsp;
 <a href="CATALOG.md"><img src="assets/generated/chip-readme-catalog.svg?v=83d4d58f" alt="[DOCS] КАТАЛОГ СТИЛЕЙ И БЛОКОВ" /></a>
 &nbsp;&nbsp;
 <a href="EXAMPLES.md"><img src="assets/generated/chip-readme-examples.svg?v=77a0e908" alt="[SPEC] СИСТЕМА КАСТОМИЗАЦИИ" /></a>
 &nbsp;&nbsp;
-<a href="#top"><img src="assets/generated/chip-readme-version.svg?v=84695b95" alt="● v5.1.0 STABLE" /></a>
+<a href="#top"><img src="assets/generated/chip-readme-version.svg?v=6d789f4c" alt="● v5.2.0 STABLE" /></a>
 &nbsp;&nbsp;
 <a href="https://github.com/Kazinagg/readme-kit/stargazers"><img src="assets/generated/chip-readme-stars.svg?v=7f5510c1" alt="★ 2" /></a>
 &nbsp;&nbsp;
@@ -32,7 +34,7 @@
 
 ## 01 // Телеметрия системы (System Telemetry)
 
-<img src="assets/generated/metrics-readme.svg?v=c734944a" width="100%" alt="Metrics" />
+<img src="assets/generated/metrics-readme.svg?v=f167fe76" width="100%" alt="Metrics" />
 
 <br/>
 
@@ -58,7 +60,7 @@
 
 <br/>
 
-## 03 // Флагманские компоненты v5.1 (Showcase)
+## 03 // Флагманские компоненты v5.2 (Showcase)
 
 ### 1. Modern Vector Style — Карточка профиля разработчика
 > 🔵 **Стиль Modern (`style="modern" theme="slate-dark"`):** Четкие 1px векторные контуры, сглаженные скругления, бейджи специализации и кривые Безье.
@@ -70,7 +72,7 @@
 ### 2. Hand-Drawn Sketch Style — График динамики звёзд
 > ✏️ **Стиль Sketch (`style="sketch" theme="excali-dark"`):** Живой рукописный штрих (Rough Jitter), двойные контуры, карандашная штриховка и шрифт заметок.
 
-<img src="assets/generated/starchart-readme-demo.svg?v=3d18d678" width="100%" alt="OPEN SOURCE STARS TRAJECTORY" />
+<img src="assets/generated/starchart-readme-demo.svg?v=6c3eeec7" width="100%" alt="OPEN SOURCE STARS TRAJECTORY" />
 
 <br/>
 
@@ -238,7 +240,7 @@ python -m generator.cli studio
 <br/>
 
 <details >
-<summary><kbd>▶ CLI_COMMANDS.LIST</kbd> <b>[ НАЖМИТЕ ДЛЯ СВОРАЧИВАНИЯ / РАЗВОРАЧИВАНИЯ ]</b> <code>[CLICK TO EXPAND]</code></summary>
+<summary><kbd>▶ CLI_COMMANDS.LIST</kbd> <b>[ CLICK TO EXPAND / COLLAPSE ]</b> <code>[CLICK TO EXPAND]</code></summary>
 
 <br/>
 

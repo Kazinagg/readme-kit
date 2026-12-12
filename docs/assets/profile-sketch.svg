@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 190" width="100%" height="100%">
   <defs>
         <pattern id="profileSketch-hatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="0" x2="0" y2="10" stroke="#A78BFA" stroke-width="1.3" opacity="0.45" />
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#818CF8" stroke-width="1.3" opacity="0.45" />
     </pattern>
     <pattern id="profileSketch-crosshatch" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="0" x2="0" y2="12" stroke="#6EE7B7" stroke-width="1.2" opacity="0.4" />
-      <line x1="0" y1="0" x2="12" y2="0" stroke="#6EE7B7" stroke-width="1.2" opacity="0.4" />
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#34D399" stroke-width="1.2" opacity="0.4" />
+      <line x1="0" y1="0" x2="12" y2="0" stroke="#34D399" stroke-width="1.2" opacity="0.4" />
     </pattern>
     <pattern id="profileSketch-hatch-accent" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="0" x2="0" y2="10" stroke="#6EE7B7" stroke-width="1.3" opacity="0.5" />
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#34D399" stroke-width="1.3" opacity="0.5" />
     </pattern>
     <linearGradient id="profileSketch-tape" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
@@ -26,88 +26,88 @@
   </defs>
 
   <!-- Chassis -->
-  <rect x="4" y="4" width="842" height="182" rx="4.0" fill="rgba(18, 18, 18, 0.95)" fill-opacity="1.0" />
-    <path d="M 0.83 4.3 Q 426.67 2.78 848.55 4.02" stroke="#E0E0E0" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 1.22 4.6 Q 426.01 4.43 849.0 4.38" stroke="#E0E0E0" stroke-width="1.36" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 845.95 1.42 Q 847.09 93.2 845.77 189.24" stroke="#E0E0E0" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 846.32 1.7 Q 844.59 95.9 846.17 189.55" stroke="#E0E0E0" stroke-width="1.36" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 849.71 187.18 Q 424.56 186.27 0.37 185.85" stroke="#E0E0E0" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 849.92 185.38 Q 424.81 185.24 0.86 186.24" stroke="#E0E0E0" stroke-width="1.36" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 3.37 188.85 Q 3.99 95.7 4.17 1.64" stroke="#E0E0E0" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 3.86 189.24 Q 3.47 93.9 4.49 1.87" stroke="#E0E0E0" stroke-width="1.36" stroke-linecap="round" fill="none" opacity="0.75" />
+  <rect x="4" y="4" width="842" height="182" rx="4.0" fill="rgba(28, 30, 36, 0.95)" fill-opacity="1.0" />
+    <path d="M 0.83 4.3 Q 426.67 2.78 848.55 4.02" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 1.22 4.6 Q 426.01 4.43 849.0 4.38" stroke="#94A3B8" stroke-width="1.36" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 845.95 1.42 Q 847.09 93.2 845.77 189.24" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 846.32 1.7 Q 844.59 95.9 846.17 189.55" stroke="#94A3B8" stroke-width="1.36" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 849.71 187.18 Q 424.56 186.27 0.37 185.85" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 849.92 185.38 Q 424.81 185.24 0.86 186.24" stroke="#94A3B8" stroke-width="1.36" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 3.37 188.85 Q 3.99 95.7 4.17 1.64" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 3.86 189.24 Q 3.47 93.9 4.49 1.87" stroke="#94A3B8" stroke-width="1.36" stroke-linecap="round" fill="none" opacity="0.75" />
 
   <!-- Polaroid Avatar -->
-  <rect x="24" y="20" width="116" height="148" rx="4.0" fill="rgba(28, 28, 28, 0.90)" fill-opacity="1.0" />
-    <path d="M 22.1 20.57 Q 82.22 20.93 141.74 20.22" stroke="#E0E0E0" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 22.44 20.82 Q 81.29 18.72 142.15 20.53" stroke="#E0E0E0" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 140.48 18.95 Q 138.91 93.62 140.02 170.5" stroke="#E0E0E0" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 140.74 17.2 Q 140.33 93.76 140.38 170.76" stroke="#E0E0E0" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 143.11 167.19 Q 82.1 168.81 22.97 167.04" stroke="#E0E0E0" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 141.33 167.71 Q 81.38 166.81 21.21 167.59" stroke="#E0E0E0" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 24.63 171.11 Q 25.25 92.37 24.59 19.06" stroke="#E0E0E0" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 24.87 169.33 Q 25.34 94.77 24.83 17.29" stroke="#E0E0E0" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
+  <rect x="24" y="20" width="116" height="148" rx="4.0" fill="rgba(38, 41, 50, 0.90)" fill-opacity="1.0" />
+    <path d="M 22.1 20.57 Q 82.22 20.93 141.74 20.22" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 22.44 20.82 Q 81.29 18.72 142.15 20.53" stroke="#94A3B8" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 140.48 18.95 Q 138.91 93.62 140.02 170.5" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 140.74 17.2 Q 140.33 93.76 140.38 170.76" stroke="#94A3B8" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 143.11 167.19 Q 82.1 168.81 22.97 167.04" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 141.33 167.71 Q 81.38 166.81 21.21 167.59" stroke="#94A3B8" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 24.63 171.11 Q 25.25 92.37 24.59 19.06" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 24.87 169.33 Q 25.34 94.77 24.83 17.29" stroke="#94A3B8" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
   <polygon points="58 14, 106 14, 102 30, 54 30" fill="url(#profileSketch-tape)"/>
-  <rect x="32" y="32" width="100" height="96" rx="4.0" fill="rgba(18, 18, 18, 0.95)" fill-opacity="1.0" />
-    <path d="M 30.0 31.47 Q 82.96 33.67 132.44 31.91" stroke="#E0E0E0" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 30.56 31.94 Q 80.69 33.0 132.91 32.29" stroke="#E0E0E0" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 132.5 31.98 Q 131.89 80.6 130.9 128.38" stroke="#E0E0E0" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 132.76 30.22 Q 131.55 78.98 131.48 128.86" stroke="#E0E0E0" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 133.15 128.62 Q 81.86 128.57 30.21 127.69" stroke="#E0E0E0" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 133.48 128.86 Q 81.58 127.01 30.73 128.11" stroke="#E0E0E0" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 32.94 128.02 Q 32.77 81.49 31.64 31.12" stroke="#E0E0E0" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 31.19 128.57 Q 30.84 81.15 32.07 31.45" stroke="#E0E0E0" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+  <rect x="32" y="32" width="100" height="96" rx="4.0" fill="rgba(28, 30, 36, 0.95)" fill-opacity="1.0" />
+    <path d="M 30.0 31.47 Q 82.96 33.67 132.44 31.91" stroke="#94A3B8" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 30.56 31.94 Q 80.69 33.0 132.91 32.29" stroke="#94A3B8" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 132.5 31.98 Q 131.89 80.6 130.9 128.38" stroke="#94A3B8" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 132.76 30.22 Q 131.55 78.98 131.48 128.86" stroke="#94A3B8" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 133.15 128.62 Q 81.86 128.57 30.21 127.69" stroke="#94A3B8" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 133.48 128.86 Q 81.58 127.01 30.73 128.11" stroke="#94A3B8" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 32.94 128.02 Q 32.77 81.49 31.64 31.12" stroke="#94A3B8" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 31.19 128.57 Q 30.84 81.15 32.07 31.45" stroke="#94A3B8" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
   <g>
-    <circle cx="82" cy="66" r="17" fill="none" stroke="#A78BFA" stroke-width="1.8"/>
-    <circle cx="77" cy="65" r="1.5" fill="#A78BFA"/>
-    <circle cx="87" cy="65" r="1.5" fill="#A78BFA"/>
-    <path d="M 76 73 Q 82 78 88 73" fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M 42 118 Q 82 92 122 118" fill="none" stroke="#A78BFA" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="82" cy="66" r="17" fill="none" stroke="#818CF8" stroke-width="1.8"/>
+    <circle cx="77" cy="65" r="1.5" fill="#818CF8"/>
+    <circle cx="87" cy="65" r="1.5" fill="#818CF8"/>
+    <path d="M 76 73 Q 82 78 88 73" fill="none" stroke="#818CF8" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M 42 118 Q 82 92 122 118" fill="none" stroke="#818CF8" stroke-width="1.8" stroke-linecap="round"/>
   </g>
-  <text x="82" y="150" fill="#6EE7B7" font-size="10.5" font-weight="700" text-anchor="middle" class="font-sketch">● SKETCHING DR</text>
+  <text x="82" y="150" fill="#34D399" font-size="10.5" font-weight="700" text-anchor="middle" class="font-sketch">● AVAILABLE</text>
 
   <!-- Top Right Pills -->
-  <rect x="619" y="20" width="77" height="24" rx="4.0" fill="rgba(28, 28, 28, 0.90)" fill-opacity="1.0" />
-    <path d="M 616.72 20.19 Q 658.14 21.35 698.69 21.16" stroke="#6EE7B7" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 617.13 20.51 Q 656.45 21.26 698.91 19.37" stroke="#6EE7B7" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 695.02 17.5 Q 695.29 32.0 695.58 46.06" stroke="#6EE7B7" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 695.58 17.96 Q 696.03 31.46 696.03 46.41" stroke="#6EE7B7" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 698.68 45.15 Q 655.95 43.16 616.21 43.68" stroke="#6EE7B7" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 698.9 43.36 Q 658.2 44.13 616.73 44.11" stroke="#6EE7B7" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 617.87 45.35 Q 618.65 32.36 619.21 18.68" stroke="#6EE7B7" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 618.46 45.84 Q 618.74 31.17 619.53 18.91" stroke="#6EE7B7" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
-  <text x="657" y="36" fill="#6EE7B7" font-size="11" font-weight="700" text-anchor="middle" class="font-sketch">★ DRAFT_01</text>
-  <rect x="708" y="20" width="118" height="24" rx="4.0" fill="rgba(28, 28, 28, 0.90)" fill-opacity="1.0" />
-    <path d="M 706.92 19.0 Q 768.59 18.7 828.75 18.82" stroke="#E0E0E0" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 705.18 19.56 Q 768.07 20.5 828.96 19.42" stroke="#E0E0E0" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 825.08 17.56 Q 825.38 32.09 825.64 46.12" stroke="#E0E0E0" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 825.62 18.0 Q 825.95 31.38 826.08 46.46" stroke="#E0E0E0" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 828.74 42.81 Q 766.4 44.11 706.42 44.89" stroke="#E0E0E0" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 828.95 43.41 Q 766.94 43.37 706.69 43.15" stroke="#E0E0E0" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 708.08 46.55 Q 709.46 30.57 707.01 17.49" stroke="#E0E0E0" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 708.42 46.8 Q 709.18 32.6 707.57 17.95" stroke="#E0E0E0" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
-  <text x="767" y="36" fill="#9CA3AF" font-size="11" font-weight="500" text-anchor="middle" class="font-sketch">REMOTE // UTC+3</text>
+  <rect x="626" y="20" width="70" height="24" rx="4.0" fill="rgba(38, 41, 50, 0.90)" fill-opacity="1.0" />
+    <path d="M 624.34 20.82 Q 662.11 18.22 698.69 21.16" stroke="#34D399" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 624.63 19.09 Q 659.57 20.88 698.91 19.37" stroke="#34D399" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 695.02 17.5 Q 695.29 32.0 695.58 46.06" stroke="#34D399" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 695.58 17.96 Q 696.03 31.46 696.03 46.41" stroke="#34D399" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 698.68 45.15 Q 659.92 43.63 623.83 44.31" stroke="#34D399" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 698.9 43.36 Q 661.33 43.76 624.23 44.6" stroke="#34D399" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 625.5 45.97 Q 626.58 33.3 626.83 16.91" stroke="#34D399" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 625.96 46.34 Q 624.99 33.3 625.11 17.49" stroke="#34D399" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+  <text x="661" y="36" fill="#34D399" font-size="11" font-weight="700" text-anchor="middle" class="font-sketch">★ LVL_99</text>
+  <rect x="708" y="20" width="118" height="24" rx="4.0" fill="rgba(38, 41, 50, 0.90)" fill-opacity="1.0" />
+    <path d="M 706.92 19.0 Q 768.59 18.7 828.75 18.82" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 705.18 19.56 Q 768.07 20.5 828.96 19.42" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 825.08 17.56 Q 825.38 32.09 825.64 46.12" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 825.62 18.0 Q 825.95 31.38 826.08 46.46" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 828.74 42.81 Q 766.4 44.11 706.42 44.89" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 828.95 43.41 Q 766.94 43.37 706.69 43.15" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 708.08 46.55 Q 709.46 30.57 707.01 17.49" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 708.42 46.8 Q 709.18 32.6 707.57 17.95" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+  <text x="767" y="36" fill="#94A3B8" font-size="11" font-weight="500" text-anchor="middle" class="font-sketch">REMOTE // UTC+3</text>
 
   <!-- Name & Underline -->
-  <text x="162" y="52" fill="#A78BFA" font-size="26" font-weight="700" class="font-sketch">SKETCH ARCHITECT</text>
-  <path d="M 163.06 59.13 Q 293.91 61.13 424.04 59.52" stroke="#6EE7B7" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 161.29 59.67 Q 292.63 61.44 424.59 59.98" stroke="#6EE7B7" stroke-width="2.04" stroke-linecap="round" fill="none" opacity="0.75" />
+  <text x="162" y="52" fill="#818CF8" font-size="26" font-weight="700" class="font-sketch">ALEX DEVELOPER</text>
+  <path d="M 163.06 59.13 Q 275.78 58.99 393.99 59.07" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 161.29 59.67 Q 278.34 60.27 392.23 59.61" stroke="#34D399" stroke-width="2.04" stroke-linecap="round" fill="none" opacity="0.75" />
 
   <!-- Role Sticker -->
-  <rect x="162" y="74" width="181" height="24" rx="4.0" fill="rgba(28, 28, 28, 0.90)" fill-opacity="1.0" />
-    <path d="M 159.86 74.34 Q 253.1 75.32 345.5 74.97" stroke="#FDE047" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 160.25 74.63 Q 251.47 75.29 345.76 73.22" stroke="#FDE047" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 341.83 71.31 Q 342.01 85.72 342.4 99.87" stroke="#FDE047" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 342.42 71.8 Q 343.25 85.69 342.88 100.26" stroke="#FDE047" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 345.49 98.96 Q 250.92 97.13 159.35 97.82" stroke="#FDE047" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 345.75 97.21 Q 253.23 98.16 159.84 98.22" stroke="#FDE047" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 161.02 99.49 Q 161.86 86.57 162.35 72.83" stroke="#FDE047" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 161.57 99.95 Q 161.57 85.0 162.64 71.1" stroke="#FDE047" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
-  <text x="172" y="90" fill="#FDE047" font-size="12" font-weight="600" class="font-sketch">CREATIVE TECH DESIGNER</text>
+  <rect x="162" y="74" width="233" height="24" rx="4.0" fill="rgba(38, 41, 50, 0.90)" fill-opacity="1.0" />
+    <path d="M 159.86 74.34 Q 278.98 75.19 397.33 74.81" stroke="#FBBF24" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 160.25 74.63 Q 277.58 75.39 397.62 73.08" stroke="#FBBF24" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 396.07 71.14 Q 393.76 85.47 394.23 99.7" stroke="#FBBF24" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 394.29 71.67 Q 395.46 85.88 394.74 100.12" stroke="#FBBF24" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 397.32 98.79 Q 276.79 97.0 159.35 97.82" stroke="#FBBF24" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 397.62 97.08 Q 279.33 98.26 159.84 98.22" stroke="#FBBF24" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 161.02 99.49 Q 161.86 86.57 162.35 72.83" stroke="#FBBF24" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 161.57 99.95 Q 161.57 85.0 162.64 71.1" stroke="#FBBF24" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+  <text x="172" y="90" fill="#FBBF24" font-size="12" font-weight="600" class="font-sketch">SYSTEMS &amp; CLOUD ARCHITECT</text>
 
   <!-- Bio -->
-  <text x="162" y="128" fill="#F3F4F6" font-size="13" font-weight="500" class="font-sketch">Drafting blueprints, handmade diagrams, and zero-dependency SVG kits.</text>
+  <text x="162" y="128" fill="#F8FAFC" font-size="13" font-weight="500" class="font-sketch">Engineering deterministic SVG instruments and resilient developer runtimes.</text>
 
   <!-- Draft Note & Star -->
-  <path d="M 719.9,159.9 L 724.4,173.3 L 713.9,164.8 L 726.2,165.5 L 715.7,172.6 L 720.2,159.9" stroke="#6EE7B7" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <text x="822" y="170" fill="#9CA3AF" font-size="10.5" font-weight="600" text-anchor="end" class="font-sketch">// signed profile</text>
+  <path d="M 719.9,159.9 L 724.4,173.3 L 713.9,164.8 L 726.2,165.5 L 715.7,172.6 L 720.2,159.9" stroke="#34D399" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <text x="822" y="170" fill="#94A3B8" font-size="10.5" font-weight="600" text-anchor="end" class="font-sketch">// signed profile</text>
 </svg>

@@ -414,7 +414,12 @@ def _generate_compact_header(style=None, primary=None, accent=None,
     border = c["border"]
     text_main = c["text_main"]
     text_dim = c["text_dim"]
-    st = theme_name
+    if theme_name in ("tactical", "amber", "amber_crt"):
+        st = "tactical"
+    elif theme_name in ("minimal", "clean-mono", "clean_mono", "academic-paper", "academic_paper", "corporate-blue", "corporate_blue", "tokyo", "tokyo_night", "swiss-mono", "swiss_mono", "executive-slate", "executive_slate"):
+        st = "minimal"
+    else:
+        st = "cyberpunk"
     h = height if height else 84
 
 

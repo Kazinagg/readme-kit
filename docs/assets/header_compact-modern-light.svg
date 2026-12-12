@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 76" width="100%" height="100%">
+  <defs>
+    <style>
+      
+
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    .font-mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, monospace; }
+    .btn-hover { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .btn-hover:hover { opacity: 0.85; }
+
+      @keyframes pulseLiveDot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.35; transform: scale(0.8); }
+      }
+      .live-dot { animation: pulseLiveDot 2.2s infinite ease-in-out; }
+    </style>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+  </defs>
+
+  <!-- Modern Card Background with rounded corners & top glow highlight -->
+  <rect x="2" y="2" width="846" height="72" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+  <path d="M 16 2 L 834 2" stroke="url(#headerGrad)" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Clean Vector Typography -->
+  <text x="32" y="34" font-size="20" font-weight="700" fill="url(#headerGrad)" class="font-sans" letter-spacing="-0.3">STORAGE MODULE</text>
+  <g transform="translate(32, 52)">
+    <circle cx="4" cy="-3" r="3.5" fill="#16A34A" class="live-dot"/>
+    <text x="14" y="0" fill="#64748B" font-size="11" font-weight="500" class="font-sans">Compact low-profile subsystem banner</text>
+  </g>
+
+  <!-- Modern Pill Tag Badge -->
+  <g transform="translate(716, 24)">
+    <rect x="0" y="0" width="110" height="28" rx="14" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="14" cy="14" r="3" fill="#0284C7"/>
+    <text x="59" y="18" fill="#0F172A" font-size="11" font-weight="600" text-anchor="middle" class="font-sans">MODULE_OK</text>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "theme": "minimal",
+  "name": "Tokyo Minimal Grid",
+  "style": "pixel",
+  "primary": "#4F8BFF",
+  "secondary": "#A855F7",
+  "accent": "#06B6D4",
+  "success": "#10B981",
+  "warning": "#F59E0B",
+  "bg_glass": "rgba(15, 18, 30, 0.85)",
+  "border_subtle": "rgba(41, 46, 66, 0.85)"
+}

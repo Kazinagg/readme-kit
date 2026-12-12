@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 48" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      .font-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+    </style>
+  </defs>
+  <!-- Body Chassis -->
+  <polygon points="12 2, 838 2, 848 12, 848 36, 838 46, 12 46, 2 36, 2 12" fill="rgba(20, 14, 6, 0.88)" stroke="#F59E0B" stroke-width="1.5"/>
+  <!-- Badges & Accents -->
+  <polygon points="34 10, 192 10, 199 17, 199 31, 192 38, 34 38" fill="rgba(30, 22, 10, 0.82)" stroke="#f85149" stroke-width="1.5"/><text x="116" y="28" fill="#f85149" font-size="11" font-weight="bold" text-anchor="middle" class="font-mono">▲ CRITICAL // HAZARD</text>
+  <polygon points="10 8, 16 8, 8 20, 2 20" fill="#F59E0B" opacity="0.6"/><polygon points="20 8, 26 8, 18 20, 12 20" fill="#F59E0B" opacity="0.6"/><circle cx="825" cy="24" r="8" fill="none" stroke="#F59E0B" stroke-width="1.5"/><polygon points="822 24, 828 20, 828 28" fill="#F59E0B"/>
+  <!-- Text Content (Properly offset past badge edge) -->
+  <text x="213" y="22" fill="#FFFBEB" font-size="11" font-weight="bold" letter-spacing="0.5" class="font-mono">CRITICAL DEPRECATION NOTICE</text>
+  <text x="213" y="36" fill="#EA580C" font-size="11" class="font-mono">Unhashed remote image links can stall behind CDN proxy caches.</text>
+</svg>

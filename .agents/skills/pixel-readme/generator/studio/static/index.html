@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>READMEKIT // REPO & PROFILE STUDIO v6.5</title>
+  <title>READMEKIT // REPO & PROFILE STUDIO v5.2.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
     <div class="brand">
       <span class="glyph"></span>
       <span>READMEKIT</span>
-      <span class="brand-badge">STUDIO v6.5</span>
+      <span class="brand-badge">STUDIO v5.2.0</span>
     </div>
 
     <!-- CENTER NAV ACTIONS -->
@@ -24,6 +24,8 @@
       <button class="nav-btn btn-cyan" id="btn-toggle-catalog" onclick="toggleCatalogSidebar()" title="Toggle Component Catalog"><svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" style="vertical-align:-1px;margin-right:4px;"><path d="M1.5 2.5A.5.5 0 0 1 2 2h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5v-2zM2 1a1.5 1.5 0 0 0-1.5 1.5v2A1.5 1.5 0 0 0 2 6h12a1.5 1.5 0 0 0 1.5-1.5v-2A1.5 1.5 0 0 0 14 1H2zm-.5 7.5A.5.5 0 0 1 2 8h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5v-2zM2 7a1.5 1.5 0 0 0-1.5 1.5v2A1.5 1.5 0 0 0 2 12h12a1.5 1.5 0 0 0 1.5-1.5v-2A1.5 1.5 0 0 0 14 7H2zm-1.5 6.5a.5.5 0 0 1 .5-.5h12a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5v-1z"/></svg>Catalog</button>
       <button class="nav-btn btn-purple" id="btn-theme-studio" onclick="openThemeStudio()" title="Theme Creator & Harmonizer">Theme Studio</button>
       <button class="nav-btn btn-green" id="btn-git-push" onclick="pushReadmeToGit()" title="Safely stage only README and assets and push to git"><svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" style="vertical-align:-1px;margin-right:4px;"><path d="M1 2.75C1 1.784 1.784 1 2.75 1h10.5c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 13.25 15H2.75A1.75 1.75 0 0 1 1 13.25Zm7.75 2.5a.75.75 0 0 0-1.5 0v3.44l-1.22-1.22a.75.75 0 0 0-1.06 1.06l2.5 2.5a.75.75 0 0 0 1.06 0l2.5-2.5a.75.75 0 1 0-1.06-1.06L8.75 8.69Z"/></svg>Push to Git</button>
+      <button class="nav-btn btn-green" id="btn-export-zip" style="display:none;" onclick="exportProjectZip()" title="Download compiled README.md, template, and all generated SVGs as ZIP">Export ZIP</button>
+      <button class="nav-btn btn-cyan" id="btn-export-md" style="display:none;" onclick="exportCompiledMarkdown()" title="Download compiled README.md">Download MD</button>
       <button class="nav-btn btn-amber" id="btn-debug" onclick="toggleDebugMode()" title="Toggle Alignment Overlay">Grid</button>
       <button class="nav-btn active-btn" id="btn-toggle-inspector" onclick="toggleInspector()" title="Toggle Block Inspector">Inspector</button>
     </div>
@@ -58,7 +60,7 @@
         <div class="catalog-title">
           <svg viewBox="0 0 16 16" width="15" height="15" fill="var(--studio-teal)"><path d="M1.5 2.5A.5.5 0 0 1 2 2h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5v-2zM2 1a1.5 1.5 0 0 0-1.5 1.5v2A1.5 1.5 0 0 0 2 6h12a1.5 1.5 0 0 0 1.5-1.5v-2A1.5 1.5 0 0 0 14 1H2zm-.5 7.5A.5.5 0 0 1 2 8h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5v-2zM2 7a1.5 1.5 0 0 0-1.5 1.5v2A1.5 1.5 0 0 0 2 12h12a1.5 1.5 0 0 0 1.5-1.5v-2A1.5 1.5 0 0 0 14 7H2zm-1.5 6.5a.5.5 0 0 1 .5-.5h12a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5v-1z"/></svg>
           <span>CATALOG</span>
-          <span class="char-badge badge-optimal" id="catalog-count-badge">16 BLOCKS</span>
+          <span class="char-badge badge-optimal" id="catalog-count-badge">17 BLOCKS</span>
         </div>
         <button class="nav-btn" onclick="toggleCatalogSidebar()" title="Collapse Catalog" style="padding:2px 6px;">&times;</button>
       </div>
@@ -72,6 +74,7 @@
         <button class="cat-tag-btn" data-cat="hero" onclick="filterCatalogCategory('hero')">HERO</button>
         <button class="cat-tag-btn" data-cat="containers" onclick="filterCatalogCategory('containers')">CONTAINERS</button>
         <button class="cat-tag-btn" data-cat="navigation" onclick="filterCatalogCategory('navigation')">NAV</button>
+        <button class="cat-tag-btn" data-cat="badges" onclick="filterCatalogCategory('badges')">BADGES</button>
         <button class="cat-tag-btn" data-cat="content" onclick="filterCatalogCategory('content')">CONTENT</button>
         <button class="cat-tag-btn" data-cat="metrics" onclick="filterCatalogCategory('metrics')">METRICS</button>
         <button class="cat-tag-btn" data-cat="social" onclick="filterCatalogCategory('social')">PROFILES</button>
@@ -166,6 +169,11 @@
             <select id="sel-global-preset"><option value="custom">custom</option></select>
           </div>
         </div>
+      </div>
+
+      <div id="starter-readonly-banner" style="display:none;max-width:920px;margin:0 auto 12px;padding:10px 14px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.45);border-radius:6px;align-items:center;justify-content:space-between;gap:12px;font-family:var(--studio-font-mono);font-size:12px;">
+        <span style="color:#f59e0b;">[READ-ONLY STARTER] Canonical package templates cannot be overwritten directly. Clone it to your workspace to edit.</span>
+        <button class="nav-btn btn-amber" onclick="cloneCurrentStarterTemplate()">Clone to Workspace</button>
       </div>
 
       <div class="gh-readme-wrapper">
@@ -742,20 +750,108 @@
         </div>
         <div class="control-group">
           <label>Main Title</label>
-          <input type="text" id="inp-social-title" value="PIXEL README KIT" oninput="debounceRender()">
+          <input type="text" id="inp-social-title" value="READMEKIT" oninput="debounceRender()">
         </div>
         <div class="control-group">
           <label>Description Subtitle</label>
-          <input type="text" id="inp-social-sub" value="Retro-Futuristic HUD & Sci-Fi Infographics" oninput="debounceRender()">
+          <input type="text" id="inp-social-sub" value="Universal Customization System & SVG Infographics" oninput="debounceRender()">
         </div>
         <div class="control-row">
           <div class="control-group">
             <label>Repository</label>
-            <input type="text" id="inp-social-repo" value="Kazinagg/pixel-readme-kit" oninput="debounceRender()">
+            <input type="text" id="inp-social-repo" value="Kazinagg/readme-kit" oninput="debounceRender()">
           </div>
           <div class="control-group">
             <label>Tags (comma-separated)</label>
             <input type="text" id="inp-social-tags" value="PYTHON,SVG,CYBERPUNK" oninput="debounceRender()">
+          </div>
+        </div>
+      </div>
+
+      <!-- 16. STARCHART ATTRIBUTES -->
+      <div class="inspector-section" id="section-starchart" style="display:none;">
+        <div class="section-header">
+          <span>2. STAR GROWTH TRAJECTORY</span>
+        </div>
+        <div class="control-row">
+          <div class="control-group">
+            <label>Repository (owner/repo)</label>
+            <input type="text" id="inp-starchart-repo" value="Kazinagg/readme-kit" oninput="debounceRender()">
+          </div>
+          <div class="control-group">
+            <label>Chart Title</label>
+            <input type="text" id="inp-starchart-title" value="STAR GROWTH TRAJECTORY" oninput="debounceRender()">
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Data Points (comma-separated numbers)</label>
+          <input type="text" id="inp-starchart-points" value="15,65,190,480,950,1650" oninput="debounceRender()">
+        </div>
+        <div class="control-row">
+          <div class="control-group">
+            <label>Current Stars</label>
+            <input type="text" id="inp-starchart-current" value="1,650" oninput="debounceRender()">
+          </div>
+          <div class="control-group">
+            <label>Growth Delta</label>
+            <input type="text" id="inp-starchart-delta" value="+78% past 6m" oninput="debounceRender()">
+          </div>
+          <div class="control-group">
+            <label>Period</label>
+            <input type="text" id="inp-starchart-period" value="6M" oninput="debounceRender()">
+          </div>
+        </div>
+        <div class="control-group">
+          <label class="checkbox-row" style="margin-top:4px;">
+            <input type="checkbox" id="chk-starchart-autofetch" onchange="debounceRender()">
+            <span>Auto-fetch live stars during compile (<code>auto_fetch="true"</code>)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 17. PROFILE DOSSIER ATTRIBUTES -->
+      <div class="inspector-section" id="section-profile" style="display:none;">
+        <div class="section-header">
+          <span>2. DEVELOPER PROFILE DOSSIER</span>
+        </div>
+        <div class="control-row">
+          <div class="control-group">
+            <label>Developer Name</label>
+            <input type="text" id="inp-profile-name" value="ALEX DEVELOPER" oninput="debounceRender()">
+          </div>
+          <div class="control-group">
+            <label>Role / Specialization</label>
+            <input type="text" id="inp-profile-role" value="FULLSTACK &amp; SYSTEMS ARCHITECT" oninput="debounceRender()">
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Bio Summary</label>
+          <input type="text" id="inp-profile-bio" value="Building high-performance runtimes and resilient developer tooling." oninput="debounceRender()">
+        </div>
+        <div class="control-row">
+          <div class="control-group">
+            <label>Status</label>
+            <input type="text" id="inp-profile-status" value="AVAILABLE FOR HIRE" oninput="debounceRender()">
+          </div>
+          <div class="control-group">
+            <label>Location</label>
+            <input type="text" id="inp-profile-location" value="REMOTE // UTC+3" oninput="debounceRender()">
+          </div>
+          <div class="control-group">
+            <label>Badge</label>
+            <input type="text" id="inp-profile-badge" value="LEVEL_99" oninput="debounceRender()">
+          </div>
+        </div>
+        <div class="control-row">
+          <div class="control-group">
+            <label>GitHub Username (optional)</label>
+            <input type="text" id="inp-profile-username" placeholder="e.g. Kazinagg" oninput="debounceRender()">
+          </div>
+          <div class="control-group" style="justify-content:center;">
+            <label class="checkbox-row" style="margin-top:14px;">
+              <input type="checkbox" id="chk-profile-autofetch" onchange="debounceRender()">
+              <span>Auto-fetch profile</span>
+            </label>
           </div>
         </div>
       </div>
@@ -791,6 +887,9 @@
           <button class="nav-btn btn-danger" onclick="deleteExistingBlock()">Delete Block</button>
           <button class="nav-btn" onclick="copyDirective()">Copy</button>
         </div>
+        <div class="action-btn-row" style="margin-top:4px;">
+          <button class="nav-btn btn-cyan" onclick="downloadCurrentBlockSvg()" title="Download current rendered block as standalone SVG">Download SVG</button>
+        </div>
 
         <div class="action-btn-row" id="insert-mode-actions" style="display:none;">
           <button class="nav-btn btn-save" onclick="executeInsertBlock()">Insert Block</button>
@@ -801,6 +900,7 @@
     </aside>
   </div>
 
+  <script src="/static/js/transport.js"></script>
   <script src="/static/js/app.js"></script>
   <script src="/static/js/theme_studio.js"></script>
 </body>

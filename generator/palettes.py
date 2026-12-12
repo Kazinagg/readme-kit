@@ -411,7 +411,33 @@ THEMES["doodle"] = THEMES["rough-doodle"]
 THEMES["sketch"] = THEMES["rough-doodle"]
 
 # Re-export modern Theme domain utilities
-from generator.themes import ThemeRegistry, theme_registry, resolve_theme, load_preset
+from generator.themes import ThemeRegistry, theme_registry, resolve_theme, load_preset, BASE_THEME_PALETTES
+
+# Auto-sync any canonical themes from BASE_THEME_PALETTES missing from legacy THEMES
+for _t_slug, _t_modes in BASE_THEME_PALETTES.items():
+    if _t_slug not in THEMES:
+        _d = _t_modes.get("dark", {})
+        THEMES[_t_slug] = {
+            "name": _t_slug.replace("-", " ").title(),
+            "bg_glass": _d.get("bg", "rgba(15, 23, 42, 0.88)"),
+            "bg_panel": _d.get("panel", "rgba(30, 41, 59, 0.82)"),
+            "bg_chip": "rgba(56, 189, 248, 0.12)",
+            "border_slate": _d.get("border", "rgba(51, 65, 85, 0.85)"),
+            "primary": _d.get("primary", "#38BDF8"),
+            "primary_glow": "rgba(56, 189, 248, 0.35)",
+            "secondary": _d.get("accent", "#818CF8"),
+            "secondary_glow": "rgba(129, 140, 248, 0.35)",
+            "success": _d.get("success", "#10B981"),
+            "success_glow": "rgba(16, 185, 129, 0.35)",
+            "warning": _d.get("warning", "#F59E0B"),
+            "warning_glow": "rgba(245, 158, 11, 0.35)",
+            "accent": _d.get("tertiary", _d.get("accent", "#06B6D4")),
+            "tertiary": _d.get("tertiary", _d.get("accent", "#06B6D4")),
+            "text_main": _d.get("text_main", "#F8FAFC"),
+            "text_dim": _d.get("text_dim", "#94A3B8"),
+            "shadow_dark": _d.get("title_dark", "#0F172A"),
+            "shadow_mid": _d.get("title_mid", "#1E293B"),
+        }
 
 def get_theme(theme_name="cyberpunk"):
     return THEMES.get(theme_name, THEMES["cyberpunk"])

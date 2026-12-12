@@ -1,12 +1,12 @@
 {
   "theme": "neon-matrix",
   "name": "Neon Matrix",
-  "style": "sketch",
-  "primary": "#00e5b0",
-  "secondary": "#b000e5",
-  "accent": "#ffc300",
-  "success": "#00D26A",
-  "warning": "#F59E0B",
-  "bg_glass": "rgba(8, 18, 21, 0.82)",
-  "border_subtle": "rgba(25, 45, 55, 0.85)"
+  "style": "pixel",
+  "primary": "#00FF66",
+  "secondary": "#79FFE1",
+  "accent": "#00DD44",
+  "success": "#00FF66",
+  "warning": "#FFE600",
+  "bg_glass": "rgba(5, 20, 10, 0.90)",
+  "border_subtle": "rgba(20, 60, 30, 0.85)"
 }

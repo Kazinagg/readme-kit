@@ -75,6 +75,13 @@ def _generate_modern_callout(style_name, theme_name, c, css_vars,
             lines_svg.append(f'<text x="{text_x}" y="{y_sub_start + i * 16}" fill="{text_dim}" font-size="11" font-weight="400" class="font-sans">{escape_xml(sl)}</text>')
         sub_markup = "\n  ".join(lines_svg)
 
+    quote_prefix = '“ ' if is_quote else ''
+    quote_bottom_rule = (
+        f'\n  <!-- Quote docking dashed rail -->\n'
+        f'  <line x1="16" y1="{h-2}" x2="{width-16}" y2="{h-2}" stroke="{badge_col}" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.6"/>'
+        if is_quote else ''
+    )
+
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {h}" width="100%" height="100%">
   <defs>
     <style>
@@ -85,7 +92,7 @@ def _generate_modern_callout(style_name, theme_name, c, css_vars,
 
   <!-- Modern Card with rounded corners and left vertical accent pill -->
   <rect x="2" y="2" width="{width-4}" height="{h-4}" rx="10" fill="{bg}" stroke="{border}" stroke-width="1.2"/>
-  <rect x="4" y="6" width="4" height="{h-12}" rx="2" fill="{badge_col}"/>
+  <rect x="4" y="6" width="4" height="{h-12}" rx="2" fill="{badge_col}"/>{quote_bottom_rule}
 
   <!-- Type Pill Badge -->
   <g transform="translate(18, {y_badge})">
@@ -94,7 +101,7 @@ def _generate_modern_callout(style_name, theme_name, c, css_vars,
   </g>
 
   <!-- Title & Subtitle -->
-  <text x="{text_x}" y="{y_title}" fill="{text_main}" font-size="12" font-weight="600" class="font-sans">{title_disp}</text>
+  <text x="{text_x}" y="{y_title}" fill="{text_main}" font-size="12" font-weight="600" class="font-sans">{quote_prefix}{title_disp}</text>
   {sub_markup}
 </svg>"""
 

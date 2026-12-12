@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 22" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      .font-mono { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 9px; font-weight: bold; }
+    </style>
+  </defs>
+  <line x1="1" y1="11" x2="308" y2="11" stroke="#B45309" stroke-width="1.5"/>
+  <line x1="542" y1="11" x2="849" y2="11" stroke="#B45309" stroke-width="1.5"/>
+  <polygon points="1 11, 8 7, 8 15" fill="#B45309"/>
+  <polygon points="849 11, 842 7, 842 15" fill="#B45309"/>
+  <polygon points="318 3, 532 3, 538 11, 532 19, 318 19, 312 11" fill="#FFFBEB" stroke="#B45309" stroke-width="1"/>
+  <text x="425" y="14" fill="#B45309" text-anchor="middle" class="font-mono">▲ CORE ENGINE // BENCHMARK READOUT ▲</text>
+</svg>

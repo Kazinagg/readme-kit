@@ -63,19 +63,19 @@
     <path d="M 76 73 Q 82 78 88 73" fill="none" stroke="#4F46E5" stroke-width="1.6" stroke-linecap="round"/>
     <path d="M 42 118 Q 82 92 122 118" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round"/>
   </g>
-  <text x="82" y="150" fill="#059669" font-size="10.5" font-weight="700" text-anchor="middle" class="font-sketch">● SKETCHING DR</text>
+  <text x="82" y="150" fill="#059669" font-size="10.5" font-weight="700" text-anchor="middle" class="font-sketch">● AVAILABLE</text>
 
   <!-- Top Right Pills -->
-  <rect x="619" y="20" width="77" height="24" rx="4.0" fill="#F4F4F5" fill-opacity="1.0" />
-    <path d="M 616.72 20.19 Q 658.14 21.35 698.69 21.16" stroke="#059669" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 617.13 20.51 Q 656.45 21.26 698.91 19.37" stroke="#059669" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+  <rect x="626" y="20" width="70" height="24" rx="4.0" fill="#F4F4F5" fill-opacity="1.0" />
+    <path d="M 624.34 20.82 Q 662.11 18.22 698.69 21.16" stroke="#059669" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 624.63 19.09 Q 659.57 20.88 698.91 19.37" stroke="#059669" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
     <path d="M 695.02 17.5 Q 695.29 32.0 695.58 46.06" stroke="#059669" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
     <path d="M 695.58 17.96 Q 696.03 31.46 696.03 46.41" stroke="#059669" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 698.68 45.15 Q 655.95 43.16 616.21 43.68" stroke="#059669" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 698.9 43.36 Q 658.2 44.13 616.73 44.11" stroke="#059669" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 617.87 45.35 Q 618.65 32.36 619.21 18.68" stroke="#059669" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 618.46 45.84 Q 618.74 31.17 619.53 18.91" stroke="#059669" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
-  <text x="657" y="36" fill="#059669" font-size="11" font-weight="700" text-anchor="middle" class="font-sketch">★ DRAFT_01</text>
+    <path d="M 698.68 45.15 Q 659.92 43.63 623.83 44.31" stroke="#059669" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 698.9 43.36 Q 661.33 43.76 624.23 44.6" stroke="#059669" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 625.5 45.97 Q 626.58 33.3 626.83 16.91" stroke="#059669" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 625.96 46.34 Q 624.99 33.3 625.11 17.49" stroke="#059669" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+  <text x="661" y="36" fill="#059669" font-size="11" font-weight="700" text-anchor="middle" class="font-sketch">★ LVL_99</text>
   <rect x="708" y="20" width="118" height="24" rx="4.0" fill="#F4F4F5" fill-opacity="1.0" />
     <path d="M 706.92 19.0 Q 768.59 18.7 828.75 18.82" stroke="#1F2937" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
     <path d="M 705.18 19.56 Q 768.07 20.5 828.96 19.42" stroke="#1F2937" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
@@ -88,24 +88,24 @@
   <text x="767" y="36" fill="#4B5563" font-size="11" font-weight="500" text-anchor="middle" class="font-sketch">REMOTE // UTC+3</text>
 
   <!-- Name & Underline -->
-  <text x="162" y="52" fill="#4F46E5" font-size="26" font-weight="700" class="font-sketch">SKETCH ARCHITECT</text>
-  <path d="M 163.06 59.13 Q 293.91 61.13 424.04 59.52" stroke="#059669" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 161.29 59.67 Q 292.63 61.44 424.59 59.98" stroke="#059669" stroke-width="2.04" stroke-linecap="round" fill="none" opacity="0.75" />
+  <text x="162" y="52" fill="#4F46E5" font-size="26" font-weight="700" class="font-sketch">ALEX DEVELOPER</text>
+  <path d="M 163.06 59.13 Q 275.78 58.99 393.99 59.07" stroke="#059669" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 161.29 59.67 Q 278.34 60.27 392.23 59.61" stroke="#059669" stroke-width="2.04" stroke-linecap="round" fill="none" opacity="0.75" />
 
   <!-- Role Sticker -->
-  <rect x="162" y="74" width="181" height="24" rx="4.0" fill="#F4F4F5" fill-opacity="1.0" />
-    <path d="M 159.86 74.34 Q 253.1 75.32 345.5 74.97" stroke="#D97706" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 160.25 74.63 Q 251.47 75.29 345.76 73.22" stroke="#D97706" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 341.83 71.31 Q 342.01 85.72 342.4 99.87" stroke="#D97706" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 342.42 71.8 Q 343.25 85.69 342.88 100.26" stroke="#D97706" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
-    <path d="M 345.49 98.96 Q 250.92 97.13 159.35 97.82" stroke="#D97706" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
-    <path d="M 345.75 97.21 Q 253.23 98.16 159.84 98.22" stroke="#D97706" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+  <rect x="162" y="74" width="233" height="24" rx="4.0" fill="#F4F4F5" fill-opacity="1.0" />
+    <path d="M 159.86 74.34 Q 278.98 75.19 397.33 74.81" stroke="#D97706" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 160.25 74.63 Q 277.58 75.39 397.62 73.08" stroke="#D97706" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 396.07 71.14 Q 393.76 85.47 394.23 99.7" stroke="#D97706" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 394.29 71.67 Q 395.46 85.88 394.74 100.12" stroke="#D97706" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 397.32 98.79 Q 276.79 97.0 159.35 97.82" stroke="#D97706" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 397.62 97.08 Q 279.33 98.26 159.84 98.22" stroke="#D97706" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
     <path d="M 161.02 99.49 Q 161.86 86.57 162.35 72.83" stroke="#D97706" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
     <path d="M 161.57 99.95 Q 161.57 85.0 162.64 71.1" stroke="#D97706" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
-  <text x="172" y="90" fill="#D97706" font-size="12" font-weight="600" class="font-sketch">CREATIVE TECH DESIGNER</text>
+  <text x="172" y="90" fill="#D97706" font-size="12" font-weight="600" class="font-sketch">SYSTEMS &amp; CLOUD ARCHITECT</text>
 
   <!-- Bio -->
-  <text x="162" y="128" fill="#111827" font-size="13" font-weight="500" class="font-sketch">Drafting blueprints, handmade diagrams, and zero-dependency SVG kits.</text>
+  <text x="162" y="128" fill="#111827" font-size="13" font-weight="500" class="font-sketch">Engineering deterministic SVG instruments and resilient developer runtimes.</text>
 
   <!-- Draft Note & Star -->
   <path d="M 719.9,159.9 L 724.4,173.3 L 713.9,164.8 L 726.2,165.5 L 715.7,172.6 L 720.2,159.9" stroke="#059669" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />

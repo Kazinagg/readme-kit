@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="100%" height="100%">
+  <defs>
+        <linearGradient id="modern-social-accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#818CF8" />
+    </linearGradient>
+    <linearGradient id="modern-social-border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="rgba(51, 65, 85, 0.85)" stop-opacity="0.3" />
+    </linearGradient>
+    <style>
+      
+      
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    .font-mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, monospace; }
+    .btn-hover { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .btn-hover:hover { opacity: 0.85; }
+
+    </style>
+    <radialGradient id="modern-social-glow" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.12"/>
+      <stop offset="60%" stop-color="#818CF8" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="rgba(15, 23, 42, 0.90)" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- BACKGROUND & CHASSIS -->
+  <rect x="2" y="2" width="1276" height="636" rx="20" fill="rgba(15, 23, 42, 0.90)" stroke="url(#modern-social-border-grad)" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1276" height="636" rx="20" fill="url(#modern-social-glow)"/>
+  <path d="M 28 2 L 1252 2" stroke="url(#modern-social-accent-grad)" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- REPO PILL & STATUS BADGE -->
+  <g transform="translate(80, 68)">
+    <rect x="0" y="0" width="230" height="36" rx="18" fill="rgba(30, 41, 59, 0.85)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/>
+    <circle cx="18" cy="18" r="4.5" fill="#38BDF8"/>
+    <text x="32" y="23" fill="#F8FAFC" font-size="14" font-weight="600" class="font-sans">repo // Kazinagg/readme-kit</text>
+  </g>
+
+  <g transform="translate(1050, 68)">
+    <rect x="0" y="0" width="150" height="36" rx="18" fill="rgba(30, 41, 59, 0.85)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/>
+    <circle cx="20" cy="18" r="4" fill="#10B981"/>
+    <text x="34" y="23" fill="#10B981" font-size="13" font-weight="700" class="font-sans">ACTIVE // v6.0</text>
+  </g>
+
+  <!-- TITLE & SUBTITLE -->
+  <text x="80" y="230" fill="url(#modern-social-accent-grad)" font-size="54" font-weight="800" letter-spacing="-0.02em" class="font-sans">README-KIT</text>
+  <text x="80" y="285" fill="#94A3B8" font-size="20" font-weight="400" class="font-sans">Deterministic SVG Instrumentation &amp; Web Studio</text>
+
+  <!-- TAG PILLS -->
+      <g transform="translate(80, 370)">
+      <rect x="0" y="0" width="84" height="32" rx="16" fill="rgba(30, 41, 59, 0.85)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/>
+      <circle cx="14" cy="16" r="3.5" fill="#818CF8"/>
+      <text x="26" y="21" fill="#F8FAFC" font-size="13" font-weight="600" class="font-sans">PYTHON</text>
+    </g>    <g transform="translate(176, 370)">
+      <rect x="0" y="0" width="80" height="32" rx="16" fill="rgba(30, 41, 59, 0.85)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/>
+      <circle cx="14" cy="16" r="3.5" fill="#818CF8"/>
+      <text x="26" y="21" fill="#F8FAFC" font-size="13" font-weight="600" class="font-sans">SVG</text>
+    </g>    <g transform="translate(268, 370)">
+      <rect x="0" y="0" width="80" height="32" rx="16" fill="rgba(30, 41, 59, 0.85)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/>
+      <circle cx="14" cy="16" r="3.5" fill="#818CF8"/>
+      <text x="26" y="21" fill="#F8FAFC" font-size="13" font-weight="600" class="font-sans">HUD</text>
+    </g>    <g transform="translate(360, 370)">
+      <rect x="0" y="0" width="80" height="32" rx="16" fill="rgba(30, 41, 59, 0.85)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/>
+      <circle cx="14" cy="16" r="3.5" fill="#818CF8"/>
+      <text x="26" y="21" fill="#F8FAFC" font-size="13" font-weight="600" class="font-sans">WASM</text>
+    </g>
+
+  <!-- FEATURE CARDS -->
+      <g transform="translate(80, 470)">
+      <rect x="0" y="0" width="360" height="90" rx="12" fill="rgba(30, 41, 59, 0.85)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/>
+      <circle cx="20" cy="28" r="4" fill="#38BDF8"/>
+      <text x="32" y="32" fill="#818CF8" font-size="12" font-weight="700" letter-spacing="0.05em" class="font-sans">DETERMINISTIC SVG</text>
+      <text x="20" y="60" fill="#94A3B8" font-size="11" class="font-sans">Zero-drift layout &amp; verified pixel accuracy</text>
+    </g>    <g transform="translate(460, 470)">
+      <rect x="0" y="0" width="360" height="90" rx="12" fill="rgba(30, 41, 59, 0.85)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/>
+      <circle cx="20" cy="28" r="4" fill="#38BDF8"/>
+      <text x="32" y="32" fill="#818CF8" font-size="12" font-weight="700" letter-spacing="0.05em" class="font-sans">HIGH PERFORMANCE</text>
+      <text x="20" y="60" fill="#94A3B8" font-size="11" class="font-sans">Pure browser-native rendering, 0 dependencies</text>
+    </g>    <g transform="translate(840, 470)">
+      <rect x="0" y="0" width="360" height="90" rx="12" fill="rgba(30, 41, 59, 0.85)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/>
+      <circle cx="20" cy="28" r="4" fill="#38BDF8"/>
+      <text x="32" y="32" fill="#818CF8" font-size="12" font-weight="700" letter-spacing="0.05em" class="font-sans">DYNAMIC MODES</text>
+      <text x="20" y="60" fill="#94A3B8" font-size="11" class="font-sans">Automated system dark/light sync support</text>
+    </g>
+</svg>

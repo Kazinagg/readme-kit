@@ -8,7 +8,7 @@ let currentGeneratedTheme = null;
 
 async function loadDynamicPresets() {
   try {
-    const resp = await fetch("/api/themes");
+    const resp = await window.studioFetch("/api/themes");
     if (!resp.ok) return;
     cachedThemesData = await resp.json();
 
@@ -242,7 +242,7 @@ async function generateHarmoniousTheme() {
   const strategy = stratSelect ? stratSelect.value : "triadic";
 
   try {
-    const resp = await fetch("/api/themes/generate", {
+    const resp = await window.studioFetch("/api/themes/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ primary: prim, name: name, strategy: strategy })
@@ -362,7 +362,7 @@ async function saveCurrentCustomTheme() {
   const targetStyle = tsStyle ? tsStyle.value : "pixel";
 
   try {
-    const resp = await fetch("/api/themes/save", {
+    const resp = await window.studioFetch("/api/themes/save", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

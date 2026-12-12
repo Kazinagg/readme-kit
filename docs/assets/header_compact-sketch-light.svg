@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 80" width="100%" height="100%">
+  <defs>
+    <style>
+      
+
+    .font-sketch { font-family: 'Virgil', 'Architects Daughter', 'Comic Shanns', 'Kalam', 'Chalkboard SE', 'Comic Sans MS', 'Casual', cursive, sans-serif; }
+    .font-sketch-mono { font-family: 'SF Mono', 'JetBrains Mono', 'Fira Code', Menlo, monospace; }
+    .sketch-hover { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .sketch-hover:hover { opacity: 0.85; transform: scale(1.01); }
+
+    </style>
+    <pattern id="compactSketch-hatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#4F46E5" stroke-width="1.3" opacity="0.45" />
+    </pattern>
+    <pattern id="compactSketch-crosshatch" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#059669" stroke-width="1.2" opacity="0.4" />
+      <line x1="0" y1="0" x2="12" y2="0" stroke="#059669" stroke-width="1.2" opacity="0.4" />
+    </pattern>
+    <pattern id="compactSketch-hatch-accent" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#059669" stroke-width="1.3" opacity="0.5" />
+    </pattern>
+    <linearGradient id="compactSketch-tape" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#fef08a" stop-opacity="0.25" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sketch Rough Card Chassis -->
+  <rect x="4" y="4" width="842" height="72" rx="6" fill="#FDFDFD" fill-opacity="1.0" />
+    <path d="M 0.26 3.74 Q 425.81 5.53 847.98 3.45" stroke="#1F2937" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 0.77 4.15 Q 423.81 5.12 848.54 3.92" stroke="#1F2937" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 845.38 0.85 Q 847.76 38.87 846.11 79.59" stroke="#1F2937" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 845.86 1.24 Q 846.94 40.37 846.45 79.83" stroke="#1F2937" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 850.05 75.12 Q 426.75 74.86 1.83 74.91" stroke="#1F2937" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 848.28 75.66 Q 425.94 76.37 0.11 75.49" stroke="#1F2937" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 4.83 77.9 Q 4.66 41.37 3.59 1.07" stroke="#1F2937" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 3.1 78.48 Q 2.94 41.25 4.04 1.42" stroke="#1F2937" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
+
+  <!-- Doodle Action Dots -->
+  <circle cx="18" cy="18" r="3.5" fill="#4F46E5" opacity="0.8"/>
+  <circle cx="28" cy="18" r="3.5" fill="#059669" opacity="0.8"/>
+  <circle cx="38" cy="18" r="3.5" fill="#D97706" opacity="0.8"/>
+
+  <!-- Hand-Drawn Typography -->
+  <text x="32" y="36" font-size="20" font-weight="700" fill="#4F46E5" class="font-sketch">STORAGE MODULE</text>
+  <path d="M 32.68 40.92 Q 124.03 40.88 213.94 41.17" stroke="#059669" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 32.88 41.46 Q 123.42 42.4 212.32 41.67" stroke="#059669" stroke-width="1.27" stroke-linecap="round" fill="none" opacity="0.75" />
+  <text x="32" y="62" fill="#4B5563" font-size="11" font-weight="500" class="font-sketch">✏️ Compact low-profile subsystem banner</text>
+
+  <!-- Sketch Tag Badge -->
+  <g>
+    <rect x="716" y="24" width="110" height="28" rx="6" fill="#F4F4F5" fill-opacity="1.0" />
+    <path d="M 713.32 24.8 Q 771.29 25.0 828.61 24.09" stroke="#059669" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 713.62 23.08 Q 770.23 22.66 829.05 24.43" stroke="#059669" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 826.01 21.49 Q 824.28 36.99 825.64 55.11" stroke="#059669" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 826.37 21.75 Q 826.84 38.27 826.07 55.45" stroke="#059669" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 829.58 53.05 Q 770.56 52.27 713.79 50.86" stroke="#059669" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 829.82 51.28 Q 770.81 51.24 712.07 51.45" stroke="#059669" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 716.78 53.86 Q 717.42 36.53 716.66 22.14" stroke="#059669" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 715.07 54.45 Q 717.2 38.63 716.89 20.35" stroke="#059669" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 730.3,33.8 L 733.3,41.2 L 725.3,36.9 L 734.2,36.2 L 727.6,41.9 L 730.5,33.1" stroke="#D97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#D97706" />
+    <text x="777" y="42" fill="#111827" font-size="11" font-weight="600" text-anchor="middle" class="font-sketch">MODULE_OK</text>
+  </g>
+</svg>

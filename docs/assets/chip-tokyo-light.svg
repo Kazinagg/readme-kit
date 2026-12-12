@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 26" width="184" height="26" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      .chip-text { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 10px; font-weight: bold; letter-spacing: 0.5px; }
+    </style>
+  </defs>
+  <path d="M 150 1 L 1 1 L 1 25 L 150 25" fill="#F8FAFC"/>
+  <path d="M 150 1 L 1 1 L 1 25 L 150 25" fill="#F1F5F9" stroke="#2E56B6" stroke-width="1"/>
+  <path d="M 4 8 L 4 4 L 8 4" fill="none" stroke="#2E56B6" stroke-width="1.5"/>
+  <path d="M 4 18 L 4 22 L 8 22" fill="none" stroke="#2E56B6" stroke-width="1.5"/>
+  <line x1="150" y1="1" x2="166" y2="1" stroke="#2E56B6" stroke-width="1" stroke-dasharray="2,3" opacity="0.6"/>
+  <line x1="150" y1="25" x2="166" y2="25" stroke="#2E56B6" stroke-width="1" stroke-dasharray="2,3" opacity="0.6"/>
+  <g fill="#2E56B6">
+    <circle cx="157" cy="6" r="1.2" opacity="0.8"/><circle cx="157" cy="11" r="1.2" opacity="0.8"/><circle cx="157" cy="15" r="1.2" opacity="0.8"/><circle cx="157" cy="20" r="1.2" opacity="0.8"/>
+    <circle cx="164" cy="8" r="1.1" opacity="0.55"/><circle cx="164" cy="13" r="1.1" opacity="0.55"/><circle cx="164" cy="18" r="1.1" opacity="0.55"/>
+    <circle cx="171" cy="10" r="1" opacity="0.35"/><circle cx="171" cy="16" r="1" opacity="0.35"/>
+    <circle cx="178" cy="7" r="0.8" opacity="0.2"/><circle cx="178" cy="14" r="0.8" opacity="0.2"/>
+  </g>
+  <text x="76" y="17" fill="#2E56B6" text-anchor="middle" class="chip-text">1,980 STARS</text>
+</svg>

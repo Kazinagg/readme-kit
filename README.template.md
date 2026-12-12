@@ -4,17 +4,19 @@
 
 <div align="center">
 
-<!-- readme-kit:header style="pixel" theme="cyberpunk" primary="#00E5FF" accent="#FF0055" tertiary="#9D00FF" title="README KIT" subtitle="UNIVERSAL DESIGN SYSTEM FOR GITHUB REPOSITORIES & PROFILES" spec1="DUAL TARGET: REPOSITORIES // DEVELOPER PROFILES" spec2="MULTI-STYLE: RETRO-PIXEL // MODERN CLEAN // SKETCH" spec3="FULL SUITE: LIVE STUDIO // MARKDOWN COMPILER // AI MCP SERVER" tag="v5.1.0 STABLE" out="assets/generated/header-readme.svg" -->
+<!-- readme-kit:header style="pixel" theme="cyberpunk" primary="#00E5FF" accent="#FF0055" tertiary="#9D00FF" title="README KIT" subtitle="UNIVERSAL DESIGN SYSTEM FOR GITHUB REPOSITORIES & PROFILES" spec1="DUAL TARGET: REPOSITORIES // DEVELOPER PROFILES" spec2="MULTI-STYLE: RETRO-PIXEL // MODERN CLEAN // SKETCH" spec3="FULL SUITE: ONLINE WASM STUDIO // COMPILER // MCP" tag="v5.2.0 STABLE" out="assets/generated/header-readme.svg" -->
 
 <br/><br/>
 
 <!-- readme-kit:chip style="pixel" theme="cyberpunk" type="pulse" text="🌐 ИНТЕРАКТИВНЫЙ САЙТ / ДЕМО" href="https://kazinagg.github.io/readme-kit/" out="assets/generated/chip-readme-demo.svg" -->
 &nbsp;&nbsp;
+<!-- readme-kit:chip style="pixel" theme="cyberpunk" type="pulse" text="▶ ONLINE STUDIO (WASM)" href="https://kazinagg.github.io/readme-kit/studio/" out="assets/generated/chip-readme-studio.svg" -->
+&nbsp;&nbsp;
 <!-- readme-kit:chip style="pixel" theme="cyberpunk" type="closed" text="[DOCS] КАТАЛОГ СТИЛЕЙ И БЛОКОВ" href="CATALOG.md" out="assets/generated/chip-readme-catalog.svg" -->
 &nbsp;&nbsp;
 <!-- readme-kit:chip style="pixel" theme="cyberpunk" type="closed" text="[SPEC] СИСТЕМА КАСТОМИЗАЦИИ" href="EXAMPLES.md" out="assets/generated/chip-readme-examples.svg" -->
 &nbsp;&nbsp;
-<!-- readme-kit:chip style="pixel" theme="cyberpunk" type="pulse" text="● v5.1.0 STABLE" href="#top" out="assets/generated/chip-readme-version.svg" -->
+<!-- readme-kit:chip style="pixel" theme="cyberpunk" type="pulse" text="● v5.2.0 STABLE" href="#top" out="assets/generated/chip-readme-version.svg" -->
 &nbsp;&nbsp;
 <!-- readme-kit:chip style="pixel" theme="cyberpunk" type="closed" github="stars" repo="Kazinagg/readme-kit" out="assets/generated/chip-readme-stars.svg" -->
 &nbsp;&nbsp;
@@ -34,9 +36,9 @@
 
 <!-- readme-kit:metrics style="pixel" theme="cyberpunk" out="assets/generated/metrics-readme.svg" -->
 - label="CUSTOMIZATION" value="3 STYLES" delta="Pixel, Modern, Sketch" trend="up"
-- label="THEME PALETTES" value="13+ THEMES" delta="Adaptive Dark/Light" trend="up"
-- label="TEST SUITE" value="176 PASS" status="100% GREEN"
-- label="RUNTIME DEPS" value="0 EXT" status="STD-LIB ONLY"
+- label="THEME PRESETS" value="20+ PRESETS" delta="Adaptive Dark/Light" trend="up"
+- label="TEST SUITE" value="207 PASS" status="100% GREEN"
+- label="RUNTIME DEPS" value="0 EXT" status="STD-LIB + WASM"
 <!-- /readme-kit:metrics -->
 
 <br/>
@@ -63,7 +65,7 @@
 
 <br/>
 
-## 03 // Флагманские компоненты v5.1 (Showcase)
+## 03 // Флагманские компоненты v5.2 (Showcase)
 
 ### 1. Modern Vector Style — Карточка профиля разработчика
 > 🔵 **Стиль Modern (`style="modern" theme="slate-dark"`):** Четкие 1px векторные контуры, сглаженные скругления, бейджи специализации и кривые Безье.

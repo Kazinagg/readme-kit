@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 22" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      .font-mono { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 9px; font-weight: bold; }
+    </style>
+  </defs>
+  <line x1="1" y1="11" x2="308" y2="11" stroke="rgba(42, 49, 78, 0.85)" stroke-width="1"/>
+  <line x1="542" y1="11" x2="849" y2="11" stroke="rgba(42, 49, 78, 0.85)" stroke-width="1"/>
+  <rect x="318" y="2" width="215" height="18" fill="rgba(15, 18, 28, 0.92)" stroke="#7AA2F7" stroke-width="1"/>
+  <text x="425" y="14" fill="#7AA2F7" text-anchor="middle" class="font-mono">CORE ENGINE // BENCHMARK READOUT</text>
+</svg>

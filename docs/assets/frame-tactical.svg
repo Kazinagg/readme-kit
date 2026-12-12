@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 24" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      .font-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+    </style>
+  </defs>
+  <!-- UPWARD PRONGS (FLUSH TO EDGES x=1..849) -->
+  <line x1="1" y1="0" x2="1" y2="10" stroke="#F59E0B" stroke-width="2.5"/>
+  <rect x="0" y="0" width="4" height="5" fill="#F59E0B"/>
+  <line x1="849" y1="0" x2="849" y2="10" stroke="#F59E0B" stroke-width="2.5"/>
+  <rect x="846" y="0" width="4" height="5" fill="#F59E0B"/>
+
+  <polygon points="1 10, 849 10, 838 20, 12 20" fill="rgba(20, 14, 6, 0.88)" stroke="rgba(50, 36, 16, 0.85)" stroke-width="1.5"/>
+  <line x1="12" y1="20" x2="838" y2="20" stroke="#EA580C" stroke-width="2"/>
+
+  <!-- Center Status Buffer Readout -->
+  <rect x="315" y="4" width="220" height="16" fill="rgba(20, 14, 6, 0.88)" stroke="#EA580C" stroke-width="1"/>
+  <text x="425" y="15" fill="#F59E0B" font-size="9" font-weight="bold" text-anchor="middle" class="font-mono">
+    [CLOSE_CAP]
+  </text>
+</svg>

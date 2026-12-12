@@ -32,18 +32,30 @@ STUDIO_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.abspath(os.path.join(STUDIO_DIR, "..", ".."))
 STATIC_DIR = os.path.join(STUDIO_DIR, "static")
 
+
+def _is_within_dir(target_path: str, base_dir: str) -> bool:
+    """Safely verifies target_path resides inside base_dir (prevents sibling-prefix traversal)."""
+    try:
+        abs_target = os.path.abspath(target_path)
+        abs_base = os.path.abspath(base_dir)
+        return os.path.commonpath([abs_target, abs_base]) == abs_base
+    except ValueError:
+        return False
+
+
 def is_protected_template(path: str) -> bool:
     """Checks whether the template path points to canonical starter templates inside generator/templates."""
     if not path:
         return False
     full = os.path.abspath(os.path.join(PROJECT_ROOT, path)) if not os.path.isabs(path) else os.path.abspath(path)
     tpl_dir = os.path.abspath(os.path.join(PROJECT_ROOT, "generator", "templates"))
-    return full == tpl_dir or full.startswith(tpl_dir + os.sep)
+    return _is_within_dir(full, tpl_dir)
 
 # Load STUDIO_HTML from static/index.html (inlining CSS and JS for 100% standalone reliability)
 def _load_studio_html() -> str:
     html_path = os.path.join(STATIC_DIR, "index.html")
     css_path = os.path.join(STATIC_DIR, "css", "studio.css")
+    transport_js_path = os.path.join(STATIC_DIR, "js", "transport.js")
     js_path = os.path.join(STATIC_DIR, "js", "app.js")
     ts_js_path = os.path.join(STATIC_DIR, "js", "theme_studio.js")
 
@@ -54,13 +66,19 @@ def _load_studio_html() -> str:
             css = f.read()
         with open(js_path, "r", encoding="utf-8") as f:
             js = f.read()
+        transport_js = ""
+        if os.path.isfile(transport_js_path):
+            with open(transport_js_path, "r", encoding="utf-8") as f:
+                transport_js = f.read()
         ts_js = ""
         if os.path.isfile(ts_js_path):
             with open(ts_js_path, "r", encoding="utf-8") as f:
                 ts_js = f.read()
 
-        # Inline stylesheet and script so the studio HTML is completely self-contained
+        # Inline stylesheet and scripts so the studio HTML is completely self-contained
         html = html.replace('<link rel="stylesheet" href="/static/css/studio.css">', f"<style>\n{css}\n</style>")
+        if transport_js:
+            html = html.replace('<script src="/static/js/transport.js"></script>', f"<script>\n{transport_js}\n</script>")
         html = html.replace('<script src="/static/js/app.js"></script>', f"<script>\n{js}\n</script>")
         if ts_js:
             html = html.replace('<script src="/static/js/theme_studio.js"></script>', f"<script>\n{ts_js}\n</script>")
@@ -152,7 +170,7 @@ class StudioRequestHandler(SimpleHTTPRequestHandler):
         if path.startswith("/static/"):
             rel_path = path[len("/static/"):].lstrip("/")
             file_path = os.path.abspath(os.path.join(STATIC_DIR, rel_path))
-            if not file_path.startswith(os.path.abspath(STATIC_DIR)):
+            if not _is_within_dir(file_path, STATIC_DIR):
                 self.send_error(403, "Access denied")
                 return
             if os.path.isfile(file_path):
@@ -258,6 +276,8 @@ class StudioRequestHandler(SimpleHTTPRequestHandler):
             resp = {
                 "status": "success",
                 "filename": self.template_file,
+                "is_starter": is_protected_template(self.template_file),
+                "raw_content": content,
                 "count": len(blocks),
                 "blocks": blocks
             }
@@ -314,7 +334,7 @@ class StudioRequestHandler(SimpleHTTPRequestHandler):
                     local_path = candidate
 
             local_full = os.path.abspath(local_path)
-            if not local_full.startswith(PROJECT_ROOT):
+            if not _is_within_dir(local_full, PROJECT_ROOT):
                 self.send_error(403, "Access denied")
                 return
 
@@ -362,7 +382,7 @@ class StudioRequestHandler(SimpleHTTPRequestHandler):
         allowed_dirs = ("assets/", "docs/")
         if any(clean_rel.startswith(pfx) for pfx in allowed_dirs):
             target_path = os.path.abspath(os.path.join(PROJECT_ROOT, clean_rel))
-            if target_path.startswith(PROJECT_ROOT) and os.path.isfile(target_path):
+            if _is_within_dir(target_path, PROJECT_ROOT) and os.path.isfile(target_path):
                 ext = os.path.splitext(target_path)[1].lower()
                 if ext in safe_exts:
                     try:
@@ -617,7 +637,7 @@ class StudioRequestHandler(SimpleHTTPRequestHandler):
                     return
                 # Normalize relative to workspace root if needed
                 full_path = os.path.abspath(os.path.join(PROJECT_ROOT, target_path)) if not os.path.isabs(target_path) else os.path.abspath(target_path)
-                if not full_path.startswith(PROJECT_ROOT):
+                if not _is_within_dir(full_path, PROJECT_ROOT):
                     self.send_error(403, "Access denied: outside project root")
                     return
                 if not full_path.endswith(".md"):
@@ -681,7 +701,7 @@ class StudioRequestHandler(SimpleHTTPRequestHandler):
                 if not dest_name.endswith(".template.md") and not dest_name.endswith(".md"):
                     dest_name += ".template.md"
                 dest_full = os.path.abspath(os.path.join(PROJECT_ROOT, dest_name))
-                if not dest_full.startswith(PROJECT_ROOT) or is_protected_template(dest_full):
+                if not _is_within_dir(dest_full, PROJECT_ROOT) or is_protected_template(dest_full):
                     self.send_error(403, "Access denied: destination cannot be in package templates")
                     return
                 src_full = os.path.abspath(os.path.join(PROJECT_ROOT, src_path)) if not os.path.isabs(src_path) else os.path.abspath(src_path)
@@ -715,6 +735,35 @@ class StudioRequestHandler(SimpleHTTPRequestHandler):
                 return
             except Exception as e:
                 self.send_error(500, f"Clone template error: {e}")
+                return
+
+        if path == "/api/template/restore":
+            if is_protected_template(self.template_file):
+                self.send_error(403, "Starter templates in generator/templates/ are read-only.")
+                return
+            content_length = int(self.headers.get("Content-Length", 0))
+            raw_body = self.rfile.read(content_length).decode("utf-8") if content_length > 0 else "{}"
+            try:
+                req = json.loads(raw_body)
+            except (json.JSONDecodeError, ValueError) as e:
+                self.send_error(400, f"Invalid JSON payload: {e}")
+                return
+            restored = req.get("content")
+            if restored is None:
+                self.send_error(400, "Missing content field")
+                return
+            try:
+                with open(self.template_file, "w", encoding="utf-8") as f:
+                    f.write(restored)
+                self.record_mtime(self.template_file)
+                self.trigger_compile()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "restored"}).encode("utf-8"))
+                return
+            except Exception as e:
+                self.send_error(500, f"Restore template error: {e}")
                 return
 
         if path == "/api/git/push_readme":
@@ -844,7 +893,7 @@ def run_studio_server(template_path="README.template.md", output_path="README.md
     server = ThreadedStudioServer(("127.0.0.1", port), StudioRequestHandler)
     url = f"http://localhost:{port}/"
     print(f"[*] ╔═══════════════════════════════════════════════════════════╗")
-    print(f"[*] ║        READMEKIT // HUD STUDIO LIVE PREVIEW v6.5          ║")
+    print(f"[*] ║        READMEKIT // HUD STUDIO LIVE PREVIEW v5.2.0        ║")
     print(f"[*] ╚═══════════════════════════════════════════════════════════╝")
     print(f"[*] ▶ Studio Web UI:     {url}")
     print(f"[*] ▶ Active Template:   {template_path}")

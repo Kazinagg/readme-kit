@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 240" width="100%" height="100%">
+  <defs>
+        <linearGradient id="modern-timeline-accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+    <linearGradient id="modern-timeline-border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#E2E8F0" stop-opacity="0.3" />
+    </linearGradient>
+    <style>
+      
+      
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    .font-mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, monospace; }
+    .btn-hover { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .btn-hover:hover { opacity: 0.85; }
+
+    </style>
+  </defs>
+
+  <!-- Vertical Continuous Axis -->
+  <line x1="36" y1="20" x2="36" y2="194" stroke="url(#modern-timeline-border-grad)" stroke-width="2"/>
+  <circle cx="36" cy="20" r="3.5" fill="#0284C7"/>
+  <circle cx="36" cy="194" r="3.5" fill="#4F46E5"/>
+
+  <g id="modern-milestone-0">
+    <line x1="46" y1="38" x2="64" y2="38" stroke="#16A34A" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.6"/>
+    <circle cx="36" cy="38" r="6.5" fill="#16A34A"/>
+    <circle cx="36" cy="38" r="9" fill="none" stroke="#16A34A" stroke-width="1.2" opacity="0.3"/>
+    <path d="M 33.5 38 L 35.5 40 L 39 36" fill="none" stroke="#F8FAFC" stroke-width="1.4" stroke-linecap="round"/>
+    <rect x="64" y="14" width="774" height="54" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="64" y="22" width="3" height="38" rx="1.5" fill="#16A34A"/>
+
+    <!-- Date Pill -->
+    <rect x="76" y="23" width="63" height="18" rx="9" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+    <text x="107" y="36" fill="#64748B" font-size="10.5" font-weight="600" text-anchor="middle" class="font-sans">2024-Q1</text>
+
+    <!-- Title -->
+    <text x="149" y="37" fill="#0F172A" font-size="12.5" font-weight="700" class="font-sans">v1.0 GENESIS</text>
+
+    <!-- Status Pill -->
+    <rect x="744" y="23" width="82" height="18" rx="9" fill="#F8FAFC" stroke="#16A34A" stroke-width="0.8"/>
+    <circle cx="754" y="32" r="2.5" fill="#16A34A"/>
+    <text x="762" y="36" fill="#16A34A" font-size="10" font-weight="700" class="font-sans">COMPLETED</text>
+
+    <!-- Description -->
+    <text x="78" y="56" fill="#64748B" font-size="11" class="font-sans">Initial pixel geometry &amp; 3D font engine</text>
+  </g>
+  <g id="modern-milestone-1">
+    <line x1="46" y1="110" x2="64" y2="110" stroke="#16A34A" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.6"/>
+    <circle cx="36" cy="110" r="6.5" fill="#16A34A"/>
+    <circle cx="36" cy="110" r="9" fill="none" stroke="#16A34A" stroke-width="1.2" opacity="0.3"/>
+    <path d="M 33.5 110 L 35.5 112 L 39 108" fill="none" stroke="#F8FAFC" stroke-width="1.4" stroke-linecap="round"/>
+    <rect x="64" y="86" width="774" height="54" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="64" y="94" width="3" height="38" rx="1.5" fill="#16A34A"/>
+
+    <!-- Date Pill -->
+    <rect x="76" y="95" width="63" height="18" rx="9" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+    <text x="107" y="108" fill="#64748B" font-size="10.5" font-weight="600" text-anchor="middle" class="font-sans">2026-Q1</text>
+
+    <!-- Title -->
+    <text x="149" y="109" fill="#0F172A" font-size="12.5" font-weight="700" class="font-sans">v5.0 ORTHOGONAL</text>
+
+    <!-- Status Pill -->
+    <rect x="744" y="95" width="82" height="18" rx="9" fill="#F8FAFC" stroke="#16A34A" stroke-width="0.8"/>
+    <circle cx="754" y="104" r="2.5" fill="#16A34A"/>
+    <text x="762" y="108" fill="#16A34A" font-size="10" font-weight="700" class="font-sans">COMPLETED</text>
+
+    <!-- Description -->
+    <text x="78" y="128" fill="#64748B" font-size="11" class="font-sans">Decoupled Style / Theme / Preset layers</text>
+  </g>
+  <g id="modern-milestone-2">
+    <line x1="46" y1="182" x2="64" y2="182" stroke="#4F46E5" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.6"/>
+    <circle cx="36" cy="182" r="6" fill="#4F46E5"/>
+    <circle cx="36" cy="182" r="10" fill="none" stroke="#4F46E5" stroke-width="1.2" stroke-dasharray="2 3"/>
+    <rect x="64" y="158" width="774" height="54" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="64" y="166" width="3" height="38" rx="1.5" fill="#4F46E5"/>
+
+    <!-- Date Pill -->
+    <rect x="76" y="167" width="63" height="18" rx="9" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+    <text x="107" y="180" fill="#64748B" font-size="10.5" font-weight="600" text-anchor="middle" class="font-sans">2026-Q4</text>
+
+    <!-- Title -->
+    <text x="149" y="181" fill="#0F172A" font-size="12.5" font-weight="700" class="font-sans">v5.2 WEB STUDIO</text>
+
+    <!-- Status Pill -->
+    <rect x="737" y="167" width="89" height="18" rx="9" fill="#F8FAFC" stroke="#4F46E5" stroke-width="0.8"/>
+    <circle cx="747" y="176" r="2.5" fill="#4F46E5"/>
+    <text x="755" y="180" fill="#4F46E5" font-size="10" font-weight="700" class="font-sans">IN PROGRESS</text>
+
+    <!-- Description -->
+    <text x="78" y="200" fill="#64748B" font-size="11" class="font-sans">Pyodide WebAssembly Studio on GitHub Pages</text>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 76" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      .font-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+    </style>
+  </defs>
+  <!-- Hairline Glass Footer Chassis -->
+  <rect x="1" y="2" width="848" height="72" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="1" y="2" width="848" height="2" fill="#2E56B6" opacity="0.9"/>
+  <!-- Corner Hairline Hooks -->
+  <path d="M 6 16 L 6 6 L 16 6" fill="none" stroke="#2E56B6" stroke-width="1.5"/>
+  <path d="M 844 16 L 844 6 L 834 6" fill="none" stroke="#2E56B6" stroke-width="1.5"/>
+  <path d="M 6 60 L 6 70 L 16 70" fill="none" stroke="#0284C7" stroke-width="1.5"/>
+  <path d="M 844 60 L 844 70 L 834 70" fill="none" stroke="#0284C7" stroke-width="1.5"/>
+
+  <!-- Top Micro-Header Line -->
+  <text x="24" y="16" fill="#64748B" font-size="11" class="font-mono">// TERMINAL_SESSION // KERNEL v3.0</text>
+  <line x1="220" y1="13" x2="630" y2="13" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="826" y="16" fill="#64748B" font-size="11" text-anchor="end" class="font-mono">END_OF_PAGE</text>
+
+  <!-- Main Status Row -->
+  <circle cx="28" cy="38" r="4" fill="#2E56B6"/>
+  <circle cx="28" cy="38" r="7" fill="none" stroke="#2E56B6" stroke-width="1" opacity="0.4"/>
+  <text x="44" y="42" fill="#0F172A" font-size="11.5" font-weight="bold" class="font-mono">STATUS: <tspan fill="#2E56B6">SESSION NOMINAL // ALL SYSTEMS GREEN</tspan></text>
+
+  <!-- Secondary Telemetry Line -->
+  <text x="24" y="62" fill="#64748B" font-size="11" class="font-mono">README-KIT v5.2.0</text>
+
+  <!-- Center Spectrum Waveform -->
+  <g transform="translate(405, 32)">
+    <rect x="0" y="4" width="3" height="12" fill="#2E56B6" opacity="0.6"/>
+    <rect x="6" y="1" width="3" height="18" fill="#0284C7" opacity="0.8"/>
+    <rect x="12" y="7" width="3" height="9" fill="#2E56B6" opacity="0.5"/>
+    <rect x="18" y="0" width="3" height="20" fill="#6D28D9" opacity="1"/>
+    <rect x="24" y="5" width="3" height="11" fill="#2E56B6" opacity="0.7"/>
+    <rect x="30" y="2" width="3" height="16" fill="#0284C7" opacity="0.8"/>
+    <rect x="36" y="6" width="3" height="10" fill="#2E56B6" opacity="0.5"/>
+  </g>
+
+  <!-- Right Clean Return Button -->
+  <g class="btn-hover">
+    <rect x="670" y="24" width="160" height="34" fill="rgba(79, 139, 255, 0.12)" stroke="#2E56B6" stroke-width="1"/>
+    <text x="750" y="45" fill="#2E56B6" font-size="11" font-weight="bold" text-anchor="middle" class="font-mono">RETURN TO TOP</text>
+  </g>
+</svg>

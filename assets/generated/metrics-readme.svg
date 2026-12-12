@@ -103,9 +103,9 @@
     <line x1="419" y1="87" x2="419" y2="95" stroke="var(--primary)" stroke-width="2"/>
     <rect x="222" y="9" width="2" height="2" fill="var(--accent)"/>
 
-    <text x="230" y="25" fill="var(--text-dim)" class="font-mono-lbl">THEME PALETTES</text>
+    <text x="230" y="25" fill="var(--text-dim)" class="font-mono-lbl">THEME PRESETS</text>
     
-    <text x="230" y="57" fill="var(--title-front)" font-size="18" class="font-mono-val">13+ THEMES</text>
+    <text x="230" y="57" fill="var(--title-front)" font-size="18" class="font-mono-val">20+ PRESETS</text>
     <text x="230" y="79" fill="var(--status)" class="font-mono-sub">▲ Adaptive Dark/Light</text>
     
     <path d="M 365 81 L 375 75 L 385 83 L 395 71 L 405 77" fill="none" stroke="var(--primary)" stroke-width="1.2" stroke-opacity="0.4"/>
@@ -128,7 +128,7 @@
     <text x="445" y="25" fill="var(--text-dim)" class="font-mono-lbl">TEST SUITE</text>
     <rect x="545" y="13" width="77" height="13" fill="var(--bg-panel)" stroke="var(--accent)" stroke-width="1"/>
     <text x="584" y="23" fill="var(--accent)" text-anchor="middle" class="font-mono-tag">100% GREEN</text>
-    <text x="445" y="57" fill="var(--title-front)" font-size="21" class="font-mono-val">176 PASS</text>
+    <text x="445" y="57" fill="var(--title-front)" font-size="21" class="font-mono-val">207 PASS</text>
     
     
     <path d="M 580 81 L 590 75 L 600 83 L 610 71 L 620 77" fill="none" stroke="var(--primary)" stroke-width="1.2" stroke-opacity="0.4"/>
@@ -148,9 +148,9 @@
     <line x1="849" y1="87" x2="849" y2="95" stroke="var(--primary)" stroke-width="2"/>
     <rect x="652" y="9" width="2" height="2" fill="var(--accent)"/>
 
-    <text x="660" y="25" fill="var(--text-dim)" class="font-mono-lbl">RUNTIME DEPS</text>
-    <rect x="748" y="13" width="89" height="13" fill="var(--bg-panel)" stroke="var(--accent)" stroke-width="1"/>
-    <text x="793" y="23" fill="var(--accent)" text-anchor="middle" class="font-mono-tag">STD-LIB ONLY</text>
+    <text x="660" y="25" fill="var(--text-dim)" class="font-mono-lbl">RUNTIME...</text>
+    <rect x="736" y="13" width="101" height="13" fill="var(--bg-panel)" stroke="var(--accent)" stroke-width="1"/>
+    <text x="787" y="23" fill="var(--accent)" text-anchor="middle" class="font-mono-tag">STD-LIB + WASM</text>
     <text x="660" y="57" fill="var(--title-front)" font-size="26" class="font-mono-val">0 EXT</text>
     
     

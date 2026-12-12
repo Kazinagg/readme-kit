@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206 26" width="206" height="26" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      .chip-text { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 10px; font-weight: bold; letter-spacing: 0.5px; }
+    </style>
+  </defs>
+  <polygon points="7 1, 170 1, 156 25, 7 25, 1 19, 1 7" fill="#FFFBEB"/>
+  <polygon points="7 1, 170 1, 156 25, 7 25, 1 19, 1 7" fill="#FEF3C7" stroke="#B45309" stroke-width="1.5"/>
+  <polygon points="8 13, 13 9, 13 17" fill="#B45309"/>
+  <polygon points="175 1, 179 1, 165 25, 161 25" fill="#B45309" opacity="0.9"/>
+  <polygon points="184 3, 187.5 3, 173.5 23, 170 23" fill="#B45309" opacity="0.65"/>
+  <polygon points="192 6, 195 6, 181 20, 178 20" fill="#B45309" opacity="0.4"/>
+  <polygon points="200 9, 202 9, 188 17, 186 17" fill="#B45309" opacity="0.2"/>
+  <text x="82" y="17" fill="#B45309" text-anchor="middle" class="chip-text">1,980 STARS</text>
+</svg>

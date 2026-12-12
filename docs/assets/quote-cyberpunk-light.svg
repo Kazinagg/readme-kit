@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 42" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      .font-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+    </style>
+  </defs>
+  <!-- Background Glass (Flush left to connect with markdown quote border) -->
+  <rect x="0" y="0" width="850" height="42" fill="#F6F8FA"/>
+  <!-- Top Rail -->
+  <line x1="0" y1="2" x2="849" y2="2" stroke="#0969DA" stroke-width="2"/><line x1="849" y1="2" x2="849" y2="38" stroke="#0969DA" stroke-width="2"/><rect x="844" y="2" width="5" height="5" fill="#0969DA"/>
+  <!-- Badge -->
+  <rect x="8" y="8" width="120" height="24" fill="#EAEFF5" stroke="#2f81f7" stroke-width="1.5"/><circle cx="20" cy="20" r="3.5" fill="#2f81f7"/><text x="74" y="24" fill="#2f81f7" font-size="10" font-weight="bold" text-anchor="middle" class="font-mono">NOTE // 0x01</text>
+  <!-- Title & Subtitle (Properly offset past badge edge) -->
+  <text x="142" y="20" fill="#1F2328" font-size="11" font-weight="bold" letter-spacing="0.5" class="font-mono">ARCHITECTURAL QUOTE SPECIFICATION</text>
+  <text x="142" y="33" fill="#8250DF" font-size="11" class="font-mono">Dockable blockquote header that flows directly into live GitHub Markdown.</text>
+  <!-- DASHED BOTTOM LINE: Bridges into live markdown text -->
+  <line x1="0" y1="41" x2="845" y2="41" stroke="#0969DA" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.75"/>
+  
+</svg>

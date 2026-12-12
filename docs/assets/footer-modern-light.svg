@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 76" width="100%" height="100%">
+  <defs>
+    <style>
+      
+
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    .font-mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, monospace; }
+    .btn-hover { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .btn-hover:hover { opacity: 0.85; }
+
+      @keyframes pulseLiveDot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.35; transform: scale(0.8); }
+      }
+      .live-dot { animation: pulseLiveDot 2.2s infinite ease-in-out; }
+    </style>
+    <linearGradient id="footerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+  </defs>
+
+  <!-- Modern Card Background with rounded corners & top glow highlight -->
+  <rect x="2" y="2" width="846" height="72" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+  <path d="M 20 2 L 830 2" stroke="url(#footerGrad)" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Status Readout with Live Dot -->
+  <g transform="translate(28, 28)">
+    <circle cx="5" cy="-4" r="4" fill="#16A34A" class="live-dot"/>
+    <text x="18" y="0" fill="#0F172A" font-size="13" font-weight="600" class="font-sans">SESSION NOMINAL // ALL SYSTEMS GREEN</text>
+  </g>
+  <text x="46" y="52" fill="#64748B" font-size="11" font-weight="500" class="font-sans">README-KIT v5.2.0</text>
+
+  <!-- Right Navigation Pill Button -->
+  <a href="#readme" class="btn-hover">
+    <g transform="translate(697, 22)">
+      <rect x="0" y="0" width="129" height="32" rx="16" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="64" y="20" fill="#0284C7" font-size="11" font-weight="600" text-anchor="middle" class="font-sans">▲ RETURN TO TOP</text>
+    </g>
+  </a>
+</svg>

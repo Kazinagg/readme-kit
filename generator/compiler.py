@@ -434,9 +434,10 @@ class MarkdownCompiler:
 
             open_attr = "open" if state == "open" else ""
             status_text = "STATE: EXPANDED" if state == "open" else "CLICK TO EXPAND"
+            summary_hint = attrs.get("summary_hint") or attrs.get("hint") or "CLICK TO EXPAND / COLLAPSE"
 
             return f"""<details {open_attr}>
-<summary><kbd>▶ {title}</kbd> <b>[ НАЖМИТЕ ДЛЯ СВОРАЧИВАНИЯ / РАЗВОРАЧИВАНИЯ ]</b> <code>[{status_text}]</code></summary>
+<summary><kbd>▶ {title}</kbd> <b>[ {summary_hint} ]</b> <code>[{status_text}]</code></summary>
 
 <br/>
 
@@ -648,7 +649,7 @@ class MarkdownCompiler:
             attrs = parse_directive_attrs(m.group(1))
             style, theme = normalize_style_and_theme(attrs.get("style"), attrs.get("theme"))
             status = attrs.get("status", "SYSTEM_ACTIVE // STANDBY")
-            nav = attrs.get("nav", "RETURN TO TOP")
+            nav = attrs.get("nav") or attrs.get("nav_text") or "RETURN TO TOP"
             sub = attrs.get("sub") or attrs.get("sub_text") or None
             prim = attrs.get("primary", None)
             acc = attrs.get("accent", None)
@@ -668,6 +669,40 @@ class MarkdownCompiler:
         text = footer_regex.sub(repl_footer, text)
 
         # ---------------------------------------------------------------
+        # 5B. STANDALONE: FRAME CAP (Top / Bottom)
+        # <!-- pixel-kit:frame style="..." [type="top|bottom"] [frame_type="top|bottom"] [title="..."] [tag="..."] [tag_url="..."] [close_url="..."] [primary="..."] [accent="..."] [preset="..."] [mode="..."] [out="..."] -->
+        # ---------------------------------------------------------------
+        frame_regex = re.compile(r'<!--\s*(?:pixel-kit|readme-kit):frame\s*(.*?)\s*-->', re.IGNORECASE)
+
+        def repl_frame(m):
+            attrs = parse_directive_attrs(m.group(1))
+            style, theme = normalize_style_and_theme(attrs.get("style"), attrs.get("theme"))
+            ftype = (attrs.get("frame_type") or attrs.get("type") or "top").lower()
+            title = attrs.get("title", "╔═ SYSTEM.CORE // RUNTIME.SYS")
+            tag = attrs.get("tag", "[OPEN_HUD]")
+            prim = attrs.get("primary", None)
+            acc = attrs.get("accent", None)
+            tert = attrs.get("tertiary", None)
+            preset = attrs.get("preset", None)
+            tag_url = attrs.get("tag_url") or attrs.get("tag_href")
+            close_url = attrs.get("close_url") or attrs.get("close_href")
+
+            return self._render_asset_markup(
+                generate_frame,
+                {
+                    "style": style, "theme": theme, "primary": prim, "accent": acc, "tertiary": tert,
+                    "frame_type": ftype, "title": title, "tag": tag, "preset": preset,
+                    "tag_url": tag_url, "close_url": close_url
+                },
+                attrs,
+                f"frame-{ftype}-{theme}",
+                alt=title if ftype == "top" else "Window Frame Bottom",
+                is_full_width=True
+            )
+
+        text = frame_regex.sub(repl_frame, text)
+
+        # ---------------------------------------------------------------
         # 6. STANDALONE: CALLOUT (Autonomous)
         # <!-- pixel-kit:callout style="..." type="..." title="..." [subtitle="..."] [primary="..."] [accent="..."] [preset="..."] [mode="..."] [out="..."] -->
         # ---------------------------------------------------------------
@@ -676,17 +711,18 @@ class MarkdownCompiler:
         def repl_callout(m):
             attrs = parse_directive_attrs(m.group(1))
             style, theme = normalize_style_and_theme(attrs.get("style"), attrs.get("theme"))
-            ctype = attrs.get("type", "note")
+            ctype = attrs.get("type") or attrs.get("callout_type") or "note"
             badge_color = attrs.get("badge_color", None)
             title = attrs.get("title", "SYSTEM SPECIFICATION")
             sub = attrs.get("subtitle", "")
             prim = attrs.get("primary", None)
             acc = attrs.get("accent", None)
             preset = attrs.get("preset", None)
+            is_q = str(attrs.get("quote", "")).lower() in ("true", "1", "yes")
 
             return self._render_asset_markup(
                 generate_callout,
-                {"style": style, "theme": theme, "primary": prim, "accent": acc, "callout_type": ctype, "title": title, "subtitle": sub, "is_quote": False, "preset": preset, "badge_color": badge_color},
+                {"style": style, "theme": theme, "primary": prim, "accent": acc, "callout_type": ctype, "title": title, "subtitle": sub, "is_quote": is_q, "preset": preset, "badge_color": badge_color},
                 attrs,
                 f"callout-{theme}-{ctype}",
                 alt=title,
@@ -987,7 +1023,7 @@ class MarkdownCompiler:
             bio = attrs.get("bio", "Building high-performance runtimes and resilient developer tooling.")
             status = attrs.get("status", "AVAILABLE FOR HIRE")
             location = attrs.get("location", "REMOTE // UTC+3")
-            badge = attrs.get("badge", "LEVEL_99")
+            badge = attrs.get("badge") or attrs.get("badges") or "LEVEL_99"
             prim = attrs.get("primary", None)
             acc = attrs.get("accent", None)
             preset = attrs.get("preset", None)

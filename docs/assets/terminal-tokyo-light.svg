@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 38" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      .font-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="850" height="38" fill="#F8FAFC"/>
+  <path d="M 4 14 L 4 4 L 14 4" fill="none" stroke="#2E56B6" stroke-width="1.5"/>
+  <path d="M 846 14 L 846 4 L 836 4" fill="none" stroke="#0284C7" stroke-width="1.5"/>
+  <line x1="8" y1="36" x2="842" y2="36" stroke="#2E56B6" stroke-width="1" stroke-dasharray="4,4" opacity="0.35"/>
+  <circle cx="24" cy="18" r="4" fill="#2E56B6"/>
+  <text x="36" y="22" fill="#2E56B6" font-size="12" font-weight="bold" letter-spacing="1" class="font-mono">╔═ DIAGNOSTIC TRACE LOGS // RUNTIME.SYS</text>
+  <rect x="670" y="9" width="105" height="18" fill="#F1F5F9" stroke="#2E56B6" stroke-width="1"/>
+  <text x="722" y="22" fill="#2E56B6" font-size="9" font-weight="bold" text-anchor="middle" class="font-mono">[TERMINAL]</text>
+  <rect x="782" y="11" width="14" height="14" fill="#F1F5F9"/><text x="786" y="21" fill="#64748B" font-size="10" class="font-mono">_</text>
+  <rect x="800" y="11" width="14" height="14" fill="#F1F5F9"/><text x="803" y="22" fill="#64748B" font-size="10" class="font-mono">□</text>
+  <rect x="818" y="11" width="14" height="14" fill="#6D28D9"/><text x="822" y="22" fill="#0F172A" font-size="10" font-weight="bold" class="font-mono">×</text>
+</svg>

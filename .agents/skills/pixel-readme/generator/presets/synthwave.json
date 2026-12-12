@@ -1,0 +1,12 @@
+{
+  "theme": "synthwave",
+  "name": "Synthwave Outrun Neon",
+  "style": "pixel",
+  "primary": "#FF71CE",
+  "secondary": "#01CDFE",
+  "accent": "#05FFA1",
+  "success": "#05FFA1",
+  "warning": "#FFFB96",
+  "bg_glass": "rgba(22, 10, 38, 0.88)",
+  "border_subtle": "rgba(90, 36, 128, 0.85)"
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pixel Readme Kit — Deterministic SVG Instrumentation for GitHub</title>
+  <title>ReadmeKit — Deterministic SVG Instrumentation &amp; Web Studio for GitHub</title>
   <meta name="description" content="Vector design system and SVG compiler for GitHub READMEs and developer profiles. Pure Python standard library, immune to Camo proxy caching, adaptive Dark and Light modes.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -791,6 +791,57 @@
       border-color: var(--signal-teal);
     }
 
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 14px;
+    }
+    .studio-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 22px;
+      background: linear-gradient(135deg, rgba(0, 229, 176, 0.16), rgba(56, 189, 248, 0.14));
+      border: 1px solid var(--signal-teal);
+      color: var(--signal-teal);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+    .studio-cta-btn:hover {
+      background: var(--signal-teal);
+      color: #000000;
+    }
+    .directive-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .directive-studio-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 229, 176, 0.10);
+      border: 1px solid var(--signal-teal);
+      color: var(--signal-teal);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      transition: all 0.15s;
+    }
+    .directive-studio-link:hover {
+      background: var(--signal-teal);
+      color: #000000;
+    }
+
     /* PROPS TABLE */
     .props-table-wrap {
       border: 1px solid var(--border-subtle);
@@ -963,13 +1014,14 @@
     <div class="shell top-telemetry-inner">
       <div class="brand-mark">
         <span class="glyph"></span>
-        <span>PIXEL README KIT</span>
-        <span class="version-pill">v5.0-CORE</span>
+        <span>READMEKIT</span>
+        <span class="version-pill">v5.2.0</span>
       </div>
       <div class="site-nav-group">
         <nav class="nav-actions">
           <a href="#simulator" data-i18n="nav_simulator">Simulator</a>
-          <a href="#catalog" data-i18n="nav_catalog">Catalog (16)</a>
+          <a href="#catalog" data-i18n="nav_catalog">Catalog (21)</a>
+          <a href="studio/" style="color:var(--signal-teal);font-weight:700;" data-i18n="nav_studio">Online Studio</a>
           <a href="#architecture" data-i18n="nav_architecture">Architecture</a>
           <a href="#actions" data-i18n="nav_actions">Actions</a>
         </nav>
@@ -1022,7 +1074,7 @@
         </div>
         <div class="metric-cell">
           <span class="label" data-i18n="metric_tests">TEST SUITE</span>
-          <span class="value" data-i18n="metric_tests_val">176 tests (100% pass)</span>
+          <span class="value" data-i18n="metric_tests_val">200+ tests (100% pass)</span>
         </div>
         <div class="metric-cell">
           <span class="label" data-i18n="metric_camo">CAMO PROXY CACHE</span>
@@ -1030,12 +1082,17 @@
         </div>
       </div>
 
-      <div class="cli-strip">
-        <div class="cli-command">
-          <span class="prompt">$</span>
-          <span id="main-cmd">pipx run readme-kit studio --open</span>
+      <div class="hero-cta-row">
+        <div class="cli-strip" style="flex:1;min-width:300px;">
+          <div class="cli-command">
+            <span class="prompt">$</span>
+            <span id="main-cmd">pipx run readme-kit studio --open</span>
+          </div>
+          <button class="cli-copy-btn" onclick="copySnippet('main-cmd', this)" data-i18n="cli_copy">Copy</button>
         </div>
-        <button class="cli-copy-btn" onclick="copySnippet('main-cmd', this)" data-i18n="cli_copy">Copy</button>
+        <a href="studio/" class="studio-cta-btn" data-i18n="cta_launch_studio">
+          ▶ Launch Online Studio (Browser WASM)
+        </a>
       </div>
     </section>
 
@@ -1110,8 +1167,8 @@
     <section id="catalog">
       <div class="workbench-header">
         <span class="tagline" data-i18n="catalog_tagline">[02] COMPREHENSIVE COMPONENT CATALOG</span>
-        <h2 data-i18n="catalog_title">Directive Inspector & Builder (16 Elements)</h2>
-        <p data-i18n="catalog_desc">Explore all 16 atomic components in the design system. Review dimensions, inspect themes, and copy production directives.</p>
+        <h2 data-i18n="catalog_title">Directive Inspector & Builder (21 Elements)</h2>
+        <p data-i18n="catalog_desc">Explore all 21 showcase components across all 3 styles and 5 canonical themes. Inspect dark/light modes, generate live directives, or open directly in Online Studio.</p>
       </div>
 
       <div class="workbench-layout">
@@ -1137,11 +1194,15 @@
           <div class="nav-category-title" data-i18n="cat_structure">STRUCTURE &amp; VIEWPORTS</div>
           <button class="comp-item-btn" onclick="selectComponent('window')">
             <span data-i18n="comp_window">Window Viewport</span>
-            <span class="spec-tag">850x240</span>
+            <span class="spec-tag">850x42</span>
           </button>
           <button class="comp-item-btn" onclick="selectComponent('terminal')">
             <span data-i18n="comp_terminal">Collapsible Terminal</span>
-            <span class="spec-tag">850x84</span>
+            <span class="spec-tag">850x42</span>
+          </button>
+          <button class="comp-item-btn" onclick="selectComponent('frame')">
+            <span data-i18n="comp_frame">Window Frame Cap</span>
+            <span class="spec-tag">850x34</span>
           </button>
           <button class="comp-item-btn" onclick="selectComponent('footer')">
             <span data-i18n="comp_footer">Master Footer Plate</span>
@@ -1155,7 +1216,7 @@
           </button>
           <button class="comp-item-btn" onclick="selectComponent('starchart')">
             <span data-i18n="comp_starchart">Star Trajectory</span>
-            <span class="spec-tag">850x220</span>
+            <span class="spec-tag">850x230</span>
           </button>
           <button class="comp-item-btn" onclick="selectComponent('progress')">
             <span data-i18n="comp_progress">HUD Progress Bar</span>
@@ -1170,7 +1231,11 @@
             <span class="spec-tag">850x180</span>
           </button>
 
-          <div class="nav-category-title" data-i18n="cat_notices">NOTICES &amp; ALERTS</div>
+          <div class="nav-category-title" data-i18n="cat_notices">NOTICES &amp; QUOTES</div>
+          <button class="comp-item-btn" onclick="selectComponent('quote')">
+            <span data-i18n="comp_quote">Architectural Quote</span>
+            <span class="spec-tag">850x62</span>
+          </button>
           <button class="comp-item-btn" onclick="selectComponent('callout_note')">
             <span data-i18n="comp_callout_note">Notice: Note</span>
             <span class="spec-tag">850x62</span>
@@ -1191,11 +1256,11 @@
           <div class="nav-category-title" data-i18n="cat_dividers">DIVIDERS &amp; BADGES</div>
           <button class="comp-item-btn" onclick="selectComponent('divider')">
             <span data-i18n="comp_divider">Chapter Divider</span>
-            <span class="spec-tag">850x24</span>
+            <span class="spec-tag">850x28</span>
           </button>
           <button class="comp-item-btn" onclick="selectComponent('splitter')">
             <span data-i18n="comp_splitter">Sub-Block Splitter</span>
-            <span class="spec-tag">850x28</span>
+            <span class="spec-tag">850x22</span>
           </button>
           <button class="comp-item-btn" onclick="selectComponent('chip')">
             <span data-i18n="comp_chip">Holographic Chip</span>
@@ -1206,15 +1271,15 @@
             <div class="nav-status-title" data-i18n="nav_status_paradigms">GEOMETRIC PARADIGMS</div>
             <div class="nav-status-row">
               <span class="nav-status-name"><span class="nav-status-bullet ready">●</span> Pixel</span>
-              <span class="nav-status-badge ready" data-i18n="nav_status_active">v5.0 ACTIVE (16/16)</span>
+              <span class="nav-status-badge ready" data-i18n="nav_status_active">v5.2 ACTIVE (21/21)</span>
             </div>
             <div class="nav-status-row">
               <span class="nav-status-name"><span class="nav-status-bullet ready">●</span> Modern</span>
-              <span class="nav-status-badge ready" data-i18n="nav_status_modern_active">v6.0 ACTIVE (16/16)</span>
+              <span class="nav-status-badge ready" data-i18n="nav_status_modern_active">v5.2 ACTIVE (21/21)</span>
             </div>
             <div class="nav-status-row">
               <span class="nav-status-name"><span class="nav-status-bullet ready">●</span> Sketch</span>
-              <span class="nav-status-badge ready" data-i18n="nav_status_sketch_active">v6.5 ACTIVE (16/16)</span>
+              <span class="nav-status-badge ready" data-i18n="nav_status_sketch_active">v5.2 ACTIVE (21/21)</span>
             </div>
           </div>
         </div>
@@ -1265,8 +1330,11 @@
 
             <div class="directive-card">
               <div class="directive-label" data-i18n="directive_lbl">MARKDOWN DIRECTIVE (TEMPLATES):</div>
-              <div class="directive-code" id="viewer-directive">&lt;!-- pixel-kit:header style="pixel" theme="cyberpunk" title="MY-PROJECT" subtitle="SYSTEM SPECIFICATION" spec1="ENGINE: PYTHON STDLIB" spec2="PIPELINE: CAMO IMMUNE" spec3="COMPLIANCE: DUAL THEME" --&gt;</div>
+              <div class="directive-code" id="viewer-directive">&lt;!-- readme-kit:header style="pixel" theme="cyberpunk" title="MY-PROJECT" subtitle="SYSTEM SPECIFICATION" spec1="ENGINE: PYTHON STDLIB" spec2="PIPELINE: CAMO IMMUNE" spec3="COMPLIANCE: DUAL THEME" --&gt;</div>
               <button class="copy-directive-btn" onclick="copySnippet('viewer-directive', this)" data-i18n="directive_copy">Copy Directive</button>
+              <div class="directive-actions">
+                <a id="viewer-studio-link" href="studio/?block=header&style=pixel&theme=cyberpunk&mode=dark" class="directive-studio-link" data-i18n="directive_try_studio">▶ Customize in Online Studio</a>
+              </div>
             </div>
 
             <div>
@@ -1321,7 +1389,7 @@
           <span class="indicator" data-i18n="spec3_indicator">[03] DETERMINISTIC COMPILATION</span>
           <h3 data-i18n="spec3_title">Pure Python Stdlib (&lt;40ms)</h3>
           <p data-i18n="spec3_desc">
-            No Node.js, no Chromium binaries, no Cairo graphics bindings. The compiler runs on any standard Python 3.8+ installation with zero pip dependencies, making it instantaneous inside GitHub Actions CI runners.
+            No Node.js, no Chromium binaries, no Cairo graphics bindings. The compiler runs on any standard Python 3.10+ installation with zero pip dependencies, making it instantaneous inside GitHub Actions CI runners.
           </p>
         </div>
 
@@ -1368,10 +1436,10 @@ jobs:
   <footer class="colophon">
     <div class="shell colophon-inner">
       <div>
-        <span data-i18n="colophon_left">PIXEL README KIT // DETERMINISTIC GITHUB INSTRUMENTATION</span>
+        <span data-i18n="colophon_left">READMEKIT v5.2.0 // DETERMINISTIC GITHUB INSTRUMENTATION</span>
       </div>
       <div>
-        <span data-i18n="colophon_right">Authored by Kazinagg // MIT Licensed // Python 3.8+</span>
+        <span data-i18n="colophon_right">Authored by Kazinagg // MIT Licensed // Python 3.10+</span>
       </div>
     </div>
   </footer>
@@ -1433,7 +1501,8 @@ jobs:
     const I18N = {
       en: {
         nav_simulator: "Simulator",
-        nav_catalog: "Catalog (16)",
+        nav_catalog: "Catalog (21)",
+        nav_studio: "Online Studio",
         nav_architecture: "Architecture",
         nav_actions: "Actions",
         lbl_theme: "THEME:",
@@ -1443,15 +1512,16 @@ jobs:
         hero_strip_1: "[ HARDWARE-INSPIRED VECTOR INSTRUMENTATION ]",
         hero_strip_2: "[ ZERO RUNTIME DEPENDENCIES ]",
         hero_title: "Deterministic SVG instrumentation for GitHub READMEs and profiles.",
-        hero_lead: "Pure Python standard library engine. Generates standalone vector graphics that survive GitHub Camo proxy caching, adapt to Dark and Light modes via embedded media queries, and compile via markdown directives or local CLI.",
+        hero_lead: "Pure Python standard library engine. Generates standalone vector graphics that survive GitHub Camo proxy caching, adapt to Dark and Light modes via embedded media queries, and compile via markdown directives, local CLI, or Online WebAssembly Studio.",
         metric_latency: "ENGINE LATENCY",
         metric_deps: "EXTERNAL DEPS",
         metric_deps_val: "0 (Pure Stdlib)",
         metric_tests: "TEST SUITE",
-        metric_tests_val: "176 tests (100% pass)",
+        metric_tests_val: "200+ tests (100% pass)",
         metric_camo: "CAMO PROXY CACHE",
         metric_camo_val: "Immune (?v=<hash>)",
         cli_copy: "Copy",
+        cta_launch_studio: "▶ Launch Online Studio (Browser WASM)",
 
         sim_tagline: "[01] VERIFICATION RIG",
         sim_title: "GitHub README Simulator",
@@ -1470,20 +1540,20 @@ jobs:
         theme_tactical_short: "Tactical",
         theme_tokyo_short: "Tokyo",
         nav_status_paradigms: "GEOMETRIC PARADIGMS",
-        nav_status_active: "v5.0 ACTIVE (16/16)",
-        nav_status_modern_active: "v6.0 ACTIVE (16/16)",
-        nav_status_sketch_active: "v6.5 ACTIVE (16/16)",
-        nav_status_planned: "ROADMAP v5.1+",
+        nav_status_active: "v5.2 ACTIVE (21/21)",
+        nav_status_modern_active: "v5.2 ACTIVE (21/21)",
+        nav_status_sketch_active: "v5.2 ACTIVE (21/21)",
+        nav_status_planned: "ROADMAP v5.2+",
         sim_mode_lbl: "GITHUB MODE:",
         sim_col_note: "850px Standard Column",
 
         catalog_tagline: "[02] COMPREHENSIVE COMPONENT CATALOG",
-        catalog_title: "Directive Inspector & Builder (16 Elements)",
-        catalog_desc: "Explore all 16 atomic components in the design system. Review dimensions, inspect themes, and copy production directives.",
+        catalog_title: "Directive Inspector & Builder (21 Elements)",
+        catalog_desc: "Explore all 21 showcase components across all 3 styles and 5 canonical themes. Inspect dark/light modes, generate live directives, or open directly in Online Studio.",
         cat_banners: "BANNERS & IDENTITY",
         cat_structure: "STRUCTURE & VIEWPORTS",
         cat_data: "DATA & INFOGRAPHICS",
-        cat_notices: "NOTICES & ALERTS",
+        cat_notices: "NOTICES & QUOTES",
         cat_dividers: "DIVIDERS & BADGES",
 
         comp_header: "Master Header",
@@ -1492,12 +1562,14 @@ jobs:
         comp_social: "OpenGraph Social",
         comp_window: "Window Viewport",
         comp_terminal: "Collapsible Terminal",
+        comp_frame: "Window Frame Cap",
         comp_footer: "Master Footer Plate",
         comp_metrics: "KPI Metrics Row",
         comp_starchart: "Star Trajectory",
         comp_progress: "HUD Progress Bar",
         comp_techstack: "Tech Stack Matrix",
         comp_timeline: "Roadmap Timeline",
+        comp_quote: "Architectural Quote",
         comp_callout_note: "Notice: Note",
         comp_callout_warning: "Notice: Warning",
         comp_callout_critical: "Notice: Critical",
@@ -1507,8 +1579,9 @@ jobs:
         comp_chip: "Holographic Chip",
 
         viewer_theme_lbl: "PREVIEW THEME:",
-        directive_lbl: "MARKDOWN DIRECTIVE (TEMPLATES):",
+        directive_lbl: "MARKDOWN DIRECTIVE (LIVE GENERATED):",
         directive_copy: "Copy Directive",
+        directive_try_studio: "▶ Customize in Online Studio",
         props_lbl: "DIRECTIVE PARAMETER REFERENCE:",
         th_param: "Parameter",
         th_type: "Type",
@@ -1520,26 +1593,27 @@ jobs:
         arch_desc: "Built from first principles to survive GitHub CDN caching mechanics and eliminate third-party API dependencies.",
         spec1_indicator: "[01] CACHE RESILIENCE",
         spec1_title: "GitHub Camo Proxy Immunity",
-        spec1_desc: "GitHub proxies external images through camo.githubusercontent.com with aggressive cache headers. Dynamic API badges fail when upstream APIs rate-limit or timeout. Pixel Readme Kit compiles assets into your repository and appends deterministic SHA-256 hashes (?v=<hash>) during build.",
+        spec1_desc: "GitHub proxies external images through camo.githubusercontent.com with aggressive cache headers. Dynamic API badges fail when upstream APIs rate-limit or timeout. ReadmeKit compiles assets into your repository and appends deterministic SHA-256 hashes (?v=<hash>) during build.",
         spec2_indicator: "[02] ADAPTIVE THEMING",
         spec2_title: "Single-File CSS Media Queries",
         spec2_desc: "Each SVG includes embedded CSS @media (prefers-color-scheme: dark) rules. A single vector file shifts foreground contrast, grid visibility, and panel transparency when the user toggles between GitHub Dark and Light themes.",
         spec3_indicator: "[03] DETERMINISTIC COMPILATION",
         spec3_title: "Pure Python Stdlib (<40ms)",
-        spec3_desc: "No Node.js, no Chromium binaries, no Cairo graphics bindings. The compiler runs on any standard Python 3.8+ installation with zero pip dependencies, making it instantaneous inside GitHub Actions CI runners.",
+        spec3_desc: "No Node.js, no Chromium binaries, no Cairo graphics bindings. The compiler runs on any standard Python 3.10+ installation with zero pip dependencies — and even inside the browser via Pyodide WebAssembly.",
         spec4_indicator: "[04] AI AGENT WORKFLOWS",
         spec4_title: "Model Context Protocol (MCP)",
-        spec4_desc: "Pixel Readme Kit ships with an integrated MCP server for Claude Code, Cursor, and Antigravity. AI coding assistants discover, scaffold, and recompile repository documentation autonomously without manual CLI steps.",
+        spec4_desc: "ReadmeKit ships with an integrated MCP server for Claude Code, Cursor, and Antigravity. AI coding assistants discover, scaffold, and recompile repository documentation autonomously without manual CLI steps.",
 
         actions_title: "Automated Scheduled Sync (GitHub Actions)",
         actions_desc: "Keep star growth trajectories, issue counters, and contributor telemetry fresh on a daily cron without external webhooks:",
 
-        colophon_left: "PIXEL README KIT // DETERMINISTIC GITHUB INSTRUMENTATION",
-        colophon_right: "Authored by Kazinagg // MIT Licensed // Python 3.8+"
+        colophon_left: "READMEKIT v5.2.0 // DETERMINISTIC GITHUB INSTRUMENTATION",
+        colophon_right: "Authored by Kazinagg // MIT Licensed // Python 3.10+"
       },
       ru: {
         nav_simulator: "Симулятор",
-        nav_catalog: "Каталог (16)",
+        nav_catalog: "Каталог (21)",
+        nav_studio: "Онлайн-студия",
         nav_architecture: "Архитектура",
         nav_actions: "CI/CD Actions",
         lbl_theme: "ТЕМА:",
@@ -1549,15 +1623,16 @@ jobs:
         hero_strip_1: "[ ВЕКТОРНАЯ АППАРАТНАЯ ЭСТЕТИКА ]",
         hero_strip_2: "[ НОЛЬ СТОРОННИХ ЗАВИСИМОСТЕЙ ]",
         hero_title: "Детерминированная SVG-инструментация для GitHub README и профилей.",
-        hero_lead: "Движок на чистой стандартной библиотеке Python. Генерирует автономные векторные SVG, устойчивые к кэшированию GitHub Camo proxy, адаптирующиеся к темной и светлой темам через встроенные media queries и компилируемые через директивы Markdown или CLI.",
+        hero_lead: "Движок на чистой стандартной библиотеке Python. Генерирует автономные векторные SVG, устойчивые к кэшированию GitHub Camo proxy, адаптирующиеся к темной и светлой темам через встроенные media queries и компилируемые через Markdown, CLI или Онлайн-студию в браузере.",
         metric_latency: "ЗАДЕРЖКА КОМПИЛЯЦИИ",
         metric_deps: "ВНЕШНИЕ ЗАВИСИМОСТИ",
         metric_deps_val: "0 (Чистый Stdlib)",
         metric_tests: "НАБОР ТЕСТОВ",
-        metric_tests_val: "176 тестов (100% успех)",
+        metric_tests_val: "200+ тестов (100% успех)",
         metric_camo: "КЭШ CAMO PROXY",
         metric_camo_val: "Иммунитет (?v=<хеш>)",
         cli_copy: "Копировать",
+        cta_launch_studio: "▶ Открыть Онлайн-студию (WASM в браузере)",
 
         sim_tagline: "[01] ИСПЫТАТЕЛЬНЫЙ СТЕНД",
         sim_title: "Симулятор GitHub README",
@@ -1576,20 +1651,20 @@ jobs:
         theme_tactical_short: "Тактический",
         theme_tokyo_short: "Токио",
         nav_status_paradigms: "ГЕОМЕТРИЧЕСКИЕ СТИЛИ",
-        nav_status_active: "v5.0 АКТИВЕН (16/16)",
-        nav_status_modern_active: "v6.0 АКТИВЕН (16/16)",
-        nav_status_sketch_active: "v6.5 АКТИВЕН (16/16)",
-        nav_status_planned: "В ПЛАНАХ v5.1+",
+        nav_status_active: "v5.2 АКТИВЕН (21/21)",
+        nav_status_modern_active: "v5.2 АКТИВЕН (21/21)",
+        nav_status_sketch_active: "v5.2 АКТИВЕН (21/21)",
+        nav_status_planned: "В ПЛАНАХ v5.2+",
         sim_mode_lbl: "РЕЖИМ GITHUB:",
         sim_col_note: "Стандартная колонка 850px",
 
         catalog_tagline: "[02] ПОЛНЫЙ КАТАЛОГ КОМПОНЕНТОВ",
-        catalog_title: "Инспектор и конструктор директив (16 элементов)",
-        catalog_desc: "Изучите все 16 атомарных компонентов дизайн-системы. Проверяйте габариты, темы оформления и копируйте готовые markdown-директивы.",
+        catalog_title: "Инспектор и конструктор директив (21 элемент)",
+        catalog_desc: "Изучите все 21 демонстрационный элемент во всех 3 стилях и 5 канонических темах. Переключайте Dark/Light, копируйте актуальные директивы или открывайте блок прямо в Онлайн-студии.",
         cat_banners: "БАННЕРЫ И ИДЕНТИКА",
         cat_structure: "СТРУКТУРА И ОКНА",
         cat_data: "ДАННЫЕ И ИНФОГРАФИКА",
-        cat_notices: "УВЕДОМЛЕНИЯ И АЛЕРТЫ",
+        cat_notices: "УВЕДОМЛЕНИЯ И ЦИТАТЫ",
         cat_dividers: "РАЗДЕЛИТЕЛИ И БЕЙДЖИ",
 
         comp_header: "Главный баннер",
@@ -1598,12 +1673,14 @@ jobs:
         comp_social: "OpenGraph баннер",
         comp_window: "Оконный контейнер",
         comp_terminal: "Сворачиваемый терминал",
+        comp_frame: "Крышка рамки (Frame Cap)",
         comp_footer: "Базовый футер",
         comp_metrics: "Полоса KPI метрик",
         comp_starchart: "Траектория звезд",
         comp_progress: "HUD прогресс-бар",
         comp_techstack: "Матрица технологий",
         comp_timeline: "Таймлайн роадмапа",
+        comp_quote: "Архитектурная цитата",
         comp_callout_note: "Заметка (Note)",
         comp_callout_warning: "Предупреждение (Warning)",
         comp_callout_critical: "Критично (Critical)",
@@ -1613,8 +1690,9 @@ jobs:
         comp_chip: "Голографический чип",
 
         viewer_theme_lbl: "ТЕМА ПРЕДПРОСМОТРА:",
-        directive_lbl: "ДИРЕКТИВА ДЛЯ MARKDOWN (ШАБЛОН):",
+        directive_lbl: "ДИРЕКТИВА ДЛЯ MARKDOWN (АВТОСБОРКА):",
         directive_copy: "Скопировать директиву",
+        directive_try_studio: "▶ Настроить в Онлайн-студии",
         props_lbl: "СПРАВОЧНИК ПАРАМЕТРОВ ДИРЕКТИВЫ:",
         th_param: "Параметр",
         th_type: "Тип",
@@ -1626,13 +1704,13 @@ jobs:
         arch_desc: "Спроектировано с учетом архитектуры кэширования GitHub CDN и исключения сторонних точек отказа.",
         spec1_indicator: "[01] УСТОЙЧИВОСТЬ К КЭШУ",
         spec1_title: "Иммунитет к кэшированию Camo Proxy",
-        spec1_desc: "GitHub проксирует внешние изображения через camo.githubusercontent.com с жесткими заголовками кэша. Динамические API-бейджи ломаются при лимитах или таймаутах. Pixel Readme Kit компилирует ассеты прямо в репозиторий и добавляет SHA-256 хеши (?v=<хеш>) при сборке.",
+        spec1_desc: "GitHub проксирует внешние изображения через camo.githubusercontent.com с жесткими заголовками кэша. Динамические API-бейджи ломаются при лимитах или таймаутах. ReadmeKit компилирует ассеты прямо в репозиторий и добавляет SHA-256 хеши (?v=<хеш>) при сборке.",
         spec2_indicator: "[02] АДАПТИВНАЯ ТЕМАТИЗАЦИЯ",
         spec2_title: "CSS Media Queries в одном файле",
         spec2_desc: "Каждый SVG содержит встроенные стили @media (prefers-color-scheme: dark). Единый векторный файл самостоятельно меняет контраст, сетки и прозрачность при переключении пользователем темной и светлой темы GitHub.",
         spec3_indicator: "[03] ДЕТЕРМИНИРОВАННАЯ КОМПИЛЯЦИЯ",
         spec3_title: "Чистый Python Stdlib (<40 мс)",
-        spec3_desc: "Без Node.js, без тяжелых браузеров Chromium и без Cairo bindings. Компилятор работает в любой стандартной среде Python 3.8+ с нулем pip-зависимостей, моментально отрабатывая в GitHub Actions CI.",
+        spec3_desc: "Без Node.js, без тяжелых браузеров Chromium и без Cairo bindings. Компилятор работает в любой стандартной среде Python 3.10+ с нулем pip-зависимостей — и даже прямо в браузере через Pyodide WebAssembly.",
         spec4_indicator: "[04] ПОДДЕРЖКА AI-АГЕНТОВ",
         spec4_title: "Протокол Model Context Protocol (MCP)",
         spec4_desc: "В состав входит встроенный MCP-сервер для Claude Code, Cursor и Antigravity. AI-ассистенты могут автономно инспектировать структуру, генерировать директивы и обновлять документацию репозитория.",
@@ -1640,8 +1718,8 @@ jobs:
         actions_title: "Автоматическая синхронизация (GitHub Actions)",
         actions_desc: "Поддерживайте свежесть звезд, счетчиков задач и телеметрии участников по ежедневному расписанию без внешних вебхуков:",
 
-        colophon_left: "PIXEL README KIT // ДЕТЕРМИНИРОВАННАЯ SVG-ИНСТРУМЕНТАЦИЯ GITHUB",
-        colophon_right: "Создатель: Kazinagg // Лицензия MIT // Python 3.8+"
+        colophon_left: "READMEKIT v5.2.0 // ДЕТЕРМИНИРОВАННАЯ SVG-ИНСТРУМЕНТАЦИЯ GITHUB",
+        colophon_right: "Создатель: Kazinagg // Лицензия MIT // Python 3.10+"
       }
     };
 
@@ -1847,22 +1925,34 @@ jobs:
       }).join('');
     }
 
+    function makeFullThemeMatrix(compKey) {
+      return {
+        cyberpunk: { dark: `assets/${compKey}-cyberpunk.svg`, light: `assets/${compKey}-cyberpunk-light.svg` },
+        tactical: { dark: `assets/${compKey}-tactical.svg`, light: `assets/${compKey}-tactical-light.svg` },
+        tokyo: { dark: `assets/${compKey}-tokyo.svg`, light: `assets/${compKey}-tokyo-light.svg` },
+        modern: { dark: `assets/${compKey}-modern.svg`, light: `assets/${compKey}-modern-light.svg` },
+        sketch: { dark: `assets/${compKey}-sketch.svg`, light: `assets/${compKey}-sketch-light.svg` }
+      };
+    }
+
+    const THEME_KEY_TO_CANONICAL = {
+      cyberpunk: { style: 'pixel', theme: 'cyberpunk' },
+      tactical: { style: 'pixel', theme: 'tactical' },
+      tokyo: { style: 'pixel', theme: 'tokyo' },
+      modern: { style: 'modern', theme: 'modern-clean' },
+      sketch: { style: 'sketch', theme: 'rough-doodle' }
+    };
+
     const CATALOG = {
       header: {
         title: 'Master Header Banner',
         desc: 'Flagship full-width repository header with radar sweep telemetry, 3-level technical specifications, status badge, and control buttons.',
         dim: '850 x 155',
-        themes: {
-          cyberpunk: { dark: 'assets/header-cyberpunk.svg', light: 'assets/header-cyberpunk-light.svg' },
-          tactical: { dark: 'assets/header-tactical.svg', light: 'assets/header-tactical-light.svg' },
-          tokyo: { dark: 'assets/header-tokyo.svg', light: 'assets/header-tokyo-light.svg' },
-          modern: { dark: 'assets/header-modern.svg', light: 'assets/header-modern-light.svg' },
-          sketch: { dark: 'assets/header-sketch.svg', light: 'assets/header-sketch-light.svg' }
-        },
-        directive: '<!-- pixel-kit:header style="pixel" theme="cyberpunk" title="MY-PROJECT" subtitle="SYSTEM SPECIFICATION" spec1="ENGINE: PYTHON STDLIB" spec2="PIPELINE: CAMO IMMUNE" spec3="COMPLIANCE: DUAL THEME" -->',
+        themes: makeFullThemeMatrix('header'),
+        directive: '<!-- readme-kit:header style="{style}" theme="{theme}"{modeAttr} title="MY-PROJECT" subtitle="SYSTEM SPECIFICATION" spec1="ENGINE: PYTHON STDLIB" spec2="PIPELINE: CAMO IMMUNE" spec3="COMPLIANCE: DUAL THEME" -->',
         props: [
           { name: 'style', type: 'string', def: '"pixel"', desc: 'Geometry paradigm: pixel, modern, or sketch' },
-          { name: 'theme', type: 'string', def: '"cyberpunk"', desc: 'Color palette: cyberpunk, tactical, tokyo, modern-clean, rough-doodle' },
+          { name: 'theme', type: 'string', def: '"cyberpunk"', desc: 'Canonical theme: cyberpunk, tactical, minimal, tokyo, modern-clean, rough-doodle' },
           { name: 'title', type: 'string', def: '"MY-PROJECT"', desc: 'Primary 3D or vector header text' },
           { name: 'subtitle', type: 'string', def: '""', desc: 'Secondary monospace specification title' },
           { name: 'spec1, spec2, spec3', type: 'string', def: '""', desc: 'Monospace telemetry readouts in the status panel' },
@@ -1873,10 +1963,8 @@ jobs:
         title: 'Compact Module Header',
         desc: 'Sub-system banner for internal documentation modules and nested repository sub-packages. Optimized 84px height.',
         dim: '850 x 84',
-        themes: {
-          cyberpunk: { dark: 'assets/header-compact-demo.svg', light: 'assets/header-compact-light-demo.svg' }
-        },
-        directive: '<!-- pixel-kit:header style="pixel" theme="cyberpunk" compact="true" title="STORAGE MODULE" subtitle="BLOCK STORAGE TELEMETRY" -->',
+        themes: makeFullThemeMatrix('header_compact'),
+        directive: '<!-- readme-kit:header style="{style}" theme="{theme}"{modeAttr} compact="true" title="STORAGE MODULE" subtitle="BLOCK STORAGE TELEMETRY" -->',
         props: [
           { name: 'compact', type: 'boolean', def: '"true"', desc: 'Renders low-profile 84px height banner' },
           { name: 'title', type: 'string', def: '""', desc: 'Module or package name' },
@@ -1885,18 +1973,12 @@ jobs:
       },
       profile: {
         title: 'Developer Dossier Card',
-        desc: 'Identity card for GitHub developer profiles. Features distinct geometry per theme: Cyberpunk deck with 3D text, Tactical HUD with azimuth rangefinder, or Tokyo Night cyberpunk matrix.',
+        desc: 'Identity card for GitHub developer profiles. Features distinct geometry per style and theme: Cyberpunk deck with 3D text, Tactical HUD, Tokyo Minimal, Modern Card, or Sketch Dossier.',
         dim: '850 x 190',
-        themes: {
-          cyberpunk: { dark: 'assets/profile-cyberpunk.svg', light: 'assets/profile-cyberpunk-light.svg' },
-          tactical: { dark: 'assets/profile-tactical.svg', light: 'assets/profile-tactical-light.svg' },
-          tokyo: { dark: 'assets/profile-tokyo.svg', light: 'assets/profile-tokyo-light.svg' },
-          modern: { dark: 'assets/profile-modern.svg', light: 'assets/profile-modern-light.svg' },
-          sketch: { dark: 'assets/profile-sketch.svg', light: 'assets/profile-sketch-light.svg' }
-        },
-        directive: '<!-- pixel-kit:profile style="pixel" theme="cyberpunk" name="ALEX DEVELOPER" role="FULLSTACK ARCHITECT" bio="Building high-performance runtimes." status="AVAILABLE" location="UTC+3" badge="LVL_99" -->',
+        themes: makeFullThemeMatrix('profile'),
+        directive: '<!-- readme-kit:profile style="{style}" theme="{theme}"{modeAttr} name="ALEX DEVELOPER" role="FULLSTACK ARCHITECT" bio="Building high-performance runtimes." status="AVAILABLE" location="UTC+3" badge="LVL_99" -->',
         props: [
-          { name: 'name', type: 'string', def: '"ALEX DEVELOPER"', desc: 'Developer name (3D isometric typography)' },
+          { name: 'name', type: 'string', def: '"ALEX DEVELOPER"', desc: 'Developer name (3D isometric or vector typography)' },
           { name: 'role', type: 'string', def: '"SYSTEMS ARCHITECT"', desc: 'Primary specialization pill' },
           { name: 'bio', type: 'string', def: '""', desc: 'Summary bio line with collision protection' },
           { name: 'status', type: 'string', def: '"AVAILABLE"', desc: 'Availability status badge' },
@@ -1907,10 +1989,8 @@ jobs:
         title: 'OpenGraph Social Card',
         desc: 'High-resolution preview card for GitHub social sharing and repository banner metadata (1280x640).',
         dim: '1280 x 640',
-        themes: {
-          cyberpunk: { dark: 'assets/social-demo.svg', light: 'assets/social-light-demo.svg' }
-        },
-        directive: '<!-- pixel-kit:social style="pixel" theme="cyberpunk" title="README-KIT" subtitle="DETERMINISTIC SVG INSTRUMENTATION" repo="Kazinagg/readme-kit" tags="PYTHON,SVG,HUD,STDLIB" -->',
+        themes: makeFullThemeMatrix('social'),
+        directive: '<!-- readme-kit:social style="{style}" theme="{theme}"{modeAttr} title="README-KIT" subtitle="DETERMINISTIC SVG INSTRUMENTATION" repo="Kazinagg/readme-kit" tags="PYTHON,SVG,HUD,WASM" -->',
         props: [
           { name: 'title', type: 'string', def: '""', desc: 'Repository banner title' },
           { name: 'subtitle', type: 'string', def: '""', desc: 'Project tagline descriptor' },
@@ -1921,76 +2001,71 @@ jobs:
       window: {
         title: 'Window Module Viewport',
         desc: 'Structural container enclosing live Markdown text, tables, and code blocks between responsive chamfered top brackets and a bottom closing skid.',
-        dim: '850 x 240',
-        themes: {
-          cyberpunk: { dark: 'assets/window-demo.svg', light: 'assets/window-light-demo.svg' }
-        },
-        directive: '<!-- pixel-kit:window title="ARCHITECTURE // PIPELINE_MATRIX" theme="cyberpunk" -->\nYour live markdown content, KaTeX equations, and tables here.\n<!-- /pixel-kit:window -->',
+        dim: '850 x 42 (cap)',
+        themes: makeFullThemeMatrix('window'),
+        directive: '<!-- readme-kit:window style="{style}" theme="{theme}"{modeAttr} title="ARCHITECTURE // PIPELINE_MATRIX" tag="[OPEN_HUD]" -->\nYour live markdown content, KaTeX equations, and tables here.\n<!-- /readme-kit:window -->',
         props: [
           { name: 'title', type: 'string', def: '""', desc: 'Title displayed on the top window bracket' },
-          { name: 'theme', type: 'string', def: '"cyberpunk"', desc: 'Color palette for brackets and borders' }
+          { name: 'tag', type: 'string', def: '"[OPEN_HUD]"', desc: 'Right-aligned status badge inside window bar' }
         ]
       },
       terminal: {
         title: 'Interactive Collapsible Terminal',
         desc: 'Zero-JS interactive disclosure widget powered by GitHub native <details><summary>. Keeps extensive logs, benchmarks, or trace dumps collapsed by default.',
-        dim: '850 x 84',
-        themes: {
-          cyberpunk: { dark: 'assets/terminal-demo.svg', light: 'assets/terminal-light-demo.svg' }
-        },
-        directive: '<!-- pixel-kit:terminal title="DIAGNOSTIC TRACE LOGS" subtitle="CLICK TO EXPAND DETAILED TELEMETRY" theme="cyberpunk" -->\n```bash\n$ cargo test --all-targets --release\n[+] 148 tests passed (0 failures)\n```\n<!-- /pixel-kit:terminal -->',
+        dim: '850 x 42 (cap)',
+        themes: makeFullThemeMatrix('terminal'),
+        directive: '<!-- readme-kit:terminal style="{style}" theme="{theme}"{modeAttr} title="DIAGNOSTIC TRACE LOGS" state="open" -->\n```bash\n$ python -m unittest discover -s tests\n[+] 200+ tests passed (0 failures)\n```\n<!-- /readme-kit:terminal -->',
         props: [
           { name: 'title', type: 'string', def: '""', desc: 'Terminal summary button header' },
-          { name: 'subtitle', type: 'string', def: '""', desc: 'Secondary prompt instructions' }
+          { name: 'state', type: 'string', def: '"open"', desc: 'Initial disclosure state: open or closed' },
+          { name: 'summary_hint', type: 'string', def: '"CLICK TO EXPAND / COLLAPSE"', desc: 'Optional custom summary prompt label' }
+        ]
+      },
+      frame: {
+        title: 'Standalone Window Frame Cap',
+        desc: 'Independent top or bottom structural frame plate for wrapping custom HTML tables or standalone documentation sections.',
+        dim: '850 x 34',
+        themes: makeFullThemeMatrix('frame'),
+        directive: '<!-- readme-kit:frame style="{style}" theme="{theme}"{modeAttr} type="bottom" title="SYSTEM.CORE" tag="[CLOSE_CAP]" -->',
+        props: [
+          { name: 'type', type: 'string', def: '"top"', desc: 'Cap position: top or bottom' },
+          { name: 'title', type: 'string', def: '"SYSTEM.CORE"', desc: 'Header title (for top cap)' },
+          { name: 'tag', type: 'string', def: '"[OPEN_HUD]"', desc: 'Status badge text (for top cap)' }
         ]
       },
       footer: {
         title: 'Master Footer Plate',
         desc: 'Monumental closing base plate for the entire repository or developer profile with an active return-to-top navigation link.',
         dim: '850 x 76',
-        themes: {
-          cyberpunk: { dark: 'assets/footer-demo.svg', light: 'assets/footer-light-demo.svg' },
-          modern: { dark: 'assets/footer-modern-demo.svg', light: 'assets/footer-modern-demo.svg' },
-          sketch: { dark: 'assets/footer-sketch-demo.svg', light: 'assets/footer-sketch-demo.svg' }
-        },
-        directive: '<!-- pixel-kit:footer style="pixel" theme="cyberpunk" status="SESSION TERMINATED // ALL SYSTEMS NOMINAL" nav_text="RETURN TO TOP" -->',
+        themes: makeFullThemeMatrix('footer'),
+        directive: '<!-- readme-kit:footer style="{style}" theme="{theme}"{modeAttr} status="SESSION NOMINAL // ALL SYSTEMS GREEN" nav="RETURN TO TOP" sub="README-KIT v5.2.0" -->',
         props: [
-          { name: 'status', type: 'string', def: '"SESSION ACTIVE"', desc: 'System status readout' },
-          { name: 'nav_text', type: 'string', def: '"RETURN TO TOP"', desc: 'Clickable jump anchor text' }
+          { name: 'status', type: 'string', def: '"SYSTEM_ACTIVE // STANDBY"', desc: 'System status readout' },
+          { name: 'nav', type: 'string', def: '"RETURN TO TOP"', desc: 'Clickable jump anchor text' },
+          { name: 'sub', type: 'string', def: '""', desc: 'Optional secondary build or copyright note' }
         ]
       },
       metrics: {
         title: 'KPI Metrics Dashboard Row',
         desc: 'High-contrast metrics strip displaying key project benchmarks, star counts, test suites, or uptime metrics with trend arrows.',
         dim: '850 x 92',
-        themes: {
-          cyberpunk: { dark: 'assets/metrics-cyberpunk.svg', light: 'assets/metrics-cyberpunk-light.svg' },
-          tactical: { dark: 'assets/metrics-tactical.svg', light: 'assets/metrics-tactical-light.svg' },
-          tokyo: { dark: 'assets/metrics-tokyo.svg', light: 'assets/metrics-tokyo-light.svg' },
-          modern: { dark: 'assets/metrics-modern.svg', light: 'assets/metrics-modern-light.svg' },
-          sketch: { dark: 'assets/metrics-sketch.svg', light: 'assets/metrics-sketch-light.svg' }
-        },
-        directive: '<!-- pixel-kit:metrics style="pixel" theme="cyberpunk" items="STARS: 1,980 (+45/wk) [up] | RENDER: 38ms (Stdlib) [neutral] | TESTS: 100% (148 pass) [up] | CAMO: IMMUNE (Hashed) [optimal]" -->',
+        themes: makeFullThemeMatrix('metrics'),
+        directive: '<!-- readme-kit:metrics style="{style}" theme="{theme}"{modeAttr} items="STARS: 1,980 | RENDER: 38ms | TESTS: 100% | CAMO: IMMUNE" -->',
         props: [
-          { name: 'items', type: 'string', def: '""', desc: 'Pipe-separated metric definitions with labels and values' },
-          { name: 'theme', type: 'string', def: '"cyberpunk"', desc: 'Color palette for card frames' }
+          { name: 'items', type: 'string', def: '""', desc: 'Pipe-separated metric definitions (LABEL: VALUE | ...)' },
+          { name: 'repo', type: 'string', def: '""', desc: 'Optional GitHub repo for auto_fetch="true"' }
         ]
       },
       starchart: {
         title: 'Star Growth Trajectory',
         desc: 'Area-fill vector chart plotting historical repository stargazers with peak markers, percentage delta, and GitHub API extraction.',
-        dim: '850 x 220',
-        themes: {
-          cyberpunk: { dark: 'assets/starchart-cyberpunk.svg', light: 'assets/starchart-cyberpunk-light.svg' },
-          tactical: { dark: 'assets/starchart-tactical.svg', light: 'assets/starchart-tactical-light.svg' },
-          tokyo: { dark: 'assets/starchart-tokyo.svg', light: 'assets/starchart-tokyo-light.svg' },
-          modern: { dark: 'assets/starchart-modern.svg', light: 'assets/starchart-modern-light.svg' },
-          sketch: { dark: 'assets/starchart-sketch.svg', light: 'assets/starchart-sketch-light.svg' }
-        },
-        directive: '<!-- pixel-kit:starchart repo="Kazinagg/readme-kit" style="pixel" theme="cyberpunk" auto_fetch="true" delta="+142% past 6m" -->',
+        dim: '850 x 230',
+        themes: makeFullThemeMatrix('starchart'),
+        directive: '<!-- readme-kit:starchart style="{style}" theme="{theme}"{modeAttr} repo="Kazinagg/readme-kit" points="12,45,120,380,820,1450" current="1,450" delta="+142% past 6m" auto_fetch="true" -->',
         props: [
           { name: 'repo', type: 'string', def: '""', desc: 'GitHub repository path for API extraction' },
-          { name: 'auto_fetch', type: 'boolean', def: '"true"', desc: 'Enables automatic API extraction during compile' },
+          { name: 'auto_fetch', type: 'boolean', def: '"false"', desc: 'Enables automatic API extraction during compile' },
+          { name: 'points', type: 'string', def: '""', desc: 'Comma-separated historical star counts' },
           { name: 'delta', type: 'string', def: '""', desc: 'Growth delta badge annotation' }
         ]
       },
@@ -1998,15 +2073,11 @@ jobs:
         title: 'Segmented HUD Progress Bar',
         desc: 'Calibrated percentage bar with discrete step segments, title diagnosis, and subtext labels.',
         dim: '850 x 70',
-        themes: {
-          cyberpunk: { dark: 'assets/progress-demo.svg', light: 'assets/progress-light-demo.svg' },
-          modern: { dark: 'assets/progress-modern-demo.svg', light: 'assets/progress-modern-demo.svg' },
-          sketch: { dark: 'assets/progress-sketch-demo.svg', light: 'assets/progress-sketch-demo.svg' }
-        },
-        directive: '<!-- pixel-kit:progress style="pixel" theme="cyberpunk" value="88" label="V5 MIGRATION PIPELINE" sub="Phase 1 & 2 completed // 148 tests passing" -->',
+        themes: makeFullThemeMatrix('progress'),
+        directive: '<!-- readme-kit:progress style="{style}" theme="{theme}"{modeAttr} value="88" label="V5.2 RELEASE PIPELINE" sub="All styles, full docs matrix & Pyodide Studio ready" -->',
         props: [
-          { name: 'value', type: 'number', def: '0', desc: 'Completion percentage (0 to 100)' },
-          { name: 'label', type: 'string', def: '""', desc: 'Primary progress bar header' },
+          { name: 'value', type: 'number', def: '50', desc: 'Completion percentage (0 to 100)' },
+          { name: 'label', type: 'string', def: '"PROGRESS"', desc: 'Primary progress bar header' },
           { name: 'sub', type: 'string', def: '""', desc: 'Detailed milestone telemetry readout' }
         ]
       },
@@ -2014,12 +2085,10 @@ jobs:
         title: 'Tech Stack Matrix',
         desc: 'High-density grid of pure vector pixel icons representing languages, runtimes, containers, and tools with zero external fonts.',
         dim: '850 x 110',
-        themes: {
-          cyberpunk: { dark: 'assets/techstack-demo.svg', light: 'assets/techstack-light-demo.svg' }
-        },
-        directive: '<!-- pixel-kit:techstack style="pixel" theme="cyberpunk" items="python,docker,git,linux,fastapi" columns="5" -->',
+        themes: makeFullThemeMatrix('techstack'),
+        directive: '<!-- readme-kit:techstack style="{style}" theme="{theme}"{modeAttr} items="python,rust,docker,git,fastapi" columns="5" -->',
         props: [
-          { name: 'items', type: 'string', def: '""', desc: 'Comma-separated icon slugs (python, docker, git, etc.)' },
+          { name: 'items', type: 'string', def: '""', desc: 'Comma-separated icon slugs (python, rust, docker, git, etc.)' },
           { name: 'columns', type: 'number', def: '5', desc: 'Number of columns in the grid layout' }
         ]
       },
@@ -2027,26 +2096,33 @@ jobs:
         title: 'Roadmap Timeline PCB Bus',
         desc: 'Vertical circuit bus connecting milestone deliverables, delivery quarters, and status tags.',
         dim: '850 x 180',
-        themes: {
-          cyberpunk: { dark: 'assets/timeline-demo.svg', light: 'assets/timeline-light-demo.svg' }
-        },
-        directive: '<!-- pixel-kit:timeline style="pixel" theme="cyberpunk" -->\n- title="v1.0 GENESIS" date="2024-Q1" status="COMPLETED" desc="Initial pixel geometry"\n- title="v5.0 ORTHOGONAL" date="2026-Q1" status="COMPLETED" desc="Decoupled themes"\n<!-- /pixel-kit:timeline -->',
+        themes: makeFullThemeMatrix('timeline'),
+        directive: '<!-- readme-kit:timeline style="{style}" theme="{theme}"{modeAttr} -->\n- title="v1.0 GENESIS" date="2024-Q1" status="COMPLETED" desc="Initial pixel geometry"\n- title="v5.2 WEB STUDIO" date="2026-Q4" status="ACTIVE" desc="Pyodide Studio on GitHub Pages"\n<!-- /readme-kit:timeline -->',
         props: [
-          { name: 'theme', type: 'string', def: '"cyberpunk"', desc: 'Color palette for bus traces and nodes' }
+          { name: 'theme', type: 'string', def: '"cyberpunk"', desc: 'Color palette for bus traces and nodes' },
+          { name: 'milestones', type: 'lines', def: '""', desc: 'Container lines with title, date, status, desc' }
+        ]
+      },
+      quote: {
+        title: 'Architectural Quote Box',
+        desc: 'Dockable blockquote header designed to flow seamlessly into live GitHub Markdown quote text with badge styling across all 3 styles.',
+        dim: '850 x 62',
+        themes: makeFullThemeMatrix('quote'),
+        directive: '<!-- readme-kit:quote style="{style}" theme="{theme}"{modeAttr} badge="NOTE" title="ARCHITECTURAL QUOTE SPECIFICATION" subtitle="Flows into live Markdown blockquote" -->\nYour live Markdown blockquote body goes here.\n<!-- /readme-kit:quote -->',
+        props: [
+          { name: 'badge', type: 'string', def: '"NOTE"', desc: 'Alert badge: NOTE, TIP, IMPORTANT, WARNING, CAUTION' },
+          { name: 'title', type: 'string', def: '""', desc: 'Primary quote specification title' },
+          { name: 'subtitle', type: 'string', def: '""', desc: 'Context subtitle line' }
         ]
       },
       callout_note: {
         title: 'Notice Callout: Note',
-        desc: 'Informational banner with glass panel backing and high-contrast monospace typography.',
+        desc: 'Informational banner with glass panel backing and high-contrast typography.',
         dim: '850 x 62',
-        themes: {
-          cyberpunk: { dark: 'assets/callout-note.svg', light: 'assets/callout-note-light.svg' },
-          modern: { dark: 'assets/callout-modern-tip-demo.svg', light: 'assets/callout-modern-tip-demo.svg' },
-          sketch: { dark: 'assets/callout-sketch-tip-demo.svg', light: 'assets/callout-sketch-tip-demo.svg' }
-        },
-        directive: '<!-- pixel-kit:callout style="pixel" theme="cyberpunk" type="note" title="CAMO PROXY IMMUNITY SPECIFICATION" subtitle="Version hashes ensure GitHub Camo never serves stale SVG assets." -->',
+        themes: makeFullThemeMatrix('callout_note'),
+        directive: '<!-- readme-kit:callout style="{style}" theme="{theme}"{modeAttr} type="note" title="CAMO PROXY IMMUNITY SPECIFICATION" subtitle="Version hashes ensure GitHub Camo never serves stale SVG assets." -->',
         props: [
-          { name: 'type', type: 'string', def: '"note"', desc: 'Callout variant: note, warning, critical, success' },
+          { name: 'type', type: 'string', def: '"note"', desc: 'Callout variant: note, tip, important, warning, caution, critical, success' },
           { name: 'title', type: 'string', def: '""', desc: 'Primary specification title' },
           { name: 'subtitle', type: 'string', def: '""', desc: 'Two-line adaptive explanation' }
         ]
@@ -2055,10 +2131,8 @@ jobs:
         title: 'Notice Callout: Warning',
         desc: 'Warning notification banner with amber hazard accent and high-contrast typography.',
         dim: '850 x 62',
-        themes: {
-          cyberpunk: { dark: 'assets/callout-warning.svg', light: 'assets/callout-warning-light.svg' }
-        },
-        directive: '<!-- pixel-kit:callout style="pixel" theme="tactical" type="warning" title="EXTERNAL API DEPENDENCY WARNING" subtitle="Shields.io and dynamic PNG services suffer downtime. Standalone SVGs do not." -->',
+        themes: makeFullThemeMatrix('callout_warning'),
+        directive: '<!-- readme-kit:callout style="{style}" theme="{theme}"{modeAttr} type="warning" title="EXTERNAL API DEPENDENCY WARNING" subtitle="Dynamic remote badge services suffer downtime. Standalone SVGs do not." -->',
         props: [
           { name: 'type', type: 'string', def: '"warning"', desc: 'Amber warning indicator' }
         ]
@@ -2067,10 +2141,8 @@ jobs:
         title: 'Notice Callout: Critical',
         desc: 'High-severity alert banner for deprecation notices or security hazards.',
         dim: '850 x 62',
-        themes: {
-          cyberpunk: { dark: 'assets/callout-critical.svg', light: 'assets/callout-critical-light.svg' }
-        },
-        directive: '<!-- pixel-kit:callout style="pixel" theme="cyberpunk" type="critical" title="CRITICAL DEPRECATION NOTICE" subtitle="Legacy unhashed asset links will fail under GitHub Camo CDN caching." -->',
+        themes: makeFullThemeMatrix('callout_critical'),
+        directive: '<!-- readme-kit:callout style="{style}" theme="{theme}"{modeAttr} type="critical" title="CRITICAL DEPRECATION NOTICE" subtitle="Unhashed remote image links can stall behind CDN proxy caches." -->',
         props: [
           { name: 'type', type: 'string', def: '"critical"', desc: 'Red emergency indicator' }
         ]
@@ -2079,49 +2151,44 @@ jobs:
         title: 'Notice Callout: Success',
         desc: 'Verified status banner for test suite passes and compliance certification.',
         dim: '850 x 62',
-        themes: {
-          cyberpunk: { dark: 'assets/callout-success.svg', light: 'assets/callout-success-light.svg' }
-        },
-        directive: '<!-- pixel-kit:callout style="pixel" theme="tokyo" type="success" title="DUAL THEME COMPLIANCE CERTIFIED" subtitle="Single SVG adapts automatically to prefers-color-scheme: dark and light." -->',
+        themes: makeFullThemeMatrix('callout_success'),
+        directive: '<!-- readme-kit:callout style="{style}" theme="{theme}"{modeAttr} type="success" title="DUAL THEME COMPLIANCE CERTIFIED" subtitle="Single SVG adapts automatically to prefers-color-scheme: dark and light." -->',
         props: [
           { name: 'type', type: 'string', def: '"success"', desc: 'Emerald verified indicator' }
         ]
       },
       divider: {
         title: 'Global Chapter Divider',
-        desc: 'Structural line separating major documentation sections (PCB circuit bus or laser beam).',
-        dim: '850 x 24',
-        themes: {
-          cyberpunk: { dark: 'assets/divider-demo.svg', light: 'assets/divider-light-demo.svg' }
-        },
-        directive: '<!-- pixel-kit:divider style="pixel" theme="cyberpunk" type="pcb" -->',
+        desc: 'Structural horizontal rule separating major documentation chapters with style-matched geometry (PCB trace, tactical chevron, swiss hairline, gradient, or rough wave).',
+        dim: '850 x 28',
+        themes: makeFullThemeMatrix('divider'),
+        directive: '<!-- readme-kit:divider style="{style}" theme="{theme}"{modeAttr} -->',
         props: [
-          { name: 'type', type: 'string', def: '"pcb"', desc: 'Pattern type: pcb, laser, or wave' }
+          { name: 'style', type: 'string', def: '"pixel"', desc: 'Visual paradigm: pixel, modern, or sketch' },
+          { name: 'theme', type: 'string', def: '"cyberpunk"', desc: 'Geometric theme determining divider ornament' },
+          { name: 'preset', type: 'string', def: '""', desc: 'Optional color preset override' }
         ]
       },
       splitter: {
         title: 'Sub-Block Splitter',
         desc: 'Horizontal rule with centered title tag for structuring content within windows and sections.',
-        dim: '850 x 28',
-        themes: {
-          cyberpunk: { dark: 'assets/splitter-demo.svg', light: 'assets/splitter-light-demo.svg' }
-        },
-        directive: '<!-- pixel-kit:splitter style="pixel" theme="cyberpunk" label="CORE ENGINE // BENCHMARK READOUT" -->',
+        dim: '850 x 22',
+        themes: makeFullThemeMatrix('splitter'),
+        directive: '<!-- readme-kit:splitter style="{style}" theme="{theme}"{modeAttr} label="CORE ENGINE // BENCHMARK READOUT" -->',
         props: [
           { name: 'label', type: 'string', def: '""', desc: 'Center divider label text' }
         ]
       },
       chip: {
         title: 'Holographic Badge / Chip',
-        desc: 'Compact inline chip with decay borders, pulse glows, and live GitHub stat sync.',
-        dim: 'Inline (180x28)',
-        themes: {
-          cyberpunk: { dark: 'assets/chip-demo.svg', light: 'assets/chip-light-demo.svg' }
-        },
-        directive: '<!-- pixel-kit:chip style="pixel" theme="cyberpunk" type="closed" text="1,980 STARS" github="stars" repo="Kazinagg/readme-kit" -->',
+        desc: 'Compact inline chip with closed, decay, or pulse borders and live GitHub stat sync.',
+        dim: 'Inline (180x26)',
+        themes: makeFullThemeMatrix('chip'),
+        directive: '<!-- readme-kit:chip style="{style}" theme="{theme}"{modeAttr} type="decay" decay_dir="right" text="1,980 STARS" github="stars" repo="Kazinagg/readme-kit" -->',
         props: [
           { name: 'text', type: 'string', def: '""', desc: 'Display text on the badge' },
-          { name: 'github', type: 'string', def: '""', desc: 'Live GitHub metric: stars, forks, issues, license' },
+          { name: 'type', type: 'string', def: '"closed"', desc: 'Chip form: closed, decay, or pulse' },
+          { name: 'github', type: 'string', def: '""', desc: 'Live GitHub metric: stars, forks, issues, license, version' },
           { name: 'repo', type: 'string', def: '""', desc: 'Target repository path' }
         ]
       }
@@ -2133,8 +2200,8 @@ jobs:
           title: 'Master Header Banner',
           desc: 'Flagship full-width repository header with radar sweep telemetry, 3-level technical specifications, status badge, and control buttons.',
           propsDesc: {
-            style: 'Geometry paradigm: pixel, modern, or corporate',
-            theme: 'Color palette: cyberpunk, tactical, tokyo',
+            style: 'Geometry paradigm: pixel, modern, or sketch',
+            theme: 'Canonical theme: cyberpunk, tactical, minimal, tokyo, modern-clean, rough-doodle',
             title: 'Primary 3D or vector header text',
             subtitle: 'Secondary monospace specification title',
             'spec1, spec2, spec3': 'Monospace telemetry readouts in the status panel',
@@ -2184,7 +2251,17 @@ jobs:
           desc: 'Zero-JS interactive disclosure widget powered by GitHub native <details><summary>. Keeps extensive logs, benchmarks, or trace dumps collapsed by default.',
           propsDesc: {
             title: 'Terminal summary button header',
-            subtitle: 'Secondary prompt instructions'
+            state: 'Initial disclosure state: open or closed',
+            summary_hint: 'Optional custom summary prompt label'
+          }
+        },
+        frame: {
+          title: 'Standalone Window Frame Cap',
+          desc: 'Independent top or bottom structural frame plate for wrapping custom HTML tables or standalone documentation sections.',
+          propsDesc: {
+            type: 'Cap position: top or bottom',
+            title: 'Header title (for top cap)',
+            tag: 'Status badge text (for top cap)'
           }
         },
         footer: {
@@ -2192,7 +2269,8 @@ jobs:
           desc: 'Monumental closing base plate for the entire repository or developer profile with an active return-to-top navigation link.',
           propsDesc: {
             status: 'System status readout',
-            nav_text: 'Clickable jump anchor text'
+            nav: 'Clickable jump anchor text',
+            sub: 'Optional secondary build or copyright note'
           }
         },
         metrics: {
@@ -2236,6 +2314,15 @@ jobs:
             theme: 'Color palette for bus traces and nodes'
           }
         },
+        quote: {
+          title: 'Architectural Quote Box',
+          desc: 'Dockable blockquote header designed to flow seamlessly into live GitHub Markdown quote text with badge styling across all 3 styles.',
+          propsDesc: {
+            badge: 'Alert badge: NOTE, TIP, IMPORTANT, WARNING, CAUTION',
+            title: 'Primary quote specification title',
+            subtitle: 'Context subtitle line'
+          }
+        },
         callout_note: {
           title: 'Notice Callout: Note',
           desc: 'Informational banner with glass panel backing and high-contrast monospace typography.',
@@ -2268,9 +2355,11 @@ jobs:
         },
         divider: {
           title: 'Global Chapter Divider',
-          desc: 'Structural line separating major documentation sections (PCB circuit bus or laser beam).',
+          desc: 'Structural horizontal rule separating major documentation chapters with style-matched geometry.',
           propsDesc: {
-            type: 'Pattern type: pcb, laser, or wave'
+            style: 'Visual paradigm: pixel, modern, or sketch',
+            theme: 'Geometric theme determining divider ornament',
+            preset: 'Optional color preset override'
           }
         },
         splitter: {
@@ -2295,8 +2384,8 @@ jobs:
           title: 'Главный баннер репозитория',
           desc: 'Флагманский полноразмерный заголовок с телеметрией радарной развертки, 3-уровневыми техническими спецификациями, системным бейджем и кнопками управления.',
           propsDesc: {
-            style: 'Геометрический стиль: pixel, modern или corporate',
-            theme: 'Цветовая палитра: cyberpunk, tactical, tokyo',
+            style: 'Геометрический стиль: pixel, modern или sketch',
+            theme: 'Каноническая тема: cyberpunk, tactical, minimal, tokyo, modern-clean, rough-doodle',
             title: 'Основной 3D или векторный заголовок',
             subtitle: 'Вторичная моноширинная строка спецификации',
             'spec1, spec2, spec3': 'Моноширинные показания телеметрии на панели статуса',
@@ -2346,7 +2435,17 @@ jobs:
           desc: 'Интерактивный виджет без JavaScript на нативном теге GitHub <details><summary>. Сохраняет логи сборки, бенчмарки и дампы трассировок свернутыми по умолчанию.',
           propsDesc: {
             title: 'Заголовок кнопки раскрытия терминала',
-            subtitle: 'Вторичная строка подсказки команды'
+            state: 'Начальное состояние: open или closed',
+            summary_hint: 'Пользовательская подсказка в заголовке summary'
+          }
+        },
+        frame: {
+          title: 'Крышка рамки окна (Frame Cap)',
+          desc: 'Самостоятельная верхняя или нижняя конструктивная крышка для оформления пользовательских HTML-таблиц и секций.',
+          propsDesc: {
+            type: 'Положение крышки: top или bottom',
+            title: 'Заголовок рамки (для верхней крышки)',
+            tag: 'Статусный бейдж (для верхней крышки)'
           }
         },
         footer: {
@@ -2354,7 +2453,8 @@ jobs:
           desc: 'Монументальная завершающая плита в нижней части документации или профиля с активной ссылкой возврата к началу страницы.',
           propsDesc: {
             status: 'Показание системного статуса завершения',
-            nav_text: 'Текст кликабельной якорной ссылки наверх'
+            nav: 'Текст кликабельной якорной ссылки наверх',
+            sub: 'Дополнительная подпись версии или сборки'
           }
         },
         metrics: {
@@ -2398,6 +2498,15 @@ jobs:
             theme: 'Цветовая палитра проводников шины и узлов'
           }
         },
+        quote: {
+          title: 'Архитектурная цитата (Quote)',
+          desc: 'Стыкуемый заголовок для блок-цитат Markdown с поддержкой бейджей уровней важности во всех 3 стилях.',
+          propsDesc: {
+            badge: 'Тип бейджа: NOTE, TIP, IMPORTANT, WARNING, CAUTION',
+            title: 'Основной заголовок цитаты',
+            subtitle: 'Контекстный подзаголовок'
+          }
+        },
         callout_note: {
           title: 'Информационная плашка: Note',
           desc: 'Информационный баннер с полупрозрачной подложкой и высококонтрастной моноширинной типографикой.',
@@ -2430,9 +2539,11 @@ jobs:
         },
         divider: {
           title: 'Глобальный разделитель глав',
-          desc: 'Структурная линия для разделения крупных секций документации (шина печатной платы PCB или лазерный луч).',
+          desc: 'Структурная линия для разделения крупных секций документации, форма которой подстраивается под выбранный стиль и тему.',
           propsDesc: {
-            type: 'Тип паттерна: pcb, laser или wave'
+            style: 'Визуальный стиль: pixel, modern или sketch',
+            theme: 'Геометрическая тема оформления разделителя',
+            preset: 'Необязательная цветовая расцветка'
           }
         },
         splitter: {
@@ -2463,11 +2574,38 @@ jobs:
       return entry;
     }
 
+    function buildDynamicDirective(data, themeKey, mode) {
+      if (!data || !data.directive) return '';
+      const spec = THEME_KEY_TO_CANONICAL[themeKey] || { style: 'pixel', theme: 'cyberpunk' };
+      const modeAttr = (mode === 'light' || mode === 'dark') ? ` mode="${mode}"` : '';
+      return data.directive
+        .replace(/\{style\}/g, spec.style)
+        .replace(/\{theme\}/g, spec.theme)
+        .replace(/\{modeAttr\}/g, modeAttr);
+    }
+
     function updateViewerDisplay() {
       const data = CATALOG[currentComponentKey];
       if (!data) return;
       const src = getCatalogAsset(data, currentViewerTheme, currentViewerMode);
       document.getElementById('viewer-img').src = src;
+
+      // Update live directive string & Online Studio deep-link
+      const directiveEl = document.getElementById('viewer-directive');
+      if (directiveEl) {
+        directiveEl.innerText = buildDynamicDirective(data, currentViewerTheme, currentViewerMode);
+      }
+      const studioLink = document.getElementById('viewer-studio-link');
+      if (studioLink) {
+        const spec = THEME_KEY_TO_CANONICAL[currentViewerTheme] || { style: 'pixel', theme: 'cyberpunk' };
+        const q = new URLSearchParams({
+          block: currentComponentKey,
+          style: spec.style,
+          theme: spec.theme === 'tokyo' ? 'minimal' : spec.theme,
+          mode: currentViewerMode
+        });
+        studioLink.href = `studio/?${q.toString()}`;
+      }
 
       const card = document.getElementById('viewer-card');
       if (card) {
@@ -2489,13 +2627,11 @@ jobs:
 
       document.getElementById('viewer-title').innerText = title;
       document.getElementById('viewer-desc').innerText = desc;
-      document.getElementById('viewer-directive').innerText = data.directive;
       document.getElementById('viewer-dim-tag').innerText = data.dim;
 
-      // Update theme selector availability
+      // All 21 components support all 5 canonical themes across 3 styles
       const themeContainer = document.getElementById('viewer-theme-container');
-      const hasMultiThemes = Object.keys(data.themes).length > 1;
-      themeContainer.style.display = hasMultiThemes ? 'flex' : 'none';
+      if (themeContainer) themeContainer.style.display = 'flex';
 
       updateViewerDisplay();
 

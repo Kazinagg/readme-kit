@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 28" width="100%" height="100%">
+  <defs>
+    <style>
+      
+
+    .font-sketch { font-family: 'Virgil', 'Architects Daughter', 'Comic Shanns', 'Kalam', 'Chalkboard SE', 'Comic Sans MS', 'Casual', cursive, sans-serif; }
+    .font-sketch-mono { font-family: 'SF Mono', 'JetBrains Mono', 'Fira Code', Menlo, monospace; }
+    .sketch-hover { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .sketch-hover:hover { opacity: 0.85; transform: scale(1.01); }
+
+    </style>
+    <pattern id="dividerSketch-hatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#4F46E5" stroke-width="1.3" opacity="0.45" />
+    </pattern>
+    <pattern id="dividerSketch-crosshatch" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#059669" stroke-width="1.2" opacity="0.4" />
+      <line x1="0" y1="0" x2="12" y2="0" stroke="#059669" stroke-width="1.2" opacity="0.4" />
+    </pattern>
+    <pattern id="dividerSketch-hatch-accent" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#059669" stroke-width="1.3" opacity="0.5" />
+    </pattern>
+    <linearGradient id="dividerSketch-tape" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#fef08a" stop-opacity="0.25" />
+    </linearGradient>
+  </defs>
+
+  <!-- Wobbly Sketch Divider Stroke -->
+  <path d="M 23.66 14.17 Q 423.24 13.01 826.11 14.62" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 24.12 14.53 Q 425.82 14.21 825.36 13.78" stroke="#4F46E5" stroke-width="1.27" stroke-linecap="round" fill="none" opacity="0.75" />
+
+  <!-- Center Doodle Star -->
+  <circle cx="425" cy="14" r="11" fill="none" stroke="#1F2937" stroke-width="1" stroke-dasharray="2,3" opacity="0.6"/>
+  <path d="M 424.4,6.9 L 428.5,19.3 L 418.8,11.4 L 431.5,12.1 L 421.9,18.6 L 424.6,7.5" stroke="#D97706" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="#059669" />
+</svg>
