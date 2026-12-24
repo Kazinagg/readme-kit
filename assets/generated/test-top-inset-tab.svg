@@ -63,27 +63,32 @@
       }
 
 
+
     .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; }
     .font-mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, monospace; }
     .btn-hover { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
     .btn-hover:hover { opacity: 0.85; }
 
     </style>
+    <linearGradient id="tabRail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--primary)"/>
+      <stop offset="100%" stop-color="var(--accent)"/>
+    </linearGradient>
   </defs>
-
-  <!-- Modern Floating Pill Top Cap (all 4 corners rx=10) -->
-  <rect x="1" y="1" width="848" height="34" rx="10" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="1.2"/>
-
+  <!-- Inset rounded deck (10px step from table edges) -->
+  <path d="M 10 34 L 10 10 Q 10 1 19 1 L 831 1 Q 840 1 840 10 L 840 34 Z" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="1.2"/>
+  <!-- Full-width 2px accent base rail aligning with table top -->
+  <rect x="0" y="34" width="850" height="2" fill="url(#tabRail)"/>
   <!-- macOS / SaaS Window Traffic Lights -->
-  <circle cx="20" cy="18" r="4" fill="#EF4444" opacity="0.85"/>
-  <circle cx="34" cy="18" r="4" fill="#F59E0B" opacity="0.85"/>
-  <circle cx="48" cy="18" r="4" fill="#10B981" opacity="0.85"/>
+  <circle cx="30" cy="18" r="4" fill="#EF4444" opacity="0.85"/>
+  <circle cx="44" cy="18" r="4" fill="#F59E0B" opacity="0.85"/>
+  <circle cx="58" cy="18" r="4" fill="#10B981" opacity="0.85"/>
 
   <!-- Clean Title -->
-  <text x="68" y="22" fill="var(--text-main)" font-size="12" font-weight="600" class="font-sans">CORE // MODERN WINDOW</text>
+  <text x="78" y="22" fill="var(--text-main)" font-size="12" font-weight="600" class="font-sans">CORE // MODERN WINDOW</text>
 
-  <!-- Modern Pill Tag Button -->
-  <g transform="translate(750, 7)">
+  <!-- Modern Pill Tag -->
+  <g transform="translate(740, 7)">
     <rect x="0" y="0" width="80" height="22" rx="11" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1"/>
     <text x="40" y="15" fill="var(--primary)" font-size="10" font-weight="600" text-anchor="middle" class="font-sans">PREVIEW</text>
   </g>
