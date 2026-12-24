@@ -1,285 +1,300 @@
-# README KIT — UNIVERSAL DESIGN SYSTEM FOR GITHUB REPOSITORIES & DEVELOPER PROFILES
+# Тест: варианты целостного Modern-окна на GitHub (ветка `test`)
 
-<div id="top"></div>
+> Эта ветка создана специально для сравнения 10 способов обойти вертикальные отступы GitHub Markdown (`.markdown-body`) вокруг SVG-крышек Modern-окна (`test-modern-top.svg` / `test-modern-bottom.svg` и скруглённые `test-modern-pill-*.svg`).
+> Основная ветка `main` не затронута.
 
-<div align="center">
+## Сводная таблица вариантов
 
-<img src="assets/generated/header-readme.svg?v=cbc1e847" width="100%" alt="README KIT" />
-
-<br/><br/>
-
-<a href="https://kazinagg.github.io/readme-kit/"><img src="assets/generated/chip-readme-demo.svg?v=b8cb657b" alt="🌐 ИНТЕРАКТИВНЫЙ САЙТ / ДЕМО" /></a>
-&nbsp;&nbsp;
-<a href="https://kazinagg.github.io/readme-kit/studio/"><img src="assets/generated/chip-readme-studio.svg?v=1e0bfe4b" alt="▶ ONLINE STUDIO (WASM)" /></a>
-&nbsp;&nbsp;
-<a href="CATALOG.md"><img src="assets/generated/chip-readme-catalog.svg?v=83d4d58f" alt="[DOCS] КАТАЛОГ СТИЛЕЙ И БЛОКОВ" /></a>
-&nbsp;&nbsp;
-<a href="EXAMPLES.md"><img src="assets/generated/chip-readme-examples.svg?v=77a0e908" alt="[SPEC] СИСТЕМА КАСТОМИЗАЦИИ" /></a>
-&nbsp;&nbsp;
-<a href="#top"><img src="assets/generated/chip-readme-version.svg?v=6d789f4c" alt="● v5.2.0 STABLE" /></a>
-&nbsp;&nbsp;
-<a href="https://github.com/Kazinagg/readme-kit/stargazers"><img src="assets/generated/chip-readme-stars.svg?v=7f5510c1" alt="★ 2" /></a>
-&nbsp;&nbsp;
-<a href="https://github.com/Kazinagg/readme-kit/network/members"><img src="assets/generated/chip-readme-forks.svg?v=d2425c76" alt="FORKS: 0" /></a>
-&nbsp;&nbsp;
-<a href="https://github.com/Kazinagg/readme-kit"><img src="assets/generated/chip-readme-license.svg?v=487b25dc" alt="LICENSE: MIT" /></a>
-
-<br/><br/>
-
-<img src="assets/generated/divider-readme.svg?v=82027b94" width="100%" alt="Divider cyberpunk" />
-
-</div>
-
-<br/>
-
-## 01 // Телеметрия системы (System Telemetry)
-
-<img src="assets/generated/metrics-readme.svg?v=f167fe76" width="100%" alt="Metrics" />
-
-<br/>
-
-<img src="assets/generated/progress-readme.svg?v=4e2c3192" width="100%" alt="UNIVERSAL CUSTOMIZATION SYSTEM &amp; DESIGN ENGINE COMPLETE" />
-
-<br/>
-
-## 02 // Концепция проекта (Project Overview)
-
-**ReadmeKit** — универсальная модульная **система кастомизации**, генератор динамических SVG-ассетов и интерактивная дизайн-студия для оформления **Репозиториев (Repositories Showcase)** и **Профилей разработчиков (Developer Profiles `username/username`)** на GitHub.
-
-Проект вырос из моно-темы в **полноценный дизайн-движок кастомизации**:
-- **Ортогональная архитектура**: визуальная форма (геометрия стиля) полностью отделена от цветовой палитры (темы и пресеты). Вы вольны комбинировать любой стиль с любой палитрой.
-- **Zero-Flicker адаптивный SVG (`mode="auto"`)**: единый автономный SVG-файл использует нативные CSS-переменные и медиа-запрос `@media (prefers-color-scheme: dark)`. Переключается мгновенно вместе с системной темой браузера без дублирования файлов и мерцания.
-- **Два ключевых сценария кастомизации**:
-  1. **Оформление репозиториев (Repositories Showcase & Documentation)**:
-     - Оформление библиотек, CLI-утилит, веб-сервисов, монорепозиториев и аналитических отчетов.
-     - Модульные окна контента с копируемым Markdown внутри, сворачиваемые интерактивные терминалы, матрицы стека технологий, плашки алертов, KPI-метрики и футеры.
-  2. **Оформление профилей разработчиков (Developer Profiles & Portfolios)**:
-     - Флагманские досье-карточки профиля (`readme-kit:profile`) с аватаром, LED-индикатором статуса, специализацией, локацией и био.
-     - График динамики звёзд и активности (`readme-kit:starchart`) с гладкими кривыми Безье, координатной сеткой и градиентной заливкой.
-     - Витрины ключевых проектов, OpenGraph превью-карточки (1280x640) и социальные чипы.
-
-<br/>
-
-## 03 // Флагманские компоненты v5.2 (Showcase)
-
-### 1. Modern Vector Style — Карточка профиля разработчика
-> 🔵 **Стиль Modern (`style="modern" theme="slate-dark"`):** Четкие 1px векторные контуры, сглаженные скругления, бейджи специализации и кривые Безье.
-
-<img src="assets/generated/profile-readme-demo.svg?v=50ee92fa" width="100%" alt="ALEX DEVELOPER" />
-
-<br/>
-
-### 2. Hand-Drawn Sketch Style — График динамики звёзд
-> ✏️ **Стиль Sketch (`style="sketch" theme="excali-dark"`):** Живой рукописный штрих (Rough Jitter), двойные контуры, карандашная штриховка и шрифт заметок.
-
-<img src="assets/generated/starchart-readme-demo.svg?v=3d18d678" width="100%" alt="OPEN SOURCE STARS TRAJECTORY" />
-
-<br/>
-
-### 3. Retro-Tech Pixel Style — Архитектурный инлайн-алерт
-> 👾 **Стиль Pixel (`style="pixel" theme="cyberpunk"`):** Фирменный неоновый HUD, пиксельные рамки, CRT-сканлайны и скобы 45°.
-
-<img src="assets/generated/callout-readme-arch.svg?v=d4a490b9" width="100%" alt="АРХИТЕКТУРНЫЙ ПРИНЦИП" />
+| № | Подход | Таблица? | Что пытается обойти | Ожидаемый зазор сверху / снизу |
+| :-: | :--- | :-: | :--- | :--- |
+| **0** | Baseline (`<img>` + `<table>` + `<img>` с пустыми строками) | Да | Эталон, как сейчас на `main` | ~16px сверху (`<p>`), ~16px снизу (`table`) |
+| **1** | `<table>` + `<caption>`, без нижней крышки | Да | `<caption>` разрешён GitHub, без рамок и padding `<td>`, убирает `<p>` | ~4px сверху (inline descender), нет снизу |
+| **2** | `<table>` + `<caption><img align="left" width="100%" /></caption>`, без нижней крышки | Да | BFC-трюк: `align="left"` (`float: left`) убирает ~4px inline-зазор под картинкой | **0px** сверху, нет снизу |
+| **3** | `<caption><img align="left" /></caption>` сверху + `<div><img bottom></div>` снизу | Да | Бесшовный верх через `<caption>` + нижняя крышка сразу после `</table>` | **0px** сверху, ~16px снизу (`table margin-bottom`) |
+| **4** | `<div><img top></div>` + `<table>` + `<div><img bottom></div>` (без пустых строк) | Да | Убирает обёртку `<p>` вокруг картинок | ~0–4px сверху, ~16px снизу (`table`) |
+| **5** | Единый `<blockquote>` (без таблицы) | Нет | Объединяет верх, контент и низ левой акцентной полосой; `:first-child`/`:last-child` сбрасывают margin | Минимальные, всё визуально внутри одной цитаты |
+| **6** | Открытая SaaS-секция с `<div>`-крышками (без таблицы) | Нет | Убирает стенки и margin таблицы целиком | Зазоры только от блочных элементов контента |
+| **7** | `<figure>` + `<table>` + `<figcaption>` | Да | Семантическая обёртка; проверка реакции GitHub sanitizer на `<figure>`/`<figcaption>` | Зависит от дефолтных margin `<figure>` |
+| **8** | `<details open>` — сворачиваемое окно (без таблицы) | Нет | Контейнер `<details>` без рамок таблицы, с нативным сворачиванием | Без двойных рамок, аккуратный блок |
+| **9** | Плавающие полностью скруглённые плашки (`rx=10` на всех 4 углах) + `<table>` | Да | Не прячет отступы GitHub, а делает их намеренным дизайном (toolbar + card + status bar) | Нативные ~16px выглядят как осознанный gap |
 
 ---
 
-## 04 // Мульти-стилевая архитектура (3 Дизайн-парадигмы)
+## Вариант 0 (Baseline — текущий на `main`)
 
-Дизайн-система предлагает 3 глобальные визуальные парадигмы с ортогональным разделением **Геометрии (`style`)** и **Цветовых палитр (`theme`)**:
+Пустые строки вокруг `<table>` заставляют Markdown оборачивать `<img>` в `<p>` (`margin-bottom: 16px`), а сама таблица добавляет `margin-bottom: 16px`.
 
-| Парадигма (Стиль `style`) | Канонические темы (`theme`) | Основная палитра | Особенности геометрии | Статус готовности |
-| :--- | :--- | :--- | :--- | :--- |
-| **Pixel / Retro-Tech** (`pixel`) | `cyberpunk`, `tactical`, `tokyo`, `matrix`, `amber` | Cyan / Magenta, Phosphor Amber, Tokyo Neon, Matrix Green | 3D пиксельный шрифт, радары 360°, CRT-сканлайн, скобы 45°, дизеринг | ● **READY (CORE)** |
-| **Clean / Modern Vector** (`modern`) | `slate-dark`, `nordic-frost`, `linear-violet`, `emerald-clean` | Matte Graphite, Nordic Frost, Linear Violet, Emerald Clean | Четкие векторные контуры 1px, сглаженные скругления, pill-бейджи, кривые Безье | ● **READY (CORE)** |
-| **Hand-Drawn / Sketch** (`sketch`) | `excali-dark`, `whiteboard`, `notebook-graph`, `blueprint-sketch` | Excali Dark, Clean Whiteboard, Graph Paper, Blueprint Blue | Живой штрих руки (Jitter), двойные контуры, карандашная штриховка, шрифт заметок | ● **READY (CORE)** |
+<img src="assets/generated/test-modern-top.svg" width="100%" />
 
-> [!NOTE]
-> **Канонические темы по стилям**:
-> 1. **Pixel Style**: `cyberpunk` (неон), `tactical` (янтарь), `tokyo` (ночной Токио), `matrix` (зеленый монохром), `amber` (янтарь CRT).
-> 2. **Modern Vector Style**: `slate-dark` (графит + циан), `nordic-frost` (арктический лед), `linear-violet` (Linear App космос), `emerald-clean` (Supabase/Vercel изумруд).
-> 3. **Sketch Style**: `excali-dark` (тёмный Excalidraw), `whiteboard` (белая доска), `notebook-graph` (тетрадь в клетку), `blueprint-sketch` (чертёж).
+<table width="100%">
+<tr>
+<td width="2000">
 
-<br/>
+### CORE // MODERN WINDOW
 
-## 05 // Стек технологий и поддерживаемое окружение
+Контент внутри окна остаётся полноценным копируемым Markdown:
 
-<img src="assets/generated/techstack-readme.svg?v=507e6c25" width="100%" alt="Tech Stack" />
+- Заголовки, списки и ссылки рендерятся нативно.
+- Код удобно копировать кнопкой GitHub.
+- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
 
-<br/>
-
-## 06 // Дорожная карта развития (Roadmap)
-
-<img src="assets/generated/timeline-readme.svg?v=e1ae05f0" width="100%" alt="Timeline" />
-
-<br/>
-
-## 07 // Руководство по началу работы (Quick Start Guide)
-
-### 0. Онлайн-витрина и симулятор (GitHub Pages)
-Опробуйте все стили, темы и генерацию SVG прямо в браузере: **[https://kazinagg.github.io/readme-kit/](https://kazinagg.github.io/readme-kit/)**
-
-### 1. Мгновенный запуск Студии локально (Zero-Install)
 ```bash
-# Запуск через pipx без предварительного клонирования (рекомендуется):
-pipx run readme-kit studio --open
-
-# Или классическая установка пакета через pip:
-pip install readme-kit
-readme-kit studio --open
-
-# (Также сохранена обратная совместимость вызова через pixel-kit studio --open)
-```
-
-### 2. Инициализация шаблона с помощью Scaffolder
-```bash
-# Оформление репозитория (Modern Vector, Hand-Drawn Sketch или Retro-Pixel):
 readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
-readme-kit init --category repo --type sketch --title "MY-SKETCH-PROJECT"
-readme-kit init --category repo --type library --title "MY-AWESOME-LIB"
-
-# Оформление профиля разработчика (Clean Vector, Dossier или Sketch):
-readme-kit init --category profile --type modern --title "ALEX DEVELOPER"
-readme-kit init --category profile --type sketch --title "ALEX DEVELOPER"
-readme-kit init --category profile --type developer --title "ALEX DEVELOPER"
+readme-kit compile
 ```
 
-### 3. Компиляция и синхронизация (с автоподхватом данных GitHub)
-```bash
-# Полная сборка с актуализацией звезд, очисткой сирот и сбросом кэша Camo:
-readme-kit sync
+</td>
+</tr>
+</table>
 
-# Или ручная компиляция шаблона Markdown:
-readme-kit compile --fetch-github --clean-assets --bust-cache
-```
-
-### 4. Автоматическое обновление по расписанию в GitHub Actions
-Чтобы график звезд, бейджи и метрики всегда оставались актуальными, добавьте workflow `.github/workflows/update-readme.yml`:
-```yaml
-name: Sync Readme
-on:
-  schedule:
-    - cron: '0 0 * * *' # Ежедневное обновление в полночь
-  workflow_dispatch:
-
-jobs:
-  sync:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: Kazinagg/readme-kit@v5
-        with:
-          fetch-github: 'true'
-          bust-cache: 'true'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore: auto-update readme stats and starchart [skip ci]"
-```
-
-### 5. Подключение через MCP (Claude Desktop, Cursor, Antigravity)
-Добавьте сервер в ваш `mcp_config.json`:
-```json
-{
-  "mcpServers": {
-    "readme-kit": {
-      "command": "python",
-      "args": ["-m", "generator.mcp_server"],
-      "cwd": "/path/to/readme-kit"
-    }
-  }
-}
-```
+<img src="assets/generated/test-modern-bottom.svg" width="100%" />
 
 ---
 
-## 08 // Интерактивный пример окна контента
+## Вариант 1 (`<table>` + `<caption>`, без нижней крышки)
 
-<img src="assets/generated/frame-readme-top.svg?v=ea3c280f" width="100%" />
+`<caption>` разрешён санитайзером GitHub, не получает `border` и `padding` от `td`, и убирает обёртку `<p>` с её `margin-bottom: 16px`. Отказ от нижней крышки убирает нижний зазор `table margin-bottom: 16px` — получается чистая карточка в духе macOS / Linear.
 
 <table width="100%">
+<caption><img src="assets/generated/test-modern-top.svg" width="100%" /></caption>
 <tr>
 <td width="2000">
 
-### [SPEC] Спецификация подсистем ядра ReadmeKit
+### CORE // MODERN WINDOW
 
-Контент внутри окон остаётся полноценным копируемым Markdown:
+Контент внутри окна остаётся полноценным копируемым Markdown:
 
-| Подсистема | Протокол | Статус | Задержка |
-| :--- | :--- | :--- | :--- |
-| **Multi-Style Engine** | `PIXEL + MODERN + SKETCH` | `● TRI-PARADIGM` | `0.00 ms` |
-| **Theme Engine** | `CSS_VARS_MEDIA_QUERY` | `● AUTO_ADAPTIVE` | `0.00 ms` |
-| **Incremental Cache** | `SHA-256 DIGEST` | `● 98% HIT_RATE` | `0.02 s` |
-| **Live Studio v6.5** | `SSE REALTIME SYNC` | `● 300ms INTERVAL` | `< 50 ms` |
+- Заголовки, списки и ссылки рендерятся нативно.
+- Код удобно копировать кнопкой GitHub.
+- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
 
 ```bash
-# Клонирование и запуск студии кастомизации
-git clone https://github.com/Kazinagg/readme-kit.git
-cd readme-kit
-python -m generator.cli studio
+readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
+readme-kit compile
 ```
 
 </td>
 </tr>
 </table>
 
-<img src="assets/generated/frame-readme-bottom.svg?v=1fabd4f1" width="100%" />
+---
 
-<br/>
+## Вариант 2 (`<table>` + `<caption><img align="left" width="100%" /></caption>`, без нижней крышки — 0px BFC-трюк)
 
-> <img src="assets/generated/callout-quote-readme.svg?v=7e33599c" width="100%" alt="РУКОВОДСТВО ПО СТИЛЮ" />
+То же, что и Вариант 1, но атрибут `align="left"` превращает `<img>` в block-level float (`float: left`), убирая ~4px зазор для descender'ов строки, а `display: table-caption` создаёт BFC и удерживает float внутри себя.
+
+<table width="100%">
+<caption><img src="assets/generated/test-modern-top.svg" align="left" width="100%" /></caption>
+<tr>
+<td width="2000">
+
+### CORE // MODERN WINDOW
+
+Контент внутри окна остаётся полноценным копируемым Markdown:
+
+- Заголовки, списки и ссылки рендерятся нативно.
+- Код удобно копировать кнопкой GitHub.
+- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+
+```bash
+readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
+readme-kit compile
+```
+
+</td>
+</tr>
+</table>
+
+---
+
+## Вариант 3 (`<caption><img align="left" /></caption>` сверху + `<div><img bottom></div>` снизу)
+
+Бесшовная верхняя крышка внутри `<caption>` с `align="left"` и нижняя крышка сразу под `</table>` внутри `<div>` (без пустой строки).
+
+<table width="100%">
+<caption><img src="assets/generated/test-modern-top.svg" align="left" width="100%" /></caption>
+<tr>
+<td width="2000">
+
+### CORE // MODERN WINDOW
+
+Контент внутри окна остаётся полноценным копируемым Markdown:
+
+- Заголовки, списки и ссылки рендерятся нативно.
+- Код удобно копировать кнопкой GitHub.
+- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+
+```bash
+readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
+readme-kit compile
+```
+
+</td>
+</tr>
+</table>
+<div><img src="assets/generated/test-modern-bottom.svg" width="100%" /></div>
+
+---
+
+## Вариант 4 (`<div>` без пустых строк вокруг `<table>`, без `<p>`)
+
+Использование `<div>` вместо пустых строк не даёт Markdown обернуть `<img>` в `<p>`.
+
+<div><img src="assets/generated/test-modern-top.svg" width="100%" /></div>
+<table width="100%">
+<tr>
+<td width="2000">
+
+### CORE // MODERN WINDOW
+
+Контент внутри окна остаётся полноценным копируемым Markdown:
+
+- Заголовки, списки и ссылки рендерятся нативно.
+- Код удобно копировать кнопкой GitHub.
+- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+
+```bash
+readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
+readme-kit compile
+```
+
+</td>
+</tr>
+</table>
+<div><img src="assets/generated/test-modern-bottom.svg" width="100%" /></div>
+
+---
+
+## Вариант 5 (Без таблицы — единый `<blockquote>`)
+
+Все три части (верхняя крышка, Markdown-контент и нижняя крышка) находятся внутри одной цитаты `>`. GitHub связывает их единой левой полосой `border-left` и обнуляет внешние отступы у `:first-child` и `:last-child`.
+
+> <img src="assets/generated/test-modern-top.svg" width="100%" />
 >
-> > **Навигация по документации**:
-> > - 🌐 **Интерактивный веб-сайт и симулятор**: [kazinagg.github.io/readme-kit](https://kazinagg.github.io/readme-kit/)
-> > - Полный каталог всех компонентов во всех стилях доступен в **[CATALOG.md](CATALOG.md)**.
-> > - Детальный разбор «сырой шаблон $\rightarrow$ скомпилированный результат» приведён в **[EXAMPLES.md](EXAMPLES.md)**.
-> > - Лицензия проекта: [LICENSE](LICENSE) (MIT).
+> ### CORE // MODERN WINDOW
+>
+> Контент внутри окна остаётся полноценным копируемым Markdown:
+>
+> - Заголовки, списки и ссылки рендерятся нативно.
+> - Код удобно копировать кнопкой GitHub.
+> - SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+>
+> ```bash
+> readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
+> readme-kit compile
+> ```
+>
+> <img src="assets/generated/test-modern-bottom.svg" width="100%" />
 
-<br/>
+---
 
-<details >
-<summary><kbd>▶ CLI_COMMANDS.LIST</kbd> <b>[ CLICK TO EXPAND / COLLAPSE ]</b> <code>[CLICK TO EXPAND]</code></summary>
+## Вариант 6 (Без таблицы — открытая SaaS-секция с `<div>`-крышками)
 
-<br/>
+Чистая открытая секция без боковых границ `<table>`: верхняя и нижняя крышки задают визуальные границы модуля, а контент дышит свободно на ширине документа.
 
-<img src="assets/generated/term-top-readme.svg?v=8c1b3913" width="100%" />
+<div><img src="assets/generated/test-modern-top.svg" width="100%" /></div>
 
+### CORE // MODERN WINDOW
+
+Контент внутри окна остаётся полноценным копируемым Markdown:
+
+- Заголовки, списки и ссылки рендерятся нативно.
+- Код удобно копировать кнопкой GitHub.
+- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+
+```bash
+readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
+readme-kit compile
+```
+
+<div><img src="assets/generated/test-modern-bottom.svg" width="100%" /></div>
+
+---
+
+## Вариант 7 (`<figure>` + `<table>` + `<figcaption>`)
+
+Проверка, как GitHub рендерит семантическую обёртку `<figure>` вокруг таблицы с `<figcaption>` в роли нижней крышки.
+
+<figure>
+<div><img src="assets/generated/test-modern-top.svg" width="100%" /></div>
 <table width="100%">
 <tr>
 <td width="2000">
 
+### CORE // MODERN WINDOW
+
+Контент внутри окна остаётся полноценным копируемым Markdown:
+
+- Заголовки, списки и ссылки рендерятся нативно.
+- Код удобно копировать кнопкой GitHub.
+- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+
 ```bash
-# Список всех доступных команд генератора:
-python -m generator.cli studio --help    # Запуск HUD Studio с Live Reload
-python -m generator.cli serve --help     # Запуск HTTP сервера предпросмотра
-python -m generator.cli compile --help   # Компилятор шаблонов Markdown
-python -m generator.cli init --help      # Скаффолдер шаблонов (repo/* и profile/*)
-python -m generator.cli header --help    # Заглавные шапки (включая --compact)
-python -m generator.cli starchart --help # График динамики звезд и роста
-python -m generator.cli profile --help   # Карточка профиля разработчика
-python -m generator.cli social --help    # OpenGraph социальные карточки 1280x640
-python -m generator.cli metrics --help   # KPI метрики
-python -m generator.cli progress --help  # Индикаторы прогресса
-python -m generator.cli techstack --help # Матрицы технологий
-python -m generator.cli timeline --help  # PCB таймлайны
-python -m generator.cli footer --help    # Закрывающие пластины
-python -m generator.cli callout --help   # Инлайн-алерты и плашки
-python -m generator.cli frame --help     # Рамки окон (top/bottom)
-python -m generator.cli chip --help      # Чипы и пилюли
-python -m generator.cli divider --help   # Разделители глав
-python -m generator.cli splitter --help  # Сплиттеры подмодулей
+readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
+readme-kit compile
 ```
 
 </td>
 </tr>
 </table>
+<figcaption><img src="assets/generated/test-modern-bottom.svg" width="100%" /></figcaption>
+</figure>
 
-<img src="assets/generated/term-bottom-readme.svg?v=715dbd2d" width="100%" />
+---
+
+## Вариант 8 (`<details open>` — сворачиваемое окно без таблицы)
+
+Нативный интерактивный контейнер GitHub без таблицы.
+
+<details open>
+<summary><b>CORE // MODERN WINDOW</b></summary>
+
+<div><img src="assets/generated/test-modern-top.svg" width="100%" /></div>
+
+### CORE // MODERN WINDOW
+
+Контент внутри окна остаётся полноценным копируемым Markdown:
+
+- Заголовки, списки и ссылки рендерятся нативно.
+- Код удобно копировать кнопкой GitHub.
+- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+
+```bash
+readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
+readme-kit compile
+```
+
+<div><img src="assets/generated/test-modern-bottom.svg" width="100%" /></div>
 
 </details>
 
-<br/><br/>
+---
 
-<a href="#top"><img src="assets/generated/footer-readme.svg?v=5390a594" width="100%" alt="▲ НАВЕРХ" /></a>
+## Вариант 9 (Полностью скруглённые «плавающие» плашки `rx=10` + `<table>`)
+
+Вместо борьбы с отступами GitHub — превращаем их в осознанный дизайн: верхняя и нижняя плашки скруглены со всех 4 углов (`rx="10"`) и выглядят как плавающий toolbar + карточка контента + status bar.
+
+<img src="assets/generated/test-modern-pill-top.svg" width="100%" />
+
+<table width="100%">
+<tr>
+<td width="2000">
+
+### CORE // MODERN WINDOW
+
+Контент внутри окна остаётся полноценным копируемым Markdown:
+
+- Заголовки, списки и ссылки рендерятся нативно.
+- Код удобно копировать кнопкой GitHub.
+- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+
+```bash
+readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
+readme-kit compile
+```
+
+</td>
+</tr>
+</table>
+
+<img src="assets/generated/test-modern-pill-bottom.svg" width="100%" />
