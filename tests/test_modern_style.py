@@ -54,14 +54,54 @@ class TestModernComponentsXML(unittest.TestCase):
         svg_top = generate_frame(style="modern", theme="linear-violet", frame_type="top", title="WINDOW TITLE")
         root_top = ET.fromstring(svg_top)
         self.assertEqual(root_top.tag, "{http://www.w3.org/2000/svg}svg")
+        self.assertIn("modernTopClip", svg_top)
+        self.assertIn("modernSeamStroke", svg_top)
+        self.assertIn("modernSeamAccent", svg_top)
+        self.assertIn('opacity="0.35"', svg_top)
 
         svg_bot = generate_frame(style="modern", theme="linear-violet", frame_type="bottom", title="WINDOW TITLE")
         root_bot = ET.fromstring(svg_bot)
         self.assertEqual(root_bot.tag, "{http://www.w3.org/2000/svg}svg")
+        self.assertEqual(root_bot.attrib.get("viewBox"), "0 0 850 18")
+        self.assertIn("modernFootAccent", svg_bot)
+        self.assertIn("Kazinagg/readme-kit", svg_bot)
+
+        svg_bot_override = generate_frame(
+            style="modern", theme="linear-violet", frame_type="bottom",
+            title="WINDOW TITLE", repo="acme/widget"
+        )
+        ET.fromstring(svg_bot_override)
+        self.assertIn("acme/widget", svg_bot_override)
+        self.assertNotIn("Kazinagg/readme-kit", svg_bot_override)
 
         svg_foot = generate_footer(style="modern", theme="emerald-clean", status="FOOTER STATUS", nav_text="BACK TO TOP")
         root_foot = ET.fromstring(svg_foot)
         self.assertEqual(root_foot.tag, "{http://www.w3.org/2000/svg}svg")
+
+    def test_detect_repo_name_sources(self):
+        from unittest.mock import patch
+        from generator.components.frame import detect_repo_name, _parse_git_remote_url
+
+        self.assertEqual(_parse_git_remote_url("https://github.com/org/app.git"), "org/app")
+        self.assertEqual(_parse_git_remote_url("https://user:secret_tok@github.com/org/app.git"), "org/app")
+        self.assertEqual(_parse_git_remote_url("git@github.com:org/app.git"), "org/app")
+        self.assertEqual(_parse_git_remote_url("ssh://git@github.com:22/org/app.git"), "org/app")
+
+        with patch.dict(os.environ, {"GITHUB_REPOSITORY": "env-owner/env-repo"}):
+            self.assertEqual(detect_repo_name(), "env-owner/env-repo")
+
+        with patch.dict(os.environ, {"GITHUB_REPOSITORY": ""}, clear=False):
+            with tempfile.TemporaryDirectory() as tmp:
+                git_dir = os.path.join(tmp, ".git")
+                os.makedirs(git_dir)
+                with open(os.path.join(git_dir, "config"), "w", encoding="utf-8") as f:
+                    f.write('[remote "origin"]\n\turl = https://user:tok@github.com/acme/demo.git\n')
+                self.assertEqual(detect_repo_name(start_dir=tmp), "acme/demo")
+
+            with tempfile.TemporaryDirectory() as tmp_no_remote:
+                repo_dir = os.path.join(tmp_no_remote, "my-local-repo")
+                os.makedirs(os.path.join(repo_dir, ".git"))
+                self.assertEqual(detect_repo_name(start_dir=repo_dir), "my-local-repo")
 
     def test_modern_callouts(self):
         for ctype in ["NOTE", "TIP", "IMPORTANT", "WARNING", "CAUTION"]:
@@ -234,12 +274,59 @@ Content inside modern window.
                 self.assertNotIn('<td width="100%" align="center">', compiled)
                 self.assertIn('<table width="100%">', compiled)
                 self.assertIn('<td width="2000">', compiled)
+                self.assertIn('</div>\n<table width="100%">', compiled)
                 top_idx = compiled.index("frame-top-")
                 table_idx = compiled.index('<table width="100%">')
-                table_end_idx = compiled.index("</table>")
                 bot_idx = compiled.index("frame-bottom-")
+                table_end_idx = compiled.index("</table>")
                 self.assertLess(top_idx, table_idx)
-                self.assertLess(table_end_idx, bot_idx)
+                self.assertLess(table_idx, bot_idx)
+                self.assertLess(bot_idx, table_end_idx)
+                top_tag = compiled[compiled.rindex("<img ", 0, top_idx):compiled.index("/>", top_idx) + 2]
+                bot_tag = compiled[compiled.rindex("<img ", 0, bot_idx):compiled.index("/>", bot_idx) + 2]
+                self.assertIn('align="left"', top_tag)
+                self.assertNotIn('align="left"', bot_tag)
+                self.assertIn('<div><a href="#top"><img ', compiled)
+
+    def test_modern_window_repo_override_and_auto(self):
+        md_override = (
+            '<!-- readme-kit:window style="modern" theme="modern-clean" title="WIN" repo="acme/custom-repo" -->\n'
+            "Body.\n"
+            "<!-- /readme-kit:window -->\n"
+        )
+        compiled = self.compiler.compile_text(md_override)
+        bot_svgs = [f for f in os.listdir(self.tmp_dir) if f.startswith("frame-bottom-") and f.endswith(".svg")]
+        self.assertTrue(bot_svgs)
+        with open(os.path.join(self.tmp_dir, sorted(bot_svgs)[-1]), "r", encoding="utf-8") as fp:
+            self.assertIn("acme/custom-repo", fp.read())
+
+        auto_out = os.path.join(self.tmp_dir, "auto-bot.svg").replace("\\", "/")
+        md_auto = (
+            f'<!-- readme-kit:window style="modern" theme="modern-clean" title="WIN" out_bottom="{auto_out}" -->\n'
+            "Body.\n"
+            "<!-- /readme-kit:window -->\n"
+        )
+        self.compiler.compile_text(md_auto)
+        with open(os.path.join(self.tmp_dir, "auto-bot.svg"), "r", encoding="utf-8") as fp:
+            self.assertIn("Kazinagg/readme-kit", fp.read())
+
+    def test_modern_terminal_uses_seam_top_and_slim_footer(self):
+        md_term = (
+            '<!-- readme-kit:terminal style="modern" theme="modern-clean" title="CLI" -->\n'
+            "```bash\necho hi\n```\n"
+            "<!-- /readme-kit:terminal -->\n"
+        )
+        compiled = self.compiler.compile_text(md_term)
+        self.assertIn('</div>\n<table width="100%">', compiled)
+        top_idx = compiled.index("terminal-top-")
+        table_idx = compiled.index('<table width="100%">')
+        bot_idx = compiled.index("terminal-bottom-")
+        table_end_idx = compiled.index("</table>")
+        self.assertLess(top_idx, table_idx)
+        self.assertLess(table_idx, bot_idx)
+        self.assertLess(bot_idx, table_end_idx)
+        bot_tag = compiled[compiled.rindex("<img ", 0, bot_idx):compiled.index("/>", bot_idx) + 2]
+        self.assertNotIn('align="left"', bot_tag)
 
     def test_minimal_and_sketch_windows_keep_monolith_table(self):
         for style, theme in [("pixel", "minimal"), ("sketch", "rough-doodle")]:

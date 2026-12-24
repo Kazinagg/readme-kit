@@ -47,6 +47,7 @@ from generator.engine import (
     escape_xml
 )
 from generator.themes import normalize_style_and_theme
+from generator.components.frame import detect_repo_name
 from generator.cache import BuildCache
 from generator.github_api import (
     fetch_repo_data,
@@ -205,11 +206,12 @@ class MarkdownCompiler:
 
         return orphans
 
-    def _render_asset_markup(self, generator_fn, kwargs, attrs, default_prefix, alt="", is_full_width=True, link=None):
+    def _render_asset_markup(self, generator_fn, kwargs, attrs, default_prefix, alt="", is_full_width=True, link=None, img_align=None):
         mode = attrs.get("mode", "auto").lower()
         custom_out = attrs.get("out")
 
         width_attr = ' width="100%"' if is_full_width else ""
+        align_attr = f' align="{escape_xml(img_align)}"' if img_align else ""
         alt_attr = f' alt="{escape_xml(alt)}"' if alt else ""
 
         def _format_url(busted_url: str) -> str:
@@ -235,8 +237,8 @@ class MarkdownCompiler:
             url_dark_busted = _format_url(self._apply_cache_bust(f"{url_dark}#gh-dark-mode-only"))
             url_light_busted = _format_url(self._apply_cache_bust(f"{url_light}#gh-light-mode-only"))
 
-            img_dark = f'<img src="{url_dark_busted}"{width_attr}{alt_attr} />'
-            img_light = f'<img src="{url_light_busted}"{width_attr}{alt_attr} />'
+            img_dark = f'<img src="{url_dark_busted}"{align_attr}{width_attr}{alt_attr} />'
+            img_light = f'<img src="{url_light_busted}"{align_attr}{width_attr}{alt_attr} />'
 
             if link:
                 escaped_link = escape_xml(link)
@@ -266,7 +268,7 @@ class MarkdownCompiler:
             pic = f"""<picture>
   <source media="(prefers-color-scheme: dark)" srcset="{url_dark_busted}">
   <source media="(prefers-color-scheme: light)" srcset="{url_light_busted}">
-  <img src="{url_dark_busted}"{width_attr}{alt_attr} />
+  <img src="{url_dark_busted}"{align_attr}{width_attr}{alt_attr} />
 </picture>"""
             if link:
                 escaped_link = escape_xml(link)
@@ -278,7 +280,7 @@ class MarkdownCompiler:
             kwargs_single = dict(kwargs, mode=mode)
             url = self._save_asset(generator_fn, kwargs_single, custom_out, default_prefix)
             url_busted = _format_url(self._apply_cache_bust(url))
-            img = f'<img src="{url_busted}"{width_attr}{alt_attr} />'
+            img = f'<img src="{url_busted}"{align_attr}{width_attr}{alt_attr} />'
             if link:
                 escaped_link = escape_xml(link)
                 img = f'<a href="{escaped_link}">{img}</a>'
@@ -291,6 +293,13 @@ class MarkdownCompiler:
         self.active_files = set()
         self.stats = {"generated": 0, "cached": 0, "cleaned": 0}
         text = markdown_text
+
+        m_repo_hint = re.search(r'\brepo\s*=\s*["\']([^"\']+)["\']', text)
+        template_repo_hint = m_repo_hint.group(1).strip() if m_repo_hint else None
+        detected_repo = detect_repo_name(start_dir=template_dir, fallback=None)
+
+        def _resolve_repo_for_directive(attrs):
+            return attrs.get("repo") or detected_repo or template_repo_hint or "REPOSITORY"
 
         # ---------------------------------------------------------------
         # 1. CONTAINERS: WINDOW
@@ -328,6 +337,38 @@ class MarkdownCompiler:
 
             tag_url = attrs.get("tag_url") or attrs.get("tag_href")
             close_url = attrs.get("close_url") or attrs.get("close_href")
+            resolved_repo = _resolve_repo_for_directive(attrs)
+
+            if style.lower() == "modern":
+                rendered_top = self._render_asset_markup(
+                    generate_frame,
+                    {"style": style, "theme": theme, "primary": prim, "accent": acc, "tertiary": tert, "frame_type": "top", "title": title, "tag": tag, "preset": preset, "tag_url": tag_url, "close_url": close_url},
+                    attrs_top,
+                    f"frame-top-{theme}",
+                    is_full_width=True,
+                    img_align="left",
+                )
+                rendered_bot = self._render_asset_markup(
+                    generate_frame,
+                    {"style": style, "theme": theme, "primary": prim, "accent": acc, "tertiary": tert, "frame_type": "bottom", "title": title, "tag": attrs.get("footer_tag", "▲ RETURN TO TOP"), "preset": preset, "repo": resolved_repo},
+                    attrs_bot,
+                    f"frame-bottom-{theme}",
+                    is_full_width=True,
+                    link=close_url or "#top",
+                )
+                # Modern 1.3c flush seam top (align="left" outside table) + F4 slim footer inside <td> (no align="left")
+                return f"""<div>{rendered_top}</div>
+<table width="100%">
+<tr>
+<td width="2000">
+
+{inner_content}
+
+<div>{rendered_bot}</div>
+
+</td>
+</tr>
+</table>"""
 
             rendered_top = self._render_asset_markup(
                 generate_frame,
@@ -349,9 +390,7 @@ class MarkdownCompiler:
                 "swiss-mono", "executive-slate",
                 "excali-dark", "whiteboard", "notebook-graph", "blueprint-sketch",
             )
-            if style.lower() != "modern" and (
-                style.lower() in ("minimal", "sketch") or theme.lower() in monolith_themes
-            ):
+            if style.lower() in ("minimal", "sketch") or theme.lower() in monolith_themes:
                 # Integrated 3-row single table monolith
                 return f"""<table width="100%">
 <tr>
@@ -373,7 +412,7 @@ class MarkdownCompiler:
 </tr>
 </table>"""
             else:
-                # Direct capping 1-cell table (caps outside table — pixel & modern)
+                # Direct capping 1-cell table (caps outside table — pixel)
                 return f"""{rendered_top}
 
 <table width="100%">
@@ -424,6 +463,48 @@ class MarkdownCompiler:
             elif "out" in attrs:
                 del attrs_bot["out"]
 
+            open_attr = "open" if state == "open" else ""
+            status_text = "STATE: EXPANDED" if state == "open" else "CLICK TO EXPAND"
+            summary_hint = attrs.get("summary_hint") or attrs.get("hint") or "CLICK TO EXPAND / COLLAPSE"
+
+            if style.lower() == "modern":
+                resolved_repo = _resolve_repo_for_directive(attrs)
+                rendered_top = self._render_asset_markup(
+                    generate_frame,
+                    {"style": style, "theme": theme, "primary": prim, "accent": acc, "tertiary": tert, "frame_type": "term_top", "title": f"╔═ {title} // RUNTIME.SYS", "preset": preset},
+                    attrs_top,
+                    f"terminal-top-{theme}",
+                    is_full_width=True,
+                    img_align="left",
+                )
+                rendered_bot = self._render_asset_markup(
+                    generate_frame,
+                    {"style": style, "theme": theme, "primary": prim, "accent": acc, "tertiary": tert, "frame_type": "term_bottom", "tag": attrs.get("footer_tag", "EXIT: 0 // DETACHED"), "preset": preset, "repo": resolved_repo},
+                    attrs_bot,
+                    f"terminal-bottom-{theme}",
+                    is_full_width=True,
+                    link=attrs.get("close_url") or "#top",
+                )
+                return f"""<details {open_attr}>
+<summary><kbd>▶ {title}</kbd> <b>[ {summary_hint} ]</b> <code>[{status_text}]</code></summary>
+
+<br/>
+
+<div>{rendered_top}</div>
+<table width="100%">
+<tr>
+<td width="2000">
+
+{inner_content}
+
+<div>{rendered_bot}</div>
+
+</td>
+</tr>
+</table>
+
+</details>"""
+
             rendered_top = self._render_asset_markup(
                 generate_frame,
                 {"style": style, "theme": theme, "primary": prim, "accent": acc, "tertiary": tert, "frame_type": "top", "title": f"╔═ {title} // RUNTIME.SYS", "preset": preset},
@@ -438,10 +519,6 @@ class MarkdownCompiler:
                 f"terminal-bottom-{theme}",
                 is_full_width=True
             )
-
-            open_attr = "open" if state == "open" else ""
-            status_text = "STATE: EXPANDED" if state == "open" else "CLICK TO EXPAND"
-            summary_hint = attrs.get("summary_hint") or attrs.get("hint") or "CLICK TO EXPAND / COLLAPSE"
 
             return f"""<details {open_attr}>
 <summary><kbd>▶ {title}</kbd> <b>[ {summary_hint} ]</b> <code>[{status_text}]</code></summary>

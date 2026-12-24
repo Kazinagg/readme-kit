@@ -574,7 +574,7 @@ article.markdown-body pre {
 article.markdown-body table {
   border-collapse: collapse;
   width: 100%;
-  margin: 16px 0;
+  margin: 0 0 16px 0;
   border-spacing: 0;
 }
 article.markdown-body table th,

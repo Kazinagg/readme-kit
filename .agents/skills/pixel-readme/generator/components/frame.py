@@ -1,4 +1,6 @@
 """Frame window cap components for Pixel Readme Kit."""
+import os
+import re
 from typing import Optional, Any
 from generator.themes import resolve_theme, normalize_style_and_theme
 from generator.layout import (
@@ -20,24 +22,164 @@ from generator.components.base import (
 )
 
 
+def _parse_git_remote_url(url: str) -> Optional[str]:
+    """Extracts 'owner/repo' (or repo name) from SSH/HTTPS git remote URLs without leaking credentials."""
+    if not url:
+        return None
+    cleaned = url.strip().rstrip("/")
+    if cleaned.endswith(".git"):
+        cleaned = cleaned[:-4]
+    cleaned = cleaned.rstrip("/")
+    if not cleaned:
+        return None
+
+    # Strip scheme and optional credentials (e.g., https://user:token@github.com/owner/repo)
+    if "://" in cleaned:
+        cleaned = cleaned.split("://", 1)[1]
+    if "@" in cleaned:
+        cleaned = cleaned.split("@", 1)[1]
+
+    # Normalize SCP-like SSH syntax (github.com:owner/repo -> github.com/owner/repo)
+    if ":" in cleaned and "/" in cleaned:
+        host_part, rest = cleaned.split(":", 1)
+        if "/" not in host_part:
+            # Handle optional numeric port (host:22/owner/repo) vs SCP path (host:owner/repo)
+            if "/" in rest and rest.split("/", 1)[0].isdigit():
+                path_part = rest.split("/", 1)[1]
+            else:
+                path_part = rest
+        else:
+            path_part = cleaned.split("/", 1)[1]
+    elif "/" in cleaned:
+        path_part = cleaned.split("/", 1)[1]
+    else:
+        return cleaned
+
+    segments = [seg for seg in path_part.split("/") if seg]
+    if len(segments) >= 2:
+        return f"{segments[-2]}/{segments[-1]}"
+    if len(segments) == 1:
+        return segments[0]
+    return None
+
+
+def _read_origin_url_from_git_config(config_path: str) -> Optional[str]:
+    """Reads [remote \"origin\"] url from a git config file."""
+    if not config_path or not os.path.isfile(config_path):
+        return None
+    try:
+        with open(config_path, "r", encoding="utf-8", errors="ignore") as f:
+            in_origin = False
+            for line in f:
+                stripped = line.strip()
+                if not stripped or stripped.startswith(("#", ";")):
+                    continue
+                if stripped.startswith("[") and stripped.endswith("]"):
+                    sec = stripped[1:-1].strip()
+                    in_origin = bool(re.match(r'^remote\s+"origin"$', sec))
+                    continue
+                if in_origin:
+                    m = re.match(r'^url\s*=\s*(.+)$', stripped, re.IGNORECASE)
+                    if m:
+                        return m.group(1).strip()
+    except OSError:
+        return None
+    return None
+
+
+def detect_repo_name(start_dir: Optional[str] = None, fallback: Optional[str] = "REPOSITORY") -> Optional[str]:
+    """Auto-detects repository name from GITHUB_REPOSITORY or nearest .git/config."""
+    env_repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if env_repo:
+        return env_repo
+
+    search_roots = []
+    if start_dir:
+        search_roots.append(os.path.abspath(start_dir))
+    cwd_abs = os.path.abspath(os.getcwd())
+    if cwd_abs not in search_roots:
+        search_roots.append(cwd_abs)
+
+    for root in search_roots:
+        curr = root
+        while True:
+            git_entry = os.path.join(curr, ".git")
+            if os.path.isdir(git_entry):
+                url = _read_origin_url_from_git_config(os.path.join(git_entry, "config"))
+                parsed = _parse_git_remote_url(url) if url else None
+                if parsed:
+                    return parsed
+                base = os.path.basename(curr)
+                if base:
+                    return base
+            elif os.path.isfile(git_entry):
+                try:
+                    with open(git_entry, "r", encoding="utf-8", errors="ignore") as f:
+                        first_line = f.readline().strip()
+                except OSError:
+                    first_line = ""
+                if first_line.lower().startswith("gitdir:"):
+                    raw_gitdir = first_line.split(":", 1)[1].strip()
+                    gitdir_path = raw_gitdir if os.path.isabs(raw_gitdir) else os.path.normpath(os.path.join(curr, raw_gitdir))
+                    url = _read_origin_url_from_git_config(os.path.join(gitdir_path, "config"))
+                    if not url:
+                        commondir_file = os.path.join(gitdir_path, "commondir")
+                        if os.path.isfile(commondir_file):
+                            try:
+                                with open(commondir_file, "r", encoding="utf-8", errors="ignore") as cf:
+                                    raw_common = cf.readline().strip()
+                                common_path = raw_common if os.path.isabs(raw_common) else os.path.normpath(os.path.join(gitdir_path, raw_common))
+                                url = _read_origin_url_from_git_config(os.path.join(common_path, "config"))
+                            except OSError:
+                                pass
+                    parsed = _parse_git_remote_url(url) if url else None
+                    if parsed:
+                        return parsed
+                    base = os.path.basename(curr)
+                    if base:
+                        return base
+
+            parent = os.path.dirname(curr)
+            if parent == curr:
+                break
+            curr = parent
+
+    return fallback
+
+
 def _generate_modern_frame(style_name, theme_name, c, css_vars,
                            frame_type="top", title="SYSTEM.CORE // RUNTIME.SYS",
                            tag="[OPEN]", width=850, height=None,
-                           tag_url=None, close_url=None):
-    """Renders clean vector frame caps with rounded corners and traffic lights."""
+                           tag_url=None, close_url=None,
+                           mode="auto", repo=None):
+    """Renders clean vector frame caps: 1.3c Soft Muted seam top and F4 slim repo footer."""
     prim = c["primary"]
     acc = c["accent"]
-    tertiary_col = c["tertiary"]
     bg = c["bg"]
     border = c["border"]
     panel = c["panel"]
     text_main = c["text_main"]
     text_dim = c["text_dim"]
+    status_col = c.get("success", "#10B981")
 
     title_clean = escape_xml(title).lstrip("╔═ ").strip()
     ft = str(frame_type).lower().replace("-", "_")
     is_top = ft in ("top", "term_top", "terminal_top", "window_top")
     is_term = "term" in ft
+
+    mode_lower = str(mode or "auto").lower()
+    if mode_lower == "auto":
+        gh_border_css = (
+            ":root { --gh-border: #d0d7de; }\n"
+            "      @media (prefers-color-scheme: dark) { :root { --gh-border: #30363d; } }"
+        )
+        gh_border_col = "var(--gh-border)"
+    elif mode_lower == "light":
+        gh_border_css = ""
+        gh_border_col = "#d0d7de"
+    else:
+        gh_border_css = ""
+        gh_border_col = "#30363d"
 
     if is_top:
         h = height if height else 36
@@ -61,14 +203,30 @@ def _generate_modern_frame(style_name, theme_name, c, css_vars,
   <defs>
     <style>
       {css_vars}
+      {gh_border_css}
 {MODERN_BASE_STYLES}
     </style>
+    <clipPath id="modernTopClip">
+      <path d="M 0 {h} L 0 10 Q 0 0 10 0 L {width-10} 0 Q {width} 0 {width} 10 L {width} {h} Z"/>
+    </clipPath>
+    <linearGradient id="modernSeamStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{border}"/>
+      <stop offset="100%" stop-color="{gh_border_col}"/>
+    </linearGradient>
+    <linearGradient id="modernSeamAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{prim}" stop-opacity="0"/>
+      <stop offset="25%" stop-color="{prim}" stop-opacity="1"/>
+      <stop offset="75%" stop-color="{acc}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="{acc}" stop-opacity="0"/>
+    </linearGradient>
   </defs>
 
-  <!-- Modern Top Cap: Rounded Top (rx=10) & Flat Bottom (Flush to table) -->
-  <path d="M 1 {h} L 1 10 Q 1 1 10 1 L {width-10} 1 Q {width-1} 1 {width-1} 10 L {width-1} {h} Z"
-        fill="{bg}" stroke="{border}" stroke-width="1.2"/>
-  <line x1="1" y1="{h}" x2="{width-1}" y2="{h}" stroke="{border}" stroke-width="1"/>
+  <!-- Modern Top Cap (1.3c Soft Muted): Full-bleed fill & Color-Matched Seam -->
+  <path d="M 0 {h} L 0 10 Q 0 0 10 0 L {width-10} 0 Q {width} 0 {width} 10 L {width} {h} Z"
+        fill="{bg}"/>
+  <path d="M 0 {h} L 0 10 Q 0 0 10 0 L {width-10} 0 Q {width} 0 {width} 10 L {width} {h}"
+        fill="none" stroke="url(#modernSeamStroke)" stroke-width="2.2" clip-path="url(#modernTopClip)"/>
+  <rect x="20" y="{h-1}" width="{width-40}" height="1" fill="url(#modernSeamAccent)" opacity="0.35"/>
 
   <!-- macOS / SaaS Window Traffic Lights -->
   <circle cx="20" cy="{h//2}" r="4" fill="#EF4444" opacity="0.85"/>
@@ -86,34 +244,44 @@ def _generate_modern_frame(style_name, theme_name, c, css_vars,
 </svg>"""
 
     else:
-        h = height if height else 26
+        h = height if height else 18
         tag_link_open = f'<a href="{escape_xml(close_url or tag_url)}" class="btn-hover">' if (close_url or tag_url) else ''
         tag_link_close = '</a>' if (close_url or tag_url) else ''
 
         clean_tag_raw = str(tag).strip()
-        default_bot_label = "EXIT: 0 // TERMINAL DETACHED" if is_term else "▲ RETURN TO TOP"
-        bot_tag_clean = escape_xml(clean_tag_raw if clean_tag_raw and clean_tag_raw not in ("[OPEN_HUD]", "[ONLINE]", "[SYS_LOG]") else default_bot_label)
-        bot_w = max(160, min(width - 60, int(measure_sans_text_width(bot_tag_clean, 10) + 32)))
-        bx = (width - bot_w) // 2
+        default_bot_label = "EXIT: 0 // DETACHED" if is_term else "▲ RETURN TO TOP"
+        bot_tag_raw = clean_tag_raw if clean_tag_raw and clean_tag_raw not in ("[OPEN_HUD]", "[ONLINE]", "[SYS_LOG]") else default_bot_label
+        bot_tag_clean = escape_xml(bot_tag_raw)
+
+        right_w = measure_sans_text_width(bot_tag_raw, 9) + 24
+        avail_repo_w = max(120, width - right_w - 30)
+        raw_repo = str(repo).strip() if repo else (detect_repo_name() or "REPOSITORY")
+        repo_disp = escape_xml(clamp_text_to_width(raw_repo, avail_repo_w, 9))
+
+        dot_cy = f"{h * 0.62:.1f}"
+        text_y = h - 4
 
         svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {h}" width="100%" height="100%">
   <defs>
     <style>
       {css_vars}
+      {gh_border_css}
 {MODERN_BASE_STYLES}
     </style>
+    <linearGradient id="modernFootAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{prim}" stop-opacity="0"/>
+      <stop offset="25%" stop-color="{prim}" stop-opacity="1"/>
+      <stop offset="75%" stop-color="{acc}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="{acc}" stop-opacity="0"/>
+    </linearGradient>
   </defs>
 
-  <!-- Modern Bottom Cap: Flat Top & Rounded Bottom (rx=10) -->
-  <path d="M 1 0 L {width-1} 0 L {width-1} {h-10} Q {width-1} {h-1} {width-10} {h-1} L 10 {h-1} Q 1 {h-1} 1 {h-10} Z"
-        fill="{bg}" stroke="{border}" stroke-width="1.2"/>
-  <line x1="1" y1="0" x2="{width-1}" y2="0" stroke="{border}" stroke-width="1"/>
-
-  <!-- Center Nav / Readout Pill -->
-  {tag_link_open}<g transform="translate({bx}, {(h-18)//2})">
-    <rect x="0" y="0" width="{bot_w}" height="18" rx="9" fill="{panel}" stroke="{border}" stroke-width="1"/>
-    <text x="{bot_w//2}" y="13" fill="{prim}" font-size="10" font-weight="500" text-anchor="middle" class="font-sans">{bot_tag_clean}</text>
-  </g>{tag_link_close}
+  <!-- Modern Slim Footer (F4 Split): Hairline + Muted Accent + Repo Name + Action -->
+  <line x1="0" y1="0.5" x2="{width}" y2="0.5" stroke="{gh_border_col}" stroke-width="1" opacity="0.5"/>
+  <rect x="20" y="0" width="{width-40}" height="1" fill="url(#modernFootAccent)" opacity="0.25"/>
+  <circle cx="5" cy="{dot_cy}" r="2.2" fill="{status_col}" opacity="0.85"/>
+  <text x="12" y="{text_y}" fill="{text_dim}" font-size="9" font-weight="500" opacity="0.82" class="font-mono">{repo_disp}</text>
+  {tag_link_open}<text x="{width-2}" y="{text_y}" fill="{prim}" font-size="9" font-weight="600" text-anchor="end" class="font-sans">{bot_tag_clean}</text>{tag_link_close}
 </svg>"""
 
     validate_svg(svg)
@@ -230,14 +398,14 @@ def _generate_sketch_frame(style_name, theme_name, c, css_vars,
 def generate_frame(style=None, primary=None, accent=None,
                    frame_type="top", title="╔═ SYSTEM.CORE // RUNTIME.SYS",
                    tag="[OPEN_HUD]", width=850, height=None, mode="auto", preset=None,
-                   tag_url=None, close_url=None, tertiary=None, theme=None):
+                   tag_url=None, close_url=None, tertiary=None, theme=None, repo=None):
     style_name, theme_name = normalize_style_and_theme(style=style, theme=theme)
     c, css_vars = resolve_theme(style=style_name, theme=theme_name, mode=mode, primary=primary, accent=accent, preset=preset, tertiary=tertiary)
     if style_name == "modern":
         return _generate_modern_frame(
             style_name=style_name, theme_name=theme_name, c=c, css_vars=css_vars,
             frame_type=frame_type, title=title, tag=tag, width=width, height=height,
-            tag_url=tag_url, close_url=close_url
+            tag_url=tag_url, close_url=close_url, mode=mode, repo=repo
         )
     elif style_name == "sketch":
         return _generate_sketch_frame(
