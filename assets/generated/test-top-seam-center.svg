@@ -62,7 +62,10 @@
         }
       }
 
-
+    :root { --gh-border: #d0d7de; }
+    @media (prefers-color-scheme: dark) {
+      :root { --gh-border: #30363d; }
+    }
 
     .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; }
     .font-mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, monospace; }
@@ -70,14 +73,25 @@
     .btn-hover:hover { opacity: 0.85; }
 
     </style>
-    <clipPath id="fbClip">
+    <clipPath id="scClip">
       <path d="M 0 36 L 0 10 Q 0 0 10 0 L 840 0 Q 850 0 850 10 L 850 36 Z"/>
     </clipPath>
+    <linearGradient id="seamStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--border-chassis)"/>
+      <stop offset="100%" stop-color="var(--gh-border)"/>
+    </linearGradient>
+    <linearGradient id="centerFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--primary)" stop-opacity="0"/>
+      <stop offset="50%" stop-color="var(--primary)" stop-opacity="1"/>
+      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+    </linearGradient>
   </defs>
-  <!-- Full-bleed background fill clipped to exact 0..850 -->
+  <!-- Full-bleed background fill -->
   <path d="M 0 36 L 0 10 Q 0 0 10 0 L 840 0 Q 850 0 850 10 L 850 36 Z" fill="var(--bg-glass)"/>
-  <!-- Inner-only stroke via clipPath: outer half clipped, inner 1.1px sits flush at [0.0, 1.1] and [848.9, 850.0] -->
-  <path d="M 0 36 L 0 10 Q 0 0 10 0 L 840 0 Q 850 0 850 10 L 850 36" fill="none" stroke="var(--border-chassis)" stroke-width="2.2" clip-path="url(#fbClip)"/>
+  <!-- Inner stroke blending vertically into GitHub native table border color -->
+  <path d="M 0 36 L 0 10 Q 0 0 10 0 L 840 0 Q 850 0 850 10 L 850 36" fill="none" stroke="url(#seamStroke)" stroke-width="2.2" clip-path="url(#scClip)"/>
+  <!-- Center whisper glow (opacity 0.32, 1px, neutral near corners) -->
+  <rect x="120" y="35" width="610" height="1" fill="url(#centerFade)" opacity="0.32"/>
   <!-- macOS / SaaS Window Traffic Lights -->
   <circle cx="20" cy="18" r="4" fill="#EF4444" opacity="0.85"/>
   <circle cx="34" cy="18" r="4" fill="#F59E0B" opacity="0.85"/>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 36" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 20" width="100%" height="100%">
   <defs>
     <style>
       
@@ -62,7 +62,10 @@
         }
       }
 
-
+    :root { --gh-border: #d0d7de; }
+    @media (prefers-color-scheme: dark) {
+      :root { --gh-border: #30363d; }
+    }
 
     .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; }
     .font-mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, monospace; }
@@ -72,21 +75,10 @@
     </style>
 
   </defs>
-  <!-- Full-bleed background fill (x=0..850) -->
-  <path d="M 0 36 L 0 10 Q 0 0 10 0 L 840 0 Q 850 0 850 10 L 850 36 Z" fill="var(--bg-glass)"/>
-  <!-- Open-bottom stroke at exact edge x=0.5..849.5 (no bottom seam line) -->
-  <path d="M 0.5 36 L 0.5 10 Q 0.5 0.5 10 0.5 L 840 0.5 Q 849.5 0.5 849.5 10 L 849.5 36" fill="none" stroke="var(--border-chassis)" stroke-width="1.2"/>
-  <!-- macOS / SaaS Window Traffic Lights -->
-  <circle cx="20" cy="18" r="4" fill="#EF4444" opacity="0.85"/>
-  <circle cx="34" cy="18" r="4" fill="#F59E0B" opacity="0.85"/>
-  <circle cx="48" cy="18" r="4" fill="#10B981" opacity="0.85"/>
-
-  <!-- Clean Title -->
-  <text x="68" y="22" fill="var(--text-main)" font-size="12" font-weight="600" class="font-sans">CORE // MODERN WINDOW</text>
-
-  <!-- Modern Pill Tag -->
-  <g transform="translate(750, 7)">
-    <rect x="0" y="0" width="80" height="22" rx="11" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1"/>
-    <text x="40" y="15" fill="var(--primary)" font-size="10" font-weight="600" text-anchor="middle" class="font-sans">PREVIEW</text>
-  </g>
+  <!-- Subtle 1px top hairline -->
+  <line x1="0" y1="0.5" x2="850" y2="0.5" stroke="var(--gh-border)" stroke-width="1" opacity="0.55"/>
+  <!-- Left compact status -->
+  <text x="2" y="15.5" fill="var(--text-dim)" font-size="9.5" font-weight="500" opacity="0.75" class="font-mono">MODERN // READY</text>
+  <!-- Right compact top action -->
+  <text x="848" y="15.5" fill="var(--primary)" font-size="9.5" font-weight="600" text-anchor="end" class="font-sans">▲ RETURN TO TOP</text>
 </svg>

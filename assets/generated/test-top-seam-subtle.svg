@@ -62,7 +62,10 @@
         }
       }
 
-
+    :root { --gh-border: #d0d7de; }
+    @media (prefers-color-scheme: dark) {
+      :root { --gh-border: #30363d; }
+    }
 
     .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; }
     .font-mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, monospace; }
@@ -70,25 +73,36 @@
     .btn-hover:hover { opacity: 0.85; }
 
     </style>
-    <linearGradient id="tabRail" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="var(--primary)"/>
-      <stop offset="100%" stop-color="var(--accent)"/>
+    <clipPath id="ssClip">
+      <path d="M 0 36 L 0 10 Q 0 0 10 0 L 840 0 Q 850 0 850 10 L 850 36 Z"/>
+    </clipPath>
+    <linearGradient id="seamStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--border-chassis)"/>
+      <stop offset="100%" stop-color="var(--gh-border)"/>
+    </linearGradient>
+    <linearGradient id="accentFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--primary)" stop-opacity="0"/>
+      <stop offset="30%" stop-color="var(--primary)" stop-opacity="1"/>
+      <stop offset="70%" stop-color="var(--accent)" stop-opacity="1"/>
+      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <!-- Inset rounded deck (10px step from table edges) -->
-  <path d="M 10 34 L 10 10 Q 10 1 19 1 L 831 1 Q 840 1 840 10 L 840 34 Z" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="1.2"/>
-  <!-- Full-width 2px accent base rail aligning with table top -->
-  <rect x="0" y="34" width="850" height="2" fill="url(#tabRail)"/>
+  <!-- Full-bleed background fill -->
+  <path d="M 0 36 L 0 10 Q 0 0 10 0 L 840 0 Q 850 0 850 10 L 850 36 Z" fill="var(--bg-glass)"/>
+  <!-- Inner stroke blending vertically into GitHub native table border color -->
+  <path d="M 0 36 L 0 10 Q 0 0 10 0 L 840 0 Q 850 0 850 10 L 850 36" fill="none" stroke="url(#seamStroke)" stroke-width="2.2" clip-path="url(#ssClip)"/>
+  <!-- Ultra-subtle muted accent hairline (opacity 0.22, 1px) -->
+  <rect x="24" y="35" width="802" height="1" fill="url(#accentFade)" opacity="0.22"/>
   <!-- macOS / SaaS Window Traffic Lights -->
-  <circle cx="30" cy="18" r="4" fill="#EF4444" opacity="0.85"/>
-  <circle cx="44" cy="18" r="4" fill="#F59E0B" opacity="0.85"/>
-  <circle cx="58" cy="18" r="4" fill="#10B981" opacity="0.85"/>
+  <circle cx="20" cy="18" r="4" fill="#EF4444" opacity="0.85"/>
+  <circle cx="34" cy="18" r="4" fill="#F59E0B" opacity="0.85"/>
+  <circle cx="48" cy="18" r="4" fill="#10B981" opacity="0.85"/>
 
   <!-- Clean Title -->
-  <text x="78" y="22" fill="var(--text-main)" font-size="12" font-weight="600" class="font-sans">CORE // MODERN WINDOW</text>
+  <text x="68" y="22" fill="var(--text-main)" font-size="12" font-weight="600" class="font-sans">CORE // MODERN WINDOW</text>
 
   <!-- Modern Pill Tag -->
-  <g transform="translate(740, 7)">
+  <g transform="translate(750, 7)">
     <rect x="0" y="0" width="80" height="22" rx="11" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1"/>
     <text x="40" y="15" fill="var(--primary)" font-size="10" font-weight="600" text-anchor="middle" class="font-sans">PREVIEW</text>
   </g>

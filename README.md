@@ -1,52 +1,45 @@
 <div id="top"></div>
 
-# Тест: исправляем 1px угол сверху и выбираем лучший низ Modern-окна (ветка `test`)
+# Тест: подбор интенсивности `Color-Matched Seam` и компактных футеров (ветка `test`)
 
-> Старые эксперименты (0–16) убраны. Здесь оставлены только реально работающие на GitHub конструкции с 0px верхним стыком (`<div><img align="left" width="100%" /></div>` прямо перед `<table width="100%">`).
+> Старые варианты убраны. Здесь две сфокусированные подборки:
+> 1. **1.3a–1.3e** — интенсивность акцента на шве верхней крышки `Color-Matched Seam` (все с 0px стыком через `clipPath` и переходом рамки в `#30363d` / `#d0d7de`).
+> 2. **2.1–2.6** — максимально компактный футер без огромных отступов `<hr>` (на GitHub у `<hr>` жёстко задано `margin: 24px 0; height: 4px;` — это сразу +52px пустоты).
+>
 > Основная ветка `main` не затронута.
-
-## Почему появлялся 1px зазор на углу
-
-В текущем `_generate_modern_frame` контур нарисован с отступом `x=1..849` внутри `viewBox="0 0 850"` (половина `stroke-width="1.2"` оставляет микрозазор до краёв `0` и `850`), плюс снизу идёт отдельная закрывающая линия `y=36` поверх верхней границы таблицы GitHub.
 
 ## Сводная таблица
 
-| № | Вариант | Что решает |
+| № | Вариант | Описание |
 | :-: | :--- | :--- |
-| **1.1** | Exact Edge Flush (`x=0.5..849.5`, открытый низ) | Сдвигает обводку к самому краю SVG и убирает двойную линию снизу |
-| **1.2** | Full-Bleed Inner Stroke (`clipPath` по `0..850`, открытый низ) | Полностью исключает субпиксельный зазор на любых зумах и DPR |
-| **1.3** | Color-Matched Seam (переход цвета рамки в `#30363d` / `#d0d7de`) | Растворяет стык с родной рамкой GitHub + мягкий акцентный блик |
-| **1.4** | Inset Tab + полноширинная акцентная база 2px | Не прячет угол, а намеренно обыгрывает его как ступенчатую шапку |
-| **2.1** | Низ: без нижней крышки | Чистая карточка в духе macOS / Linear (0px верх, ничего лишнего снизу) |
-| **2.2** | Низ: 2-я строка `<tr>` — нативный статус-бар | **0px стык снизу!** Использует штатный `tr:nth-child(2n)` и рамку таблицы |
-| **2.3** | Низ: 2-я строка `<tr>` — компактная SVG pill-кнопка | **0px стык снизу + фирменный Modern pill** внутри строки футера |
-| **2.4** | Низ: встроенный футер в том же `<td>` (`<hr>` + `<sub>`) | Единая ячейка без тонирования второй строки |
-| **2.5** | Низ: плавающая плашка `rx=10` под таблицей | Нативный `margin-bottom: 16px` таблицы выглядит как осознанный gap |
-| **2.6** | Без таблицы вообще (`<blockquote>`) | Единая левая акцентная полоса объединяет верх, контент и низ |
+| **1.3a** | Pure Neutral | Без цветного акцента снизу; только переход рамки в цвет GitHub + микро-блик сверху |
+| **1.3b** | Ultra-Subtle (`0.22`, `1px`) | Едва заметный приглушённый градиентный штрих |
+| **1.3c** | Soft Muted (`0.35`, `1px`) | Сбалансированный спокойный акцент |
+| **1.3d** | Center Whisper (`0.32`, `1px`) | Мягкое свечение только по центру, углы полностью нейтральные |
+| **1.3e** | Reference (`0.55`, `1.5px`) | Предыдущий вариант 1.3 для прямого сравнения |
+| **2.1** | Голый `<sub>` справа | Без `<hr>` — сразу под контентом, минимальная высота |
+| **2.2** | Голый `<sub>` по центру | Без `<hr>` — по центру, минимальная высота |
+| **2.3** | 1px SVG-линия + `<sub>` справа | Нулевые отступы разделителя (`test-footer-hairline.svg`, `2px` высота) |
+| **2.4** | Единая SVG-полоса `20px` внутри `<td>` | Линия + статус слева + `▲ RETURN TO TOP` справа в одном SVG |
+| **2.5** | Компактная 2-я строка `<tr>` (справа) | 0px стык + нативный 1px разделитель и лёгкий фон `tr:nth-child(2n)` |
+| **2.6** | Компактная 2-я строка `<tr>` (по центру) | Только ссылка `▲ RETURN TO TOP`, ультра-минимализм |
 
 ---
 
-## Часть 1: Верхний стык — исправляем 1px расхождение на углах
+## Часть 1: Верх `Color-Matched Seam` — интенсивность акцента
 
-### 1.1 Exact Edge Flush (`x=0.5..849.5`, открытый низ)
+### 1.3a Pure Neutral (без цветного акцента)
 
-Заливка растянута на `0..850`, обводка вынесена на `x=0.5..849.5`, нижняя закрывающая линия убрана (её роль выполняет верхняя граница самой таблицы GitHub).
-
-<div><img src="assets/generated/test-top-flush-open.svg" align="left" width="100%" /></div>
+<div><img src="assets/generated/test-top-seam-neutral.svg" align="left" width="100%" /></div>
 <table width="100%">
 <tr>
 <td width="2000">
 
 ### CORE // MODERN WINDOW
 
-Контент внутри окна остаётся полноценным копируемым Markdown:
-
-- Заголовки, списки и ссылки рендерятся нативно.
-- Код удобно копировать кнопкой GitHub.
-- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+Только переход боковых границ в `#30363d` / `#d0d7de` и едва заметный внутренний блик сверху (`opacity="0.08"`).
 
 ```bash
-readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
 readme-kit compile
 ```
 
@@ -56,25 +49,18 @@ readme-kit compile
 
 ---
 
-### 1.2 Full-Bleed Inner Stroke (`clipPath` по `0..850`, открытый низ)
+### 1.3b Ultra-Subtle (`opacity="0.22"`, `1px`)
 
-Внешняя половина толстой обводки (`stroke-width="2.2"`) обрезана по `clipPath` точно по границам `0..850`. Внутренние `1.1px` всегда лежат вплотную к `[0.0, 1.1]` и `[848.9, 850.0]` без субпиксельного зазора при любом масштабе и DPI.
-
-<div><img src="assets/generated/test-top-fullbleed.svg" align="left" width="100%" /></div>
+<div><img src="assets/generated/test-top-seam-subtle.svg" align="left" width="100%" /></div>
 <table width="100%">
 <tr>
 <td width="2000">
 
 ### CORE // MODERN WINDOW
 
-Контент внутри окна остаётся полноценным копируемым Markdown:
-
-- Заголовки, списки и ссылки рендерятся нативно.
-- Код удобно копировать кнопкой GitHub.
-- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+Едва заметный приглушённый акцент `1px` с плавным затуханием к углам.
 
 ```bash
-readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
 readme-kit compile
 ```
 
@@ -84,9 +70,49 @@ readme-kit compile
 
 ---
 
-### 1.3 Color-Matched Seam (переход цвета рамки в `#30363d` / `#d0d7de` + акцентный блик)
+### 1.3c Soft Muted (`opacity="0.35"`, `1px`)
 
-Та же `clipPath`-геометрия, что в 1.2, но боковые линии вертикальным градиентом переходят в точный цвет рамки таблицы GitHub (`#30363d` в Dark / `#d0d7de` в Light), а внизу добавлен мягкий градиентный блик.
+<div><img src="assets/generated/test-top-seam-muted.svg" align="left" width="100%" /></div>
+<table width="100%">
+<tr>
+<td width="2000">
+
+### CORE // MODERN WINDOW
+
+Спокойный сбалансированный акцент — заметнее, чем `0.22`, но не отвлекает от контента.
+
+```bash
+readme-kit compile
+```
+
+</td>
+</tr>
+</table>
+
+---
+
+### 1.3d Center Whisper (`opacity="0.32"`, `1px`, только по центру)
+
+<div><img src="assets/generated/test-top-seam-center.svg" align="left" width="100%" /></div>
+<table width="100%">
+<tr>
+<td width="2000">
+
+### CORE // MODERN WINDOW
+
+Мягкий акцентный штрих сосредоточен по центру (`x=120..730`), а углы полностью нейтральные.
+
+```bash
+readme-kit compile
+```
+
+</td>
+</tr>
+</table>
+
+---
+
+### 1.3e Reference — предыдущий 1.3 (`opacity="0.55"`, `1.5px`)
 
 <div><img src="assets/generated/test-top-seam-fade.svg" align="left" width="100%" /></div>
 <table width="100%">
@@ -95,6 +121,31 @@ readme-kit compile
 
 ### CORE // MODERN WINDOW
 
+Предыдущая версия для наглядного сравнения интенсивности и толщины.
+
+```bash
+readme-kit compile
+```
+
+</td>
+</tr>
+</table>
+
+---
+
+## Часть 2: Максимально компактный встроенный футер
+
+Во всех примерах сверху используется `1.3c` (`test-top-seam-muted.svg`). Ни в одном примере нет `<hr>` — именно он давал огромные `margin: 24px 0` и толщину `4px`.
+
+### 2.1 Без `<hr>` — голый `<sub>` справа
+
+<div><img src="assets/generated/test-top-seam-muted.svg" align="left" width="100%" /></div>
+<table width="100%">
+<tr>
+<td width="2000">
+
+### CORE // MODERN WINDOW
+
 Контент внутри окна остаётся полноценным копируемым Markdown:
 
 - Заголовки, списки и ссылки рендерятся нативно.
@@ -106,17 +157,102 @@ readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
 readme-kit compile
 ```
 
+<div align="right"><sub><code>MODERN // READY</code> · <a href="#top">▲ Top</a></sub></div>
+
 </td>
 </tr>
 </table>
 
 ---
 
-### 1.4 Обыграть угол: Inset Tab + полноширинная акцентная база 2px
+### 2.2 Без `<hr>` — голый `<sub>` по центру
 
-Вместо попытки идеально совместить два скруглённых края — шапка намеренно утоплена на `10px` по бокам и опирается на полноширинную градиентную полосу `2px`, которая визуально «прижимает» таблицу.
+<div><img src="assets/generated/test-top-seam-muted.svg" align="left" width="100%" /></div>
+<table width="100%">
+<tr>
+<td width="2000">
 
-<div><img src="assets/generated/test-top-inset-tab.svg" align="left" width="100%" /></div>
+### CORE // MODERN WINDOW
+
+Контент внутри окна остаётся полноценным копируемым Markdown:
+
+- Заголовки, списки и ссылки рендерятся нативно.
+- Код удобно копировать кнопкой GitHub.
+- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+
+```bash
+readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
+readme-kit compile
+```
+
+<div align="center"><sub><code>MODERN // READY</code> &nbsp;·&nbsp; <a href="#top">▲ RETURN TO TOP</a></sub></div>
+
+</td>
+</tr>
+</table>
+
+---
+
+### 2.3 Ультра-тонкая 1px SVG-линия (`test-footer-hairline.svg`) + `<sub>` справа
+
+<div><img src="assets/generated/test-top-seam-muted.svg" align="left" width="100%" /></div>
+<table width="100%">
+<tr>
+<td width="2000">
+
+### CORE // MODERN WINDOW
+
+Контент внутри окна остаётся полноценным копируемым Markdown:
+
+- Заголовки, списки и ссылки рендерятся нативно.
+- Код удобно копировать кнопкой GitHub.
+- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+
+```bash
+readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
+readme-kit compile
+```
+
+<div><img src="assets/generated/test-footer-hairline.svg" align="left" width="100%" /></div>
+<div align="right"><sub><code>MODERN // READY</code> · <a href="#top">▲ Top</a></sub></div>
+
+</td>
+</tr>
+</table>
+
+---
+
+### 2.4 Единая ультра-компактная 20px SVG-полоса внутри `<td>`
+
+<div><img src="assets/generated/test-top-seam-muted.svg" align="left" width="100%" /></div>
+<table width="100%">
+<tr>
+<td width="2000">
+
+### CORE // MODERN WINDOW
+
+Контент внутри окна остаётся полноценным копируемым Markdown:
+
+- Заголовки, списки и ссылки рендерятся нативно.
+- Код удобно копировать кнопкой GitHub.
+- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+
+```bash
+readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
+readme-kit compile
+```
+
+<div><a href="#top"><img src="assets/generated/test-footer-compact-bar.svg" align="left" width="100%" /></a></div>
+
+</td>
+</tr>
+</table>
+
+---
+
+### 2.5 Компактная 2-я строка `<tr>` с `<sub>` справа (`0px` стык + нативный 1px разделитель)
+
+<div><img src="assets/generated/test-top-seam-muted.svg" align="left" width="100%" /></div>
 <table width="100%">
 <tr>
 <td width="2000">
@@ -136,45 +272,16 @@ readme-kit compile
 
 </td>
 </tr>
-</table>
-
----
-
-## Часть 2: Варианты оформления НИЗА окна
-
-Во всех примерах сверху используется `test-top-fullbleed.svg` (вариант 1.2), чтобы оценивать именно низ окна.
-
-### 2.1 Без нижней крышки (чистая карточка macOS / Linear)
-
-<div><img src="assets/generated/test-top-fullbleed.svg" align="left" width="100%" /></div>
-<table width="100%">
 <tr>
-<td width="2000">
-
-### CORE // MODERN WINDOW
-
-Контент внутри окна остаётся полноценным копируемым Markdown:
-
-- Заголовки, списки и ссылки рендерятся нативно.
-- Код удобно копировать кнопкой GitHub.
-- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
-
-```bash
-readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
-readme-kit compile
-```
-
-</td>
+<td align="right"><sub><code>MODERN // READY</code> · <a href="#top">▲ Top</a></sub></td>
 </tr>
 </table>
 
 ---
 
-### 2.2 Вторая строка `<tr>` — нативный статус-бар (0px стык!)
+### 2.6 Компактная 2-я строка `<tr>` с `<sub>` по центру (только ссылка)
 
-Вторая строка таблицы получает нативный слегка тонированный фон GitHub (`tr:nth-child(2n)`) и чёткий 1px разделитель — выглядит как встроенный футер SaaS-карточки без единого лишнего зазора.
-
-<div><img src="assets/generated/test-top-fullbleed.svg" align="left" width="100%" /></div>
+<div><img src="assets/generated/test-top-seam-muted.svg" align="left" width="100%" /></div>
 <table width="100%">
 <tr>
 <td width="2000">
@@ -195,120 +302,6 @@ readme-kit compile
 </td>
 </tr>
 <tr>
-<td align="center"><sub><code>MODERN // READY</code> &nbsp;·&nbsp; <a href="#top">▲ RETURN TO TOP</a></sub></td>
+<td align="center"><sub><a href="#top">▲ RETURN TO TOP</a></sub></td>
 </tr>
 </table>
-
----
-
-### 2.3 Вторая строка `<tr>` — компактная Modern SVG pill-кнопка по центру (0px стык + фирменный стиль!)
-
-То же самое, что 2.2, но внутри футер-строки лежит компактный SVG pill фиксированного размера (`220×24`), поэтому штатные `padding: 6px 13px` работают **на пользу** дизайну, как аккуратные внутренние отступы статус-бара.
-
-<div><img src="assets/generated/test-top-fullbleed.svg" align="left" width="100%" /></div>
-<table width="100%">
-<tr>
-<td width="2000">
-
-### CORE // MODERN WINDOW
-
-Контент внутри окна остаётся полноценным копируемым Markdown:
-
-- Заголовки, списки и ссылки рендерятся нативно.
-- Код удобно копировать кнопкой GitHub.
-- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
-
-```bash
-readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
-readme-kit compile
-```
-
-</td>
-</tr>
-<tr>
-<td align="center"><a href="#top"><img src="assets/generated/test-bottom-chip.svg" width="220" /></a></td>
-</tr>
-</table>
-
----
-
-### 2.4 Встроенный футер внутри того же `<td>` через `<hr>` + `<sub>`
-
-Одна строка без тонирования `tr:nth-child(2n)`: аккуратная тонкая линия `<hr>` и ссылка справа.
-
-<div><img src="assets/generated/test-top-fullbleed.svg" align="left" width="100%" /></div>
-<table width="100%">
-<tr>
-<td width="2000">
-
-### CORE // MODERN WINDOW
-
-Контент внутри окна остаётся полноценным копируемым Markdown:
-
-- Заголовки, списки и ссылки рендерятся нативно.
-- Код удобно копировать кнопкой GitHub.
-- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
-
-```bash
-readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
-readme-kit compile
-```
-
-<hr />
-<div align="right"><sub><code>MODERN // READY</code> &nbsp;·&nbsp; <a href="#top">▲ RETURN TO TOP</a></sub></div>
-
-</td>
-</tr>
-</table>
-
----
-
-### 2.5 Плавающая полностью скруглённая плашка `rx=10` под таблицей
-
-Если нужна полноширинная нижняя SVG-плашка под таблицей — все 4 угла скруглены (`rx="10"`), чтобы нативный `margin-bottom: 16px` таблицы воспринимался как осознанный отступ до отдельного status bar.
-
-<div><img src="assets/generated/test-top-fullbleed.svg" align="left" width="100%" /></div>
-<table width="100%">
-<tr>
-<td width="2000">
-
-### CORE // MODERN WINDOW
-
-Контент внутри окна остаётся полноценным копируемым Markdown:
-
-- Заголовки, списки и ссылки рендерятся нативно.
-- Код удобно копировать кнопкой GitHub.
-- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
-
-```bash
-readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
-readme-kit compile
-```
-
-</td>
-</tr>
-</table>
-<div><img src="assets/generated/test-modern-pill-bottom.svg" width="100%" /></div>
-
----
-
-### 2.6 Без таблицы вообще (`<blockquote>`)
-
-Отказ от `<table>`: единая левая полоса цитаты объединяет верхнюю крышку, живой Markdown и нижнюю плашку.
-
-> <div><img src="assets/generated/test-top-fullbleed.svg" width="100%" /></div>
->
-> ### CORE // MODERN WINDOW
->
-> Контент внутри окна остаётся полноценным копируемым Markdown:
->
-> - Заголовки, списки и ссылки рендерятся нативно.
-> - Код удобно копировать кнопкой GitHub.
-> - SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
->
-> ```bash
-> readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
-> readme-kit compile
-> ```
->
-> <div><img src="assets/generated/test-modern-pill-bottom.svg" width="100%" /></div>
