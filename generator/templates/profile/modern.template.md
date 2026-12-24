@@ -37,6 +37,15 @@
 
 <br/>
 
+## 🚀 Избранные проекты (Featured Repositories)
+
+<!-- readme-kit:repocard style="modern" theme="slate-dark" columns="2" clickable="true" out="assets/generated/repocard-profile-mod.svg" -->
+- repo="{REPO}" desc="Primary open-source repository showcased in this profile." lang="Python" stars="1.6k" forks="142" license="MIT"
+- repo="astral-sh/uv" desc="An extremely fast Python package and project manager, written in Rust." lang="Rust" stars="45k" forks="1.2k" license="Apache-2.0"
+<!-- /readme-kit:repocard -->
+
+<br/>
+
 ## 🧭 Профессиональный опыт (Timeline)
 
 <!-- pixel-kit:timeline style="modern" theme="slate-dark" out="assets/generated/timeline-profile-mod.svg" -->

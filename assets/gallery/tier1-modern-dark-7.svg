@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 130" width="100%" height="100%">
+  <defs>
+    <linearGradient id="modern-repocard-accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <linearGradient id="modern-repocard-border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="rgba(51, 65, 85, 0.85)" stop-opacity="0.3" />
+    </linearGradient>
+    <style>
+      
+
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    .font-mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, monospace; }
+    .btn-hover { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .btn-hover:hover { opacity: 0.85; }
+
+    </style>
+  </defs>
+  <g id="repocard-0">
+    <rect x="2.0" y="3" width="416.0" height="124" rx="12" fill="rgba(15, 23, 42, 0.90)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1.2"/>
+    <g transform="translate(16.0, 20) scale(0.8)" color="#94A3B8"><path d="M5 3.5H15.5V14.5H6.5C5.7 14.5 5 15.2 5 16C5 16.8 5.7 17.5 6.5 17.5H15.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 16V3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="38.0" y="32" fill="#94A3B8" font-size="11.5" font-weight="500" class="font-sans">Kazinagg / </text><text x="97.3" y="32" fill="#38BDF8" font-size="12.5" font-weight="700" class="font-sans">readme-kit</text>
+    <g transform="translate(363.0, 18.0)"><rect x="0" y="0" width="41" height="18" rx="9.0" fill="rgba(30, 41, 59, 0.85)" stroke="#94A3B8" stroke-width="1"/><text x="20.5" y="12.2" fill="#94A3B8" font-size="9" font-weight="600" text-anchor="middle" class="font-sans">MIT</text></g>
+    <text x="18.0" y="59" fill="#94A3B8" font-size="11" class="font-sans">Modular SVG design system for GitHub repositories and developer profiles.</text>
+    <line x1="18.0" y1="91" x2="402.0" y2="91" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1" stroke-dasharray="3 4" opacity="0.45"/><circle cx="22.0" cy="105" r="4" fill="#3572A5"/><text x="31.0" y="109" fill="#F8FAFC" font-size="10.5" font-weight="500" class="font-sans">Python</text><g transform="translate(79.3, 99) scale(0.62)" color="#94A3B8"><path d="M10 2.8L12.2 7.3L17.1 8L13.6 11.4L14.4 16.3L10 14L5.6 16.3L6.4 11.4L2.9 8L7.8 7.3L10 2.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="94.3" y="109" fill="#94A3B8" font-size="10.5" font-weight="500" class="font-mono">1.6k</text><g transform="translate(135.5, 99) scale(0.62)" color="#94A3B8"><circle cx="6" cy="4.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="4.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="15.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 6.3V8C6 9.1 6.9 10 8 10H12C13.1 10 14 9.1 14 8V6.3M10 10V13.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="150.5" y="109" fill="#94A3B8" font-size="10.5" font-weight="500" class="font-mono">142</text>
+  </g>
+  <g id="repocard-1">
+    <rect x="432.0" y="3" width="416.0" height="124" rx="12" fill="rgba(15, 23, 42, 0.90)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1.2"/>
+    <g transform="translate(446.0, 20) scale(0.8)" color="#94A3B8"><path d="M5 3.5H15.5V14.5H6.5C5.7 14.5 5 15.2 5 16C5 16.8 5.7 17.5 6.5 17.5H15.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 16V3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="468.0" y="32" fill="#94A3B8" font-size="11.5" font-weight="500" class="font-sans">astral-sh / </text><text x="527.3" y="32" fill="#38BDF8" font-size="12.5" font-weight="700" class="font-sans">uv</text>
+    <g transform="translate(762.0, 18.0)"><rect x="0" y="0" width="72" height="18" rx="9.0" fill="rgba(30, 41, 59, 0.85)" stroke="#94A3B8" stroke-width="1"/><text x="36.0" y="12.2" fill="#94A3B8" font-size="9" font-weight="600" text-anchor="middle" class="font-sans">APACHE-2.0</text></g>
+    <text x="448.0" y="59" fill="#94A3B8" font-size="11" class="font-sans">An extremely fast Python package and project manager, written in Rust.</text>
+    <line x1="448.0" y1="91" x2="832.0" y2="91" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1" stroke-dasharray="3 4" opacity="0.45"/><circle cx="452.0" cy="105" r="4" fill="#DEA584"/><text x="461.0" y="109" fill="#F8FAFC" font-size="10.5" font-weight="500" class="font-sans">Rust</text><g transform="translate(498.4, 99) scale(0.62)" color="#94A3B8"><path d="M10 2.8L12.2 7.3L17.1 8L13.6 11.4L14.4 16.3L10 14L5.6 16.3L6.4 11.4L2.9 8L7.8 7.3L10 2.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="513.4" y="109" fill="#94A3B8" font-size="10.5" font-weight="500" class="font-mono">45k</text><g transform="translate(547.8, 99) scale(0.62)" color="#94A3B8"><circle cx="6" cy="4.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="4.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="15.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 6.3V8C6 9.1 6.9 10 8 10H12C13.1 10 14 9.1 14 8V6.3M10 10V13.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="562.8" y="109" fill="#94A3B8" font-size="10.5" font-weight="500" class="font-mono">1.2k</text>
+  </g>
+</svg>

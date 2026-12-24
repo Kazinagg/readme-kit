@@ -579,3 +579,18 @@
  - Составить полный структурированный список всех 16 типов блоков с их параметрами (`DOCS_BLOCKS_REGISTRY.md`).
  - Сгенерировать полную галерею образцов всех 16 типов блоков (18 ассетов) во всех 5 темах (90 SVG) строго через движок генератора (`scripts/render_all_themes_gallery.py` -> `assets/gallery/index.html`) для детальной визуальной приемки пользователем.
 
+---
+
+### Эпик 6: Tier-1 блоки для стиля Modern (v7.0)
+
+- [x] **Общие Modern-хелперы (`base.py`) и линейные иконки (`icons.py`)**: `render_modern_chassis`, `render_modern_pill`, `render_modern_block_header`, `warn_style_fallback`, +17 иконок (`zap`, `shield`, `layers`, `code`, `file`, `folder`, `check`, `rocket`, `globe`, `lock`, `plug`, `gauge`, `sparkles`, `box`, `repo`, `star`, `fork`).
+- [x] **`filetree` (`generator/components/filetree.py`)**: дерево проекта с парсером отступов/ASCII (`├──`/`└──`), комментариями, подсветкой строк, `max_rows`, и защищённым автосканом локальной директории (запрет path traversal).
+- [x] **`features` / `bento` (`generator/components/features.py`)**: сетка карточек 1–4 колонки с `span="2"`, иконками, бейджами и автопереносом описаний.
+- [x] **`flow` / `architecture` (`generator/components/flow.py`)**: схемы `pipeline` (стрелки, подписи рёбер, Z-перенос >5 узлов, опциональная анимация) и `layers`.
+- [x] **`benchmark` & `comparison` (`generator/components/charts.py`)**: горизонтальный бар-чарт с авто-бейджем ускорения и матрица сравнения с подсвеченной колонкой (`*`).
+- [x] **`repocard` (`generator/components/repocard.py`)**: карточки репозиториев с цветами языков, звёздами, форками, `auto_fetch` (офлайн-фолбэк) и режимом `clickable="true"`.
+- [x] **Интеграция**: компилятор, CLI, MCP-сервер, HUD Studio (рендер API + каталог), тесты (`tests/test_v7_modern_tier1.py`), синхронизация skill-копии, документация, шаблоны и галерея `assets/gallery/tier1-modern.html`.
+- [x] **Порт на Pixel (`cyberpunk`, `tactical`, `minimal`) и Sketch (`rough-doodle`)**: все 6 блоков Tier 1 реализованы с нативной геометрией для всех 5 канонических тем (общие Pixel/Sketch-хелперы в `base.py`), обновлена полная галерея `assets/gallery/` (22 блока × 5 тем).
+- [x] **Фикс SVG `<circle y=` → `cy=`**: исправлены индикаторы статуса в `timeline.py` и `social.py` + добавлен регрессионный тест.
+- [ ] **Следующий шаг**: отдельные формы-инспекторы для Tier-1 блоков в HUD Studio и стиль Corporate/Academic (v7.x).
+

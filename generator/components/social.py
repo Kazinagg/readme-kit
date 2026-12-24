@@ -1607,7 +1607,7 @@ def generate_profile_card(style=None, primary=None, accent=None,
     <rect x="0" y="0" width="{badge_w}" height="24" fill="{panel}" stroke="{acc}" stroke-width="1"/>
     <text x="{badge_w // 2}" y="16" fill="{acc}" font-size="10.5" font-weight="bold" text-anchor="middle" class="font-mono">{badge_disp}</text>
     <rect x="{badge_w + pills_gap}" y="0" width="{status_w}" height="24" fill="{panel}" stroke="{success}" stroke-width="1"/>
-    <circle cx="{badge_w + pills_gap + 12}" y="12" r="3" fill="{success}"/>
+    <circle cx="{badge_w + pills_gap + 12}" cy="12" r="3" fill="{success}"/>
     <text x="{badge_w + pills_gap + 12 + (status_w - 12) // 2}" y="16" fill="{success}" font-size="10" font-weight="bold" text-anchor="middle" class="font-mono">{status_disp}</text>
   </g>
 

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 190" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      :root {
+        --bg-glass: rgba(20, 14, 6, 0.88);
+        --bg-panel: rgba(30, 22, 10, 0.82);
+        --border-chassis: rgba(50, 36, 16, 0.85);
+        --primary: #F59E0B;
+        --accent: #EA580C;
+        --tertiary: #EF4444;
+        --title-front: #F59E0B;
+        --title-mid: #92400E;
+        --title-dark: #451A03;
+        --text-main: #FFFBEB;
+        --text-dim: #D97706;
+        --status: #10B981;
+        --warning: #F59E0B;
+        --grid-op: 0.08;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-glass: rgba(20, 14, 6, 0.88);
+          --bg-panel: rgba(30, 22, 10, 0.82);
+          --border-chassis: rgba(50, 36, 16, 0.85);
+          --primary: #F59E0B;
+          --accent: #EA580C;
+          --tertiary: #EF4444;
+          --title-front: #F59E0B;
+          --title-mid: #92400E;
+          --title-dark: #451A03;
+          --text-main: #FFFBEB;
+          --text-dim: #D97706;
+          --status: #10B981;
+          --warning: #F59E0B;
+          --grid-op: 0.08;
+        }
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg-glass: #FFFBEB;
+          --bg-panel: #FEF3C7;
+          --border-chassis: #FDE68A;
+          --primary: #B45309;
+          --accent: #C2410C;
+          --tertiary: #B91C1C;
+          --title-front: #B45309;
+          --title-mid: #78350F;
+          --title-dark: #451A03;
+          --text-main: #1F2937;
+          --text-dim: #6B7280;
+          --status: #15803D;
+          --warning: #B45309;
+          --grid-op: 0.10;
+        }
+      }
+      @media (hover: hover) {
+        .btn-hover:hover, a:hover polygon, a:hover rect {
+          filter: drop-shadow(0 0 6px var(--primary, #F59E0B));
+          cursor: pointer;
+          transition: filter 0.2s ease;
+        }
+      }
+
+
+    .font-px-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+
+    </style>
+  </defs>
+  <polygon points="1,2 849,2 849,178 839,188 11,188 1,178" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1.5"/>
+  <polygon points="1,2 15,2 1,16" fill="var(--primary)"/>
+  <polygon points="849,2 835,2 849,16" fill="var(--accent)"/>
+  <line x1="15" y1="187" x2="835" y2="187" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="6 3"/>
+  <text x="18" y="28" fill="var(--title-front)" font-size="12" font-weight="700" letter-spacing="0.5px" class="font-px-mono">▶ PROJECT STRUCTURE</text><text x="168.8" y="28" fill="var(--text-dim)" font-size="11" class="font-px-mono"> // readme-kit/</text><rect x="717" y="15" width="115" height="18" fill="var(--bg-glass)" stroke="var(--accent)" stroke-width="1"/><text x="774.5" y="27" fill="var(--accent)" font-size="10" font-weight="700" text-anchor="middle" class="font-px-mono">3 DIRS · 2 FILES</text>
+  <line x1="16" y1="46" x2="834" y2="46" stroke="var(--border-chassis)" stroke-width="1" stroke-dasharray="4 3"/>
+  <rect x="14" y="103" width="822" height="20" fill="var(--bg-glass)" stroke="var(--primary)" stroke-width="1" stroke-opacity="0.5"/><rect x="14" y="103" width="3" height="20" fill="var(--primary)"/>
+  <line x1="33" y1="77" x2="33" y2="113.0" stroke="var(--border-chassis)" stroke-width="1"/>
+  <g transform="translate(27, 62.0) scale(0.7)" color="var(--primary)"><path d="M2.5 5.5C2.5 4.7 3.2 4 4 4H7.8L9.6 6H16C16.8 6 17.5 6.7 17.5 7.5V15C17.5 15.8 16.8 16.5 16 16.5H4C3.2 16.5 2.5 15.8 2.5 15V5.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="46" y="73.0" fill="var(--title-front)" font-size="11.5" font-weight="700" class="font-px-mono">generator/</text><line x1="124.1" y1="69.0" x2="270" y2="69.0" stroke="var(--border-chassis)" stroke-width="1" stroke-dasharray="1 4" opacity="0.7"/><text x="280" y="73.0" fill="var(--text-dim)" font-size="11" class="font-px-mono"># Core SVG engine</text><g transform="translate(45, 84.0) scale(0.7)" color="var(--primary)"><path d="M2.5 5.5C2.5 4.7 3.2 4 4 4H7.8L9.6 6H16C16.8 6 17.5 6.7 17.5 7.5V15C17.5 15.8 16.8 16.5 16 16.5H4C3.2 16.5 2.5 15.8 2.5 15V5.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="64" y="95.0" fill="var(--title-front)" font-size="11.5" font-weight="700" class="font-px-mono">components/</text><line x1="149.2" y1="91.0" x2="270" y2="91.0" stroke="var(--border-chassis)" stroke-width="1" stroke-dasharray="1 4" opacity="0.7"/><text x="280" y="95.0" fill="var(--text-dim)" font-size="11" class="font-px-mono"># Block renderers</text><g transform="translate(45, 106.0) scale(0.7)" color="var(--accent)"><path d="M5 2.5H11.5L15.5 6.5V17.5H5V2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 2.5V6.5H15.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="64" y="117.0" fill="var(--title-front)" font-size="11.5" font-weight="700" class="font-px-mono">compiler.py</text><line x1="149.2" y1="113.0" x2="270" y2="113.0" stroke="var(--border-chassis)" stroke-width="1" stroke-dasharray="1 4" opacity="0.7"/><text x="280" y="117.0" fill="var(--text-dim)" font-size="11" class="font-px-mono"># Directive compiler</text><g transform="translate(27, 128.0) scale(0.7)" color="var(--primary)"><path d="M2.5 5.5C2.5 4.7 3.2 4 4 4H7.8L9.6 6H16C16.8 6 17.5 6.7 17.5 7.5V15C17.5 15.8 16.8 16.5 16 16.5H4C3.2 16.5 2.5 15.8 2.5 15V5.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="46" y="139.0" fill="var(--title-front)" font-size="11.5" font-weight="700" class="font-px-mono">tests/</text><line x1="96.1" y1="135.0" x2="270" y2="135.0" stroke="var(--border-chassis)" stroke-width="1" stroke-dasharray="1 4" opacity="0.7"/><text x="280" y="139.0" fill="var(--text-dim)" font-size="11" class="font-px-mono"># Automated suites</text><g transform="translate(27, 150.0) scale(0.7)" color="var(--text-dim)"><path d="M5 2.5H11.5L15.5 6.5V17.5H5V2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 2.5V6.5H15.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="46" y="161.0" fill="var(--text-main)" font-size="11.5" font-weight="400" class="font-px-mono">README.md</text>
+</svg>

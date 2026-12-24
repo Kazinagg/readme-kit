@@ -91,6 +91,35 @@ ICONS_20x20 = {
     )
 }
 
+# Modern line icons (stroke-based, viewBox 0 0 20 20, currentColor).
+_LS = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"'
+ICONS_20x20.update({
+    "zap": f'<path d="M11 2L4 11.5H9.5L8.5 18L16 8.5H10.5L11 2Z" {_LS}/>',
+    "shield": f'<path d="M10 2.5L16 5V9.5C16 13.3 13.4 16.3 10 17.5C6.6 16.3 4 13.3 4 9.5V5L10 2.5Z" {_LS}/>'
+              f'<path d="M7.3 10L9.2 11.9L12.8 8.2" {_LS}/>',
+    "layers": f'<path d="M10 3L17.5 7L10 11L2.5 7L10 3Z" {_LS}/>'
+              f'<path d="M2.5 10.5L10 14.5L17.5 10.5" {_LS}/>'
+              f'<path d="M2.5 13.8L10 17.8L17.5 13.8" {_LS} opacity="0.6"/>',
+    "code": f'<path d="M7 6L3 10L7 14" {_LS}/><path d="M13 6L17 10L13 14" {_LS}/><path d="M11.2 4L8.8 16" {_LS}/>',
+    "file": f'<path d="M5 2.5H11.5L15.5 6.5V17.5H5V2.5Z" {_LS}/><path d="M11.5 2.5V6.5H15.5" {_LS}/>',
+    "folder": f'<path d="M2.5 5.5C2.5 4.7 3.2 4 4 4H7.8L9.6 6H16C16.8 6 17.5 6.7 17.5 7.5V15C17.5 15.8 16.8 16.5 16 16.5H4C3.2 16.5 2.5 15.8 2.5 15V5.5Z" {_LS}/>',
+    "check": f'<circle cx="10" cy="10" r="7.5" {_LS}/><path d="M6.8 10.2L9 12.4L13.4 7.8" {_LS}/>',
+    "rocket": f'<path d="M10 2.5C13 4.5 14.2 7.8 13.6 12H6.4C5.8 7.8 7 4.5 10 2.5Z" {_LS}/>'
+              f'<circle cx="10" cy="7.8" r="1.4" {_LS}/>'
+              f'<path d="M6.4 12L4 14.5L6.8 15M13.6 12L16 14.5L13.2 15M8.6 14.5L10 17.5L11.4 14.5" {_LS}/>',
+    "globe": f'<circle cx="10" cy="10" r="7.5" {_LS}/><path d="M2.5 10H17.5" {_LS}/>'
+             f'<path d="M10 2.5C12.2 4.8 12.2 15.2 10 17.5C7.8 15.2 7.8 4.8 10 2.5Z" {_LS}/>',
+    "lock": f'<rect x="4" y="9" width="12" height="8.5" rx="2" {_LS}/><path d="M6.8 9V6.5C6.8 4.7 8.2 3.2 10 3.2C11.8 3.2 13.2 4.7 13.2 6.5V9" {_LS}/>',
+    "plug": f'<path d="M7 2.5V6M13 2.5V6" {_LS}/><path d="M5 6H15V9C15 11.8 12.8 14 10 14C7.2 14 5 11.8 5 9V6Z" {_LS}/><path d="M10 14V17.5" {_LS}/>',
+    "gauge": f'<path d="M3.5 14.5C2.6 10.2 5.8 4.5 10 4.5C14.2 4.5 17.4 10.2 16.5 14.5" {_LS}/><path d="M10 12L13.2 8" {_LS}/><circle cx="10" cy="12" r="1.3" fill="currentColor"/>',
+    "sparkles": f'<path d="M9 3L10.4 7.6L15 9L10.4 10.4L9 15L7.6 10.4L3 9L7.6 7.6L9 3Z" {_LS}/><path d="M15 13L15.6 14.4L17 15L15.6 15.6L15 17L14.4 15.6L13 15L14.4 14.4L15 13Z" {_LS}/>',
+    "box": f'<path d="M10 2.5L16.5 6V14L10 17.5L3.5 14V6L10 2.5Z" {_LS}/><path d="M3.5 6L10 9.5L16.5 6M10 9.5V17.5" {_LS}/>',
+    "repo": f'<path d="M5 3.5H15.5V14.5H6.5C5.7 14.5 5 15.2 5 16C5 16.8 5.7 17.5 6.5 17.5H15.5" {_LS}/><path d="M5 16V3.5" {_LS}/>',
+    "star": f'<path d="M10 2.8L12.2 7.3L17.1 8L13.6 11.4L14.4 16.3L10 14L5.6 16.3L6.4 11.4L2.9 8L7.8 7.3L10 2.8Z" {_LS}/>',
+    "fork": f'<circle cx="6" cy="4.5" r="1.8" {_LS}/><circle cx="14" cy="4.5" r="1.8" {_LS}/><circle cx="10" cy="15.5" r="1.8" {_LS}/>'
+            f'<path d="M6 6.3V8C6 9.1 6.9 10 8 10H12C13.1 10 14 9.1 14 8V6.3M10 10V13.7" {_LS}/>',
+})
+
 ALIASES = {
     "c++": "cpp",
     "c#": "generic",

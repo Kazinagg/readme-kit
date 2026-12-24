@@ -262,6 +262,53 @@ BLOCK_DEFINITIONS = [
             tags="PYTHON,SVG,STUDIO,GITHUB",
             width=850
         )
+    },
+    {
+        "id": "filetree",
+        "name": "Project File Tree",
+        "category": "Tier 1 Blocks",
+        "directive": '<!-- readme-kit:filetree path="." depth="2" title="PROJECT STRUCTURE" -->',
+        "generate": lambda s, t: engine.generate_filetree(
+            style=s, theme=t,
+            text="readme-kit/\n├── generator/        # Core SVG engine\n│   ├── components/   # Block renderers\n│   └── compiler.py   # Directive compiler *\n├── tests/            # Automated suites\n└── README.md",
+            title="PROJECT STRUCTURE",
+            width=850
+        )
+    },
+    {
+        "id": "features",
+        "name": "Feature Bento Grid",
+        "category": "Tier 1 Blocks",
+        "directive": '<!-- readme-kit:features columns="3" title="WHY READMEKIT" -->',
+        "generate": lambda s, t: engine.generate_features(style=s, theme=t, columns=3, title="WHY READMEKIT", width=850)
+    },
+    {
+        "id": "flow",
+        "name": "Architecture Flow",
+        "category": "Tier 1 Blocks",
+        "directive": '<!-- readme-kit:flow layout="pipeline" title="BUILD PIPELINE" -->',
+        "generate": lambda s, t: engine.generate_flow(style=s, theme=t, layout="pipeline", title="BUILD PIPELINE", width=850)
+    },
+    {
+        "id": "benchmark",
+        "name": "Benchmark Bar Chart",
+        "category": "Tier 1 Blocks",
+        "directive": '<!-- readme-kit:benchmark unit="s" lower_is_better="true" -->',
+        "generate": lambda s, t: engine.generate_benchmark(style=s, theme=t, unit="s", lower_is_better=True, width=850)
+    },
+    {
+        "id": "comparison",
+        "name": "Comparison Matrix",
+        "category": "Tier 1 Blocks",
+        "directive": '<!-- readme-kit:comparison columns="ReadmeKit*,shields.io,readme-stats,Manual" -->',
+        "generate": lambda s, t: engine.generate_comparison(style=s, theme=t, width=850)
+    },
+    {
+        "id": "repocard",
+        "name": "Repo Showcase Cards",
+        "category": "Tier 1 Blocks",
+        "directive": '<!-- readme-kit:repocard columns="2" -->',
+        "generate": lambda s, t: engine.generate_repocard(style=s, theme=t, columns=2, width=850)
     }
 ]
 
@@ -271,7 +318,7 @@ def render_all_gallery():
     gallery_dir = os.path.join(base_dir, "assets", "gallery")
     os.makedirs(gallery_dir, exist_ok=True)
 
-    print(f"[*] Rendering all 16 blocks across {len(CANONICAL_THEMES)} canonical themes...")
+    print(f"[*] Rendering all {len(BLOCK_DEFINITIONS)} blocks across {len(CANONICAL_THEMES)} canonical themes...")
     rendered_items = []
 
     for theme_info in CANONICAL_THEMES:

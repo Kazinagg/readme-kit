@@ -105,7 +105,7 @@ def _generate_modern_timeline(style_name, theme_name, c, css_vars, items=None, m
 
     <!-- Status Pill -->
     <rect x="{card_x+card_w-stat_pill_w-12}" y="{card_y+9}" width="{stat_pill_w}" height="18" rx="9" fill="{c['bg']}" stroke="{stat_col}" stroke-width="0.8"/>
-    <circle cx="{card_x+card_w-stat_pill_w-2}" y="{card_y+18}" r="2.5" fill="{stat_col}"/>
+    <circle cx="{card_x+card_w-stat_pill_w-2}" cy="{card_y+18}" r="2.5" fill="{stat_col}"/>
     <text x="{card_x+card_w-stat_pill_w+6}" y="{card_y+22}" fill="{stat_col}" font-size="10" font-weight="700" class="font-sans">{stat_lbl}</text>
 
     <!-- Description -->

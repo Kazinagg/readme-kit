@@ -16,18 +16,20 @@ def extract_template_blocks(template_content: str) -> List[Dict[str, Any]]:
     attributes, and inner body contents.
     """
     block_pattern = re.compile(
-        r'(<!--\s*(?:pixel-kit|readme-kit):(window|terminal|quote|metrics|timeline)\b(.*?)-->([\s\S]*?)<!--\s*/(?:pixel-kit|readme-kit):\2\s*-->)',
+        r'(<!--\s*(?:pixel-kit|readme-kit):(window|terminal|quote|metrics|timeline|filetree|features|bento|flow|architecture|benchmark|comparison|repocard)\b(.*?)-->((?:(?!<!--\s*/?(?:pixel-kit|readme-kit):\2\b)[\s\S])*?)<!--\s*/(?:pixel-kit|readme-kit):\2\s*-->)',
         re.IGNORECASE
     )
     single_pattern = re.compile(
-        r'(<!--\s*(?:pixel-kit|readme-kit):(header|footer|callout|frame|chip|divider|splitter|progress|techstack|social|starchart|profile)\b(.*?)-->)',
+        r'(<!--\s*(?:pixel-kit|readme-kit):(header|footer|callout|frame|chip|divider|splitter|progress|techstack|social|starchart|profile|filetree|repocard)\b(.*?)-->)',
         re.IGNORECASE
     )
 
     blocks = []
+    container_spans = []
     for m in block_pattern.finditer(template_content):
         btype = m.group(2).lower()
         attrs = parse_directive_attrs(m.group(3))
+        container_spans.append((m.start(), m.end()))
         blocks.append({
             "id": 0,
             "type": btype,
@@ -39,6 +41,8 @@ def extract_template_blocks(template_content: str) -> List[Dict[str, Any]]:
             "raw": m.group(1)
         })
     for m in single_pattern.finditer(template_content):
+        if any(s <= m.start() < e for s, e in container_spans):
+            continue
         btype = m.group(2).lower()
         attrs = parse_directive_attrs(m.group(3))
         blocks.append({

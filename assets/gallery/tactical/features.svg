@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 179" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      :root {
+        --bg-glass: rgba(20, 14, 6, 0.88);
+        --bg-panel: rgba(30, 22, 10, 0.82);
+        --border-chassis: rgba(50, 36, 16, 0.85);
+        --primary: #F59E0B;
+        --accent: #EA580C;
+        --tertiary: #EF4444;
+        --title-front: #F59E0B;
+        --title-mid: #92400E;
+        --title-dark: #451A03;
+        --text-main: #FFFBEB;
+        --text-dim: #D97706;
+        --status: #10B981;
+        --warning: #F59E0B;
+        --grid-op: 0.08;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-glass: rgba(20, 14, 6, 0.88);
+          --bg-panel: rgba(30, 22, 10, 0.82);
+          --border-chassis: rgba(50, 36, 16, 0.85);
+          --primary: #F59E0B;
+          --accent: #EA580C;
+          --tertiary: #EF4444;
+          --title-front: #F59E0B;
+          --title-mid: #92400E;
+          --title-dark: #451A03;
+          --text-main: #FFFBEB;
+          --text-dim: #D97706;
+          --status: #10B981;
+          --warning: #F59E0B;
+          --grid-op: 0.08;
+        }
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg-glass: #FFFBEB;
+          --bg-panel: #FEF3C7;
+          --border-chassis: #FDE68A;
+          --primary: #B45309;
+          --accent: #C2410C;
+          --tertiary: #B91C1C;
+          --title-front: #B45309;
+          --title-mid: #78350F;
+          --title-dark: #451A03;
+          --text-main: #1F2937;
+          --text-dim: #6B7280;
+          --status: #15803D;
+          --warning: #B45309;
+          --grid-op: 0.10;
+        }
+      }
+      @media (hover: hover) {
+        .btn-hover:hover, a:hover polygon, a:hover rect {
+          filter: drop-shadow(0 0 6px var(--primary, #F59E0B));
+          cursor: pointer;
+          transition: filter 0.2s ease;
+        }
+      }
+
+
+    .font-px-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+
+    </style>
+  </defs>
+  <text x="4" y="22" fill="var(--title-front)" font-size="12" font-weight="700" letter-spacing="0.5px" class="font-px-mono">▶ WHY READMEKIT</text><text x="125.5" y="22" fill="var(--text-dim)" font-size="11" class="font-px-mono"> // 3 CAPABILITIES</text>
+  <g id="px-feature-0">
+    <polygon points="9.0,38 276.0,38 276.0,168 269.0,175 2.0,175 2.0,45" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1.2"/><polygon points="265.0,41 273.0,41 273.0,49" fill="var(--accent)"/><line x1="12.0" y1="174" x2="266.0" y2="174" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <rect x="16.0" y="52" width="30" height="30" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="1"/><g transform="translate(21.0, 57)" color="var(--primary)"><path d="M11 2L4 11.5H9.5L8.5 18L16 8.5H10.5L11 2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <rect x="218.0" y="52" width="46" height="17" fill="var(--bg-glass)" stroke="var(--primary)" stroke-width="1"/><text x="241.0" y="64" fill="var(--primary)" font-size="9.5" font-weight="700" text-anchor="middle" class="font-px-mono">FAST</text>
+    <text x="16.0" y="102" fill="var(--title-front)" font-size="12" font-weight="700" class="font-px-mono">INCREMENTAL BUILDS</text>
+    <text x="16.0" y="122" fill="var(--text-dim)" font-size="10.5" class="font-px-mono">SHA-256 asset cache skips unchanged</text><text x="16.0" y="137" fill="var(--text-dim)" font-size="10.5" class="font-px-mono">SVGs for 10-40 ms rebuilds.</text>
+  </g>
+  <g id="px-feature-1">
+    <polygon points="295.0,38 562.0,38 562.0,168 555.0,175 288.0,175 288.0,45" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1.2"/><polygon points="551.0,41 559.0,41 559.0,49" fill="var(--accent)"/><line x1="298.0" y1="174" x2="552.0" y2="174" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <rect x="302.0" y="52" width="30" height="30" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="1"/><g transform="translate(307.0, 57)" color="var(--primary)"><path d="M10 2.5L16 5V9.5C16 13.3 13.4 16.3 10 17.5C6.6 16.3 4 13.3 4 9.5V5L10 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.3 10L9.2 11.9L12.8 8.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    
+    <text x="302.0" y="102" fill="var(--title-front)" font-size="12" font-weight="700" class="font-px-mono">ZERO DEPENDENCIES</text>
+    <text x="302.0" y="122" fill="var(--text-dim)" font-size="10.5" class="font-px-mono">Pure Python stdlib runtime with</text><text x="302.0" y="137" fill="var(--text-dim)" font-size="10.5" class="font-px-mono">strict XML validation on every</text><text x="302.0" y="152" fill="var(--text-dim)" font-size="10.5" class="font-px-mono">output.</text>
+  </g>
+  <g id="px-feature-2">
+    <polygon points="581.0,38 848.0,38 848.0,168 841.0,175 574.0,175 574.0,45" fill="var(--bg-panel)" stroke="var(--primary)" stroke-width="1.5"/><polygon points="837.0,41 845.0,41 845.0,49" fill="var(--primary)"/><line x1="584.0" y1="174" x2="838.0" y2="174" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <rect x="588.0" y="52" width="30" height="30" fill="var(--bg-glass)" stroke="var(--primary)" stroke-width="1"/><g transform="translate(593.0, 57)" color="var(--primary)"><path d="M10 3L17.5 7L10 11L2.5 7L10 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 10.5L10 14.5L17.5 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 13.8L10 17.8L17.5 13.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/></g>
+    
+    <text x="588.0" y="102" fill="var(--title-front)" font-size="12" font-weight="700" class="font-px-mono">ADAPTIVE THEMING</text>
+    <text x="588.0" y="122" fill="var(--text-dim)" font-size="10.5" class="font-px-mono">Automatic dark/light CSS variables</text><text x="588.0" y="137" fill="var(--text-dim)" font-size="10.5" class="font-px-mono">tuned for native GitHub rendering.</text>
+  </g>
+</svg>

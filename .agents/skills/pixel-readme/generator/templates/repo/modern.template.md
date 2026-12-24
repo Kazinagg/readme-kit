@@ -39,6 +39,43 @@
 
 <br/>
 
+## ✨ Ключевые возможности (Highlights)
+
+<!-- readme-kit:features style="modern" theme="slate-dark" columns="3" title="WHY {PROJECT_TITLE}" out="assets/generated/features-repo-mod.svg" -->
+- icon="zap" title="High Performance" desc="Fast deterministic builds with incremental caching." badge="FAST"
+- icon="shield" title="Zero Dependencies" desc="Minimal runtime surface with strict validation." highlight="true"
+- icon="layers" title="Clean Architecture" desc="Composable modules designed to scale."
+<!-- /readme-kit:features -->
+
+<br/>
+
+## 🔀 Архитектура и пайплайн (Pipeline)
+
+<!-- readme-kit:flow style="modern" theme="slate-dark" layout="pipeline" title="SYSTEM FLOW" out="assets/generated/flow-repo-mod.svg" -->
+- label="Input" sub="config / source" icon="file"
+- label="Core" sub="parse & validate" icon="code" edge="transform"
+- label="Engine" sub="process" icon="layers" highlight="true" edge="emit"
+- label="Output" sub="artifacts" icon="check"
+<!-- /readme-kit:flow -->
+
+<br/>
+
+## 📂 Структура проекта (Project Structure)
+
+<!-- readme-kit:filetree style="modern" theme="slate-dark" path="." depth="2" title="REPOSITORY LAYOUT" out="assets/generated/filetree-repo-mod.svg" -->
+
+<br/>
+
+## ⚡ Бенчмарки (Performance)
+
+<!-- readme-kit:benchmark style="modern" theme="slate-dark" title="EXECUTION TIME" unit="s" lower_is_better="true" caption="Cold run" out="assets/generated/benchmark-repo-mod.svg" -->
+- label="{PROJECT_TITLE}" value="0.06" highlight="true"
+- label="Alternative A" value="0.85"
+- label="Alternative B" value="2.10"
+<!-- /readme-kit:benchmark -->
+
+<br/>
+
 ## ⚡ О проекте (Architecture & Design)
 
 <!-- pixel-kit:window style="modern" theme="slate-dark" title="АРХИТЕКТУРНЫЙ МАНИФЕСТ" out_top="assets/generated/frame-mod-top.svg" out_bottom="assets/generated/frame-mod-bot.svg" -->

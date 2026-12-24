@@ -105,7 +105,7 @@
     <rect x="0" y="0" width="71" height="24" fill="var(--bg-panel)" stroke="var(--accent)" stroke-width="1"/>
     <text x="35" y="16" fill="var(--accent)" font-size="10.5" font-weight="bold" text-anchor="middle" class="font-mono">CORE_DEV</text>
     <rect x="79" y="0" width="90" height="24" fill="var(--bg-panel)" stroke="var(--status)" stroke-width="1"/>
-    <circle cx="91" y="12" r="3" fill="var(--status)"/>
+    <circle cx="91" cy="12" r="3" fill="var(--status)"/>
     <text x="130" y="16" fill="var(--status)" font-size="10" font-weight="bold" text-anchor="middle" class="font-mono">ONLINE</text>
   </g>
 

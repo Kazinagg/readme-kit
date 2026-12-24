@@ -428,6 +428,83 @@ python -m generator.cli compile --input README.template.md --output README.md
 ### 18.7 Modern Closing Footer (Slate Dark)
 <!-- pixel-kit:footer style="modern" theme="slate-dark" status="SYSTEM HEALTH // ALL SERVICES NOMINAL" nav="▲ RETURN TO TOP" out="assets/generated/footer-modern-demo.svg" -->
 
+---
+
+## 19. Блоки Tier 1 — Modern (v7.0)
+
+Шесть новых блоков, закрывающих самые частые элементы реальных GitHub README: дерево проекта, сетка фич (bento), схемы архитектуры, бенчмарки, матрицы сравнения и карточки репозиториев.
+
+### 19.1 Feature Bento Grid (`features`)
+<!-- readme-kit:features style="modern" theme="slate-dark" columns="3" title="WHY READMEKIT" subtitle="TIER 1 · BENTO GRID" out="assets/generated/features-modern-demo.svg" -->
+- icon="zap" title="Incremental Builds" desc="SHA-256 cache skips unchanged SVGs for 10–40 ms rebuilds." badge="FAST"
+- icon="shield" title="Zero Dependencies" desc="Pure Python stdlib runtime with strict XML validation." highlight="true"
+- icon="layers" title="3 Styles × 5 Themes" desc="Pixel, Modern, and Sketch with orthogonal presets."
+- icon="globe" title="GitHub Native Dark & Light" desc="Single adaptive SVG via CSS variables — works offline and in CI." span="2" badge="AUTO"
+- icon="rocket" title="CLI, Studio & MCP" desc="Ship from terminal, browser HUD, or AI agents."
+<!-- /readme-kit:features -->
+
+<br/>
+
+### 19.2 Project Directory Tree (`filetree`)
+<!-- readme-kit:filetree style="modern" theme="slate-dark" title="PROJECT STRUCTURE" out="assets/generated/filetree-modern-demo.svg" -->
+readme-kit/
+├── generator/              # Core SVG engine
+│   ├── components/         # Block renderers (22 types)
+│   │   ├── filetree.py     # Directory tree block *
+│   │   ├── features.py     # Bento feature cards
+│   │   └── flow.py         # Pipeline & layers diagram
+│   └── compiler.py         # Directive compiler
+├── tests/                  # Automated test suites
+└── README.md               # Compiled output
+<!-- /readme-kit:filetree -->
+
+<br/>
+
+### 19.3 Architecture & Flow (`flow` — pipeline & layers)
+<!-- readme-kit:flow style="modern" theme="slate-dark" layout="pipeline" title="BUILD PIPELINE" out="assets/generated/flow-pipeline-modern-demo.svg" -->
+- label="Template" sub="README.template.md" icon="file"
+- label="Compiler" sub="directives → kwargs" icon="code" edge="parse"
+- label="SVG Engine" sub="style × theme" icon="layers" highlight="true" edge="render"
+- label="README.md" sub="assets/generated" icon="check" edge="emit"
+<!-- /readme-kit:flow -->
+
+<br/>
+
+<!-- readme-kit:flow style="modern" theme="slate-dark" layout="layers" title="SYSTEM ARCHITECTURE" out="assets/generated/flow-layers-modern-demo.svg" -->
+- layer="INTERFACES" items="HUD Studio, CLI, MCP Server, GitHub Action"
+- layer="CORE ENGINE" items="Compiler, Theme Registry, Cache, Layout" highlight="true"
+- layer="OUTPUT" items="Adaptive SVGs, Compiled README.md"
+<!-- /readme-kit:flow -->
+
+<br/>
+
+### 19.4 Benchmark Bar Chart (`benchmark`)
+<!-- readme-kit:benchmark style="modern" theme="slate-dark" title="INSTALL TIME (COLD CACHE)" unit="s" lower_is_better="true" caption="Trio deps, M2" out="assets/generated/benchmark-modern-demo.svg" -->
+- label="uv" value="0.06" highlight="true"
+- label="poetry" value="0.99"
+- label="pdm" value="1.90"
+- label="pip-sync" value="4.63"
+<!-- /readme-kit:benchmark -->
+
+<br/>
+
+### 19.5 Comparison Matrix (`comparison`)
+<!-- readme-kit:comparison style="modern" theme="slate-dark" title="HOW WE COMPARE" columns="ReadmeKit*,shields.io,readme-stats,Manual HTML" out="assets/generated/comparison-modern-demo.svg" -->
+- feature="Theme-aware SVG (dark / light)" values="yes,partial,yes,no"
+- feature="Zero external runtime service" values="yes,no,no,yes"
+- feature="Full-width layout blocks" values="yes,no,partial,yes"
+- feature="Deterministic CI builds" values="yes,no,no,yes"
+- feature="Cost" values="Free,Free,Free,Free"
+<!-- /readme-kit:comparison -->
+
+<br/>
+
+### 19.6 Repository Showcase Cards (`repocard`)
+<!-- readme-kit:repocard style="modern" theme="slate-dark" columns="2" out="assets/generated/repocard-modern-demo.svg" -->
+- repo="Kazinagg/readme-kit" desc="Modular SVG design system for GitHub repositories and developer profiles." lang="Python" stars="1.6k" forks="142" license="MIT"
+- repo="astral-sh/uv" desc="An extremely fast Python package and project manager, written in Rust." lang="Rust" stars="45k" forks="1.2k" license="Apache-2.0"
+<!-- /readme-kit:repocard -->
+
 <br/><br/>
 
 <!-- pixel-kit:footer style="cyberpunk" status="CATALOG_END // v6.0_ONLINE" nav="▲ НАВЕРХ" out="assets/generated/footer-bottom-nav.svg" -->

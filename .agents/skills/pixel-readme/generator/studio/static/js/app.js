@@ -1336,7 +1336,7 @@
       }
 
       // Container markdown body section
-      if (type === "window" || type === "terminal" || type === "quote") {
+      if (["window", "terminal", "quote", "filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard"].includes(type)) {
         sections.body.style.display = "flex";
       }
 
@@ -1548,12 +1548,22 @@
         if (badge) opening += ` badge="${badge}"`;
         if (username) opening += ` username="${username}"`;
         if (autoFetch) opening += ` auto_fetch="true"`;
+      } else if (["filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard"].includes(btype)) {
+        const skipKeys = new Set(["style", "theme", "preset", "mode", "primary", "accent", "tertiary", "out"]);
+        for (const [k, v] of Object.entries(origAttrs)) {
+          if (!skipKeys.has(k) && v !== undefined && v !== "") {
+            opening += ` ${k}="${v}"`;
+          }
+        }
       }
 
       if (origAttrs.out) opening += ` out="${origAttrs.out}"`;
       opening += ` -->`;
 
-      const isContainerType = (btype === "window" || btype === "terminal" || btype === "quote" || btype === "timeline" || (btype === "metrics" && innerBody));
+      const isContainerType = (
+        btype === "window" || btype === "terminal" || btype === "quote" || btype === "timeline" ||
+        ((btype === "metrics" || ["filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard"].includes(btype)) && innerBody)
+      );
       if (isContainerType) {
         return `${opening}\n${innerBody}\n<!-- /pixel-kit:${btype} -->`;
       }
@@ -1835,6 +1845,13 @@
         params.set("status", document.getElementById("inp-profile-status").value.trim() || "AVAILABLE FOR HIRE");
         params.set("location", document.getElementById("inp-profile-location").value.trim() || "REMOTE // UTC+3");
         params.set("badge", document.getElementById("inp-profile-badge").value.trim() || "LEVEL_99");
+      } else if (["filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard"].includes(btype)) {
+        const bodyEl = document.getElementById("txt-body");
+        if (bodyEl && bodyEl.value.trim()) params.set("body", bodyEl.value);
+        const origAttrs = (currentEditingBlockOriginal && currentEditingBlockOriginal.attrs) ? currentEditingBlockOriginal.attrs : {};
+        for (const [k, v] of Object.entries(origAttrs)) {
+          if (!params.has(k) && v !== undefined && v !== "") params.set(k, v);
+        }
       }
 
       try {
@@ -2222,6 +2239,54 @@
         catName: "Profiles & Social",
         desc: "1280x640 OpenGraph social media preview banner with repo branding.",
         snippet: '<!-- readme-kit:social title="READMEKIT" subtitle="Universal Customization System for GitHub" repo="Kazinagg/readme-kit" tags="PYTHON,SVG,CYBERPUNK" -->'
+      },
+      {
+        id: "filetree",
+        name: "Project File Tree",
+        category: "containers",
+        catName: "Containers",
+        desc: "Modern directory tree with icons, aligned comments, highlight rows, or local auto-scan.",
+        snippet: '<!-- readme-kit:filetree style="modern" title="PROJECT STRUCTURE" -->\nreadme-kit/\n├── generator/        # Core SVG engine\n│   ├── components/   # Block renderers\n│   └── compiler.py   # Directive compiler *\n├── tests/            # Automated suites\n└── README.md\n<!-- /readme-kit:filetree -->'
+      },
+      {
+        id: "features",
+        name: "Feature Bento Grid",
+        category: "metrics",
+        catName: "Metrics & Status",
+        desc: "Modern 1–4 column bento cards with icons, badges, and span='2' wide cards.",
+        snippet: '<!-- readme-kit:features style="modern" columns="3" title="WHY READMEKIT" -->\n- icon="zap" title="Incremental Builds" desc="SHA-256 cache, 10–40 ms rebuilds" badge="FAST"\n- icon="shield" title="Zero Dependencies" desc="Pure Python stdlib runtime"\n- icon="layers" title="3 Styles × 5 Themes" desc="Pixel, Modern, and Sketch" highlight="true"\n<!-- /readme-kit:features -->'
+      },
+      {
+        id: "flow",
+        name: "Architecture / Flow",
+        category: "metrics",
+        catName: "Metrics & Status",
+        desc: "Modern pipeline or layered architecture diagram with animated connectors.",
+        snippet: '<!-- readme-kit:flow style="modern" layout="pipeline" title="BUILD PIPELINE" -->\n- label="Template" sub="README.template.md" icon="file"\n- label="Compiler" sub="directives → kwargs" icon="code" edge="parse"\n- label="SVG Engine" sub="style × theme" icon="layers" highlight="true"\n- label="README.md" sub="assets/generated" icon="check"\n<!-- /readme-kit:flow -->'
+      },
+      {
+        id: "benchmark",
+        name: "Benchmark Bar Chart",
+        category: "metrics",
+        catName: "Metrics & Status",
+        desc: "Modern horizontal comparison bars with dashed grid and automatic speedup badge.",
+        snippet: '<!-- readme-kit:benchmark style="modern" title="BUILD TIME (COLD)" unit="s" lower_is_better="true" -->\n- label="ReadmeKit" value="0.06" highlight="true"\n- label="Manual SVG" value="0.99"\n- label="Headless" value="1.90"\n- label="CI Full" value="4.63"\n<!-- /readme-kit:benchmark -->'
+      },
+      {
+        id: "comparison",
+        name: "Comparison Matrix",
+        category: "metrics",
+        catName: "Metrics & Status",
+        desc: "Modern feature comparison table with highlighted column and status icons.",
+        snippet: '<!-- readme-kit:comparison style="modern" title="HOW WE COMPARE" columns="ReadmeKit*,shields.io,readme-stats,Manual" -->\n- feature="Theme-aware SVG" values="yes,partial,yes,no"\n- feature="Zero external service" values="yes,no,no,yes"\n- feature="Cost" values="Free,Free,Free,Free"\n<!-- /readme-kit:comparison -->'
+      },
+      {
+        id: "repocard",
+        name: "Repo Showcase Cards",
+        category: "social",
+        catName: "Profiles & Social",
+        desc: "Modern GitHub pinned repository cards with language dots, stars, forks, and optional auto-fetch.",
+        snippet: '<!-- readme-kit:repocard style="modern" columns="2" -->\n- repo="Kazinagg/readme-kit" desc="Modular SVG design system for GitHub READMEs." lang="Python" stars="1.6k" forks="142" license="MIT"\n- repo="astral-sh/uv" desc="An extremely fast Python package manager in Rust." lang="Rust" stars="45k" forks="1.2k" license="Apache-2.0"\n<!-- /readme-kit:repocard -->'
       }
     ];
 

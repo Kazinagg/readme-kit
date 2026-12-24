@@ -1,6 +1,6 @@
-# Полный реестр компонентов ReadmeKit (16 типов блоков)
+# Полный реестр компонентов ReadmeKit (22 типа блоков)
 
-Документ содержит полный перечень всех 16 компонентов генератора, их директивы разметки, атрибуты и визуальные особенности в канонических темах дизайн-системы.
+Документ содержит полный перечень всех 22 компонентов генератора, их директивы разметки, атрибуты и визуальные особенности во всех 5 канонических темах дизайн-системы.
 
 ---
 
@@ -49,6 +49,12 @@
 | 14 | `starchart` | `generate_starchart` | График звезд GitHub | Cyberpunk / Tactical / Minimal / Modern / Sketch |
 | 15 | `profile` | `generate_profile_card` | Карточка профиля автора| Cyberpunk / Tactical / Minimal / Modern / Sketch |
 | 16 | `social` | `generate_social` | OpenGraph / Соц-карточка | Cyberpunk / Tactical / Minimal / Modern / Sketch |
+| 17 | `filetree` | `generate_filetree` | Дерево проекта | Cyberpunk / Tactical / Minimal / Modern / Sketch |
+| 18 | `features` (`bento`) | `generate_features` | Сетка фич / Bento | Cyberpunk / Tactical / Minimal / Modern / Sketch |
+| 19 | `flow` (`architecture`) | `generate_flow` | Схема / Пайплайн | Cyberpunk / Tactical / Minimal / Modern / Sketch |
+| 20 | `benchmark` | `generate_benchmark` | Бар-чарт бенчмарков | Cyberpunk / Tactical / Minimal / Modern / Sketch |
+| 21 | `comparison` | `generate_comparison` | Матрица сравнения | Cyberpunk / Tactical / Minimal / Modern / Sketch |
+| 22 | `repocard` | `generate_repocard` | Карточки репозиториев | Cyberpunk / Tactical / Minimal / Modern / Sketch |
 
 ---
 
@@ -289,3 +295,71 @@
   - `subtitle` (str): Слоганы и краткое описание.
   - `repo` (str): Название репозитория.
   - `tags` (str): Список тегов через запятую.
+
+---
+
+## Блоки Tier 1 (все 5 тем: Cyberpunk / Tactical / Minimal / Modern / Sketch)
+
+> Все 6 блоков поддерживают полную геометрию стилей `pixel` (`cyberpunk`, `tactical`, `minimal`), `modern` (`modern-clean`) и `sketch` (`rough-doodle`), а также режимы `auto`/`dark`/`light`/`transparent`/`gh`/`picture`.
+
+### 17. `filetree` — Дерево проекта (Project Directory Tree)
+- **Синтаксис (автоскан папки, ограничен папкой шаблона)**:
+  ```html
+  <!-- readme-kit:filetree style="modern" path="." depth="2" ignore="*.log" highlight="generator/components" title="PROJECT STRUCTURE" -->
+  ```
+- **Синтаксис (ручной ввод: отступы 2 пробела или вставка `├──`/`└──`)**:
+  ```html
+  <!-- readme-kit:filetree style="modern" title="PROJECT STRUCTURE" -->
+  readme-kit/
+  ├── generator/        # Core SVG engine
+  │   └── compiler.py   # Directive compiler *
+  └── README.md
+  <!-- /readme-kit:filetree -->
+  ```
+- **Параметры**: `path`, `depth` (по умолчанию 2), `ignore`, `limit`, `title`, `root`, `highlight`, `max_rows` (по умолчанию 40).
+
+### 18. `features` (алиас `bento`) — Сетка карточек фич (Bento Feature Grid)
+```html
+<!-- readme-kit:features style="modern" columns="3" title="WHY READMEKIT" -->
+- icon="zap" title="Incremental Builds" desc="SHA-256 cache, 10–40 ms rebuilds" badge="FAST"
+- icon="shield" title="Zero Dependencies" desc="Pure Python stdlib" span="2" highlight="true"
+<!-- /readme-kit:features -->
+```
+- **Параметры**: `columns` (1–4), `title`, `subtitle`; у карточки: `icon`, `title`, `desc`, `badge`, `span` (1–2), `highlight`.
+
+### 19. `flow` (алиас `architecture`) — Схема архитектуры и пайплайнов
+```html
+<!-- readme-kit:flow style="modern" layout="pipeline" title="BUILD PIPELINE" -->
+- label="Template" sub="README.template.md" icon="file"
+- label="Compiler" sub="directives → kwargs" icon="code" edge="parse"
+- label="SVG Engine" sub="style × theme" icon="layers" highlight="true"
+<!-- /readme-kit:flow -->
+```
+- Режим `layout="layers"`: строки `- layer="CORE" items="Compiler, Cache" highlight="true"`.
+- **Параметры**: `layout` (`pipeline` | `layers`), `title`, `subtitle`, `animate` (`true` | `false`).
+
+### 20. `benchmark` — Горизонтальный бар-чарт бенчмарков
+```html
+<!-- readme-kit:benchmark style="modern" title="INSTALL TIME" unit="s" lower_is_better="true" caption="Cold cache" -->
+- label="uv" value="0.06" highlight="true"
+- label="poetry" value="0.99"
+- label="pip-sync" value="4.63"
+<!-- /readme-kit:benchmark -->
+```
+- **Параметры**: `title`, `unit`, `lower_is_better` (`true`/`false`), `caption`, `compare` (`second`/`slowest`), `sort` (`none`/`asc`/`desc`).
+
+### 21. `comparison` — Матрица сравнения
+```html
+<!-- readme-kit:comparison style="modern" title="HOW WE COMPARE" columns="ReadmeKit*,shields.io,Manual HTML" -->
+- feature="Theme-aware SVG" values="yes,partial,no"
+- feature="Cost" values="Free,Free,Free"
+<!-- /readme-kit:comparison -->
+```
+- `*` после имени колонки подсвечивает «нашу» колонку. Значения: `yes`/`no`/`partial` или произвольный текст.
+
+### 22. `repocard` — Карточки репозиториев (Pinned Projects Showcase)
+```html
+<!-- readme-kit:repocard style="modern" repos="Kazinagg/readme-kit,astral-sh/uv" columns="2" auto_fetch="true" clickable="true" -->
+```
+- Или контейнерная форма со строками `- repo="owner/name" desc="..." lang="Python" stars="1.6k" forks="142" license="MIT"`.
+- **Параметры**: `repos`, `columns` (1–3), `auto_fetch` (`true`/`false` с офлайн-фолбэком), `clickable` (отдельный SVG в `<a href>` на каждую карточку).

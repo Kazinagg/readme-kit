@@ -34,6 +34,12 @@ from generator.engine import (
     generate_social,
     generate_starchart,
     generate_profile_card,
+    generate_filetree,
+    generate_features,
+    generate_flow,
+    generate_benchmark,
+    generate_comparison,
+    generate_repocard,
     normalize_style_and_theme,
     validate_svg
 )
@@ -210,6 +216,49 @@ def tool_render_block(
                 status=tag or p.get("status") or "AVAILABLE FOR HIRE",
                 location=p.get("location") or "REMOTE // UTC",
                 badge=p.get("badge") or "LEVEL_99"
+            )
+        elif btype == "filetree":
+            svg = generate_filetree(
+                text=p.get("text"), path=p.get("path"), depth=p.get("depth", 2),
+                ignore=p.get("ignore"), limit=p.get("limit", 0),
+                title=title or p.get("title") or "PROJECT STRUCTURE",
+                highlight=p.get("highlight"), max_rows=p.get("max_rows", 40),
+                style=style, theme=theme, mode=mode, preset=preset, primary=primary, accent=accent,
+            )
+        elif btype in ("features", "bento"):
+            svg = generate_features(
+                items=p.get("items"), columns=p.get("columns", 3),
+                title=title or p.get("title"), subtitle=subtitle or p.get("subtitle"),
+                style=style, theme=theme, mode=mode, preset=preset, primary=primary, accent=accent,
+            )
+        elif btype in ("flow", "architecture"):
+            svg = generate_flow(
+                items=p.get("items"), layout=p.get("layout", "pipeline"),
+                title=title or p.get("title") or "ARCHITECTURE",
+                subtitle=subtitle or p.get("subtitle"),
+                animate=p.get("animate", True),
+                style=style, theme=theme, mode=mode, preset=preset, primary=primary, accent=accent,
+            )
+        elif btype == "benchmark":
+            svg = generate_benchmark(
+                items=p.get("items"), title=title or p.get("title") or "BENCHMARK",
+                unit=p.get("unit", ""), lower_is_better=p.get("lower_is_better", True),
+                caption=subtitle or p.get("caption"),
+                compare=p.get("compare", "second"), sort=p.get("sort", "none"),
+                style=style, theme=theme, mode=mode, preset=preset, primary=primary, accent=accent,
+            )
+        elif btype == "comparison":
+            svg = generate_comparison(
+                columns=p.get("columns"), rows=p.get("rows"),
+                title=title or p.get("title") or "COMPARISON",
+                subtitle=subtitle or p.get("subtitle"),
+                style=style, theme=theme, mode=mode, preset=preset, primary=primary, accent=accent,
+            )
+        elif btype == "repocard":
+            svg = generate_repocard(
+                items=p.get("items"), repos=p.get("repos"),
+                columns=p.get("columns", 2), auto_fetch=p.get("auto_fetch", False),
+                style=style, theme=theme, mode=mode, preset=preset, primary=primary, accent=accent,
             )
         else:
             return {"status": "error", "success": False, "message": f"Unsupported block type: '{block_type}'"}
@@ -394,12 +443,12 @@ TOOLS_METADATA = [
     },
     {
         "name": "render_block",
-        "description": "Generates a standalone pixel-HUD SVG block (header, footer, callout, frame, chip, divider, splitter, metrics, progress, techstack, timeline, social, starchart, profile).",
+        "description": "Generates a standalone SVG block (header, footer, callout, frame, chip, divider, splitter, metrics, progress, techstack, timeline, social, starchart, profile, filetree, features, flow, benchmark, comparison, repocard).",
         "inputSchema": {
             "type": "object",
             "required": ["block_type"],
             "properties": {
-                "block_type": {"type": "string", "enum": ["header", "footer", "callout", "frame", "chip", "divider", "splitter", "metrics", "progress", "techstack", "timeline", "social", "starchart", "profile"]},
+                "block_type": {"type": "string", "enum": ["header", "footer", "callout", "frame", "chip", "divider", "splitter", "metrics", "progress", "techstack", "timeline", "social", "starchart", "profile", "filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard"]},
                 "style": {"type": "string", "enum": ["pixel", "modern", "sketch", "cyberpunk", "tactical", "minimal"], "default": "cyberpunk"},
                 "theme": {"type": "string", "description": "Theme name (e.g. slate-dark, tokyo, emerald-clean, notebook-graph)"},
                 "mode": {"type": "string", "enum": ["auto", "dark", "light", "transparent", "gh", "picture"], "default": "auto"},

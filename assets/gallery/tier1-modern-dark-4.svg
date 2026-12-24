@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 296" width="100%" height="100%">
+  <defs>
+    <linearGradient id="modern-flow-accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <linearGradient id="modern-flow-border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="rgba(51, 65, 85, 0.85)" stop-opacity="0.3" />
+    </linearGradient>
+    <style>
+      
+
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    .font-mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, monospace; }
+    .btn-hover { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .btn-hover:hover { opacity: 0.85; }
+
+      @keyframes flowDash { to { stroke-dashoffset: -12; } }
+      .flow-line { stroke-dasharray: 4 3; animation: flowDash 1.2s linear infinite; }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="846" height="292" rx="14" fill="rgba(15, 23, 42, 0.90)" stroke="url(#modern-flow-border-grad)" stroke-width="1.2"/>
+  <path d="M 16 2 L 834 2" stroke="url(#modern-flow-accent-grad)" stroke-width="2" stroke-linecap="round"/>
+  <g transform="translate(20, 18)"><circle cx="8" cy="14" r="3.5" fill="#10B981"/><text x="18" y="18" fill="#F8FAFC" font-size="12" font-weight="700" letter-spacing="0.03em" class="font-sans">SYSTEM ARCHITECTURE</text><text x="179" y="18" fill="#94A3B8" font-size="11" class="font-mono">/ LAYERS</text></g>
+  <g transform="translate(770.0, 19.0)"><rect x="0" y="0" width="60" height="22" rx="11.0" fill="rgba(30, 41, 59, 0.85)" stroke="#38BDF8" stroke-width="1"/><text x="30.0" y="14.8" fill="#38BDF8" font-size="10.5" font-weight="700" text-anchor="middle" class="font-sans">3 layers</text></g>
+  <line x1="20" y1="54" x2="830" y2="54" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1" stroke-dasharray="3 4" opacity="0.45"/>
+  <g id="flow-layer-0">
+    <rect x="22" y="68" width="806" height="54" rx="10" fill="rgba(30, 41, 59, 0.85)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/>
+    
+    <text x="38" y="99.0" fill="#94A3B8" font-size="10.5" font-weight="700" letter-spacing="0.06em" class="font-sans">INTERFACES</text>
+    <line x1="170" y1="80" x2="170" y2="110" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1" opacity="0.7"/>
+    <rect x="186.0" y="81.0" width="150.3" height="28" rx="8" fill="rgba(15, 23, 42, 0.90)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/><text x="261.2" y="99.0" fill="#F8FAFC" font-size="11" font-weight="600" text-anchor="middle" class="font-sans">HUD Studio</text>
+    <rect x="344.3" y="81.0" width="137.1" height="28" rx="8" fill="rgba(15, 23, 42, 0.90)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/><text x="412.9" y="99.0" fill="#F8FAFC" font-size="11" font-weight="600" text-anchor="middle" class="font-sans">CLI</text>
+    <rect x="489.5" y="81.0" width="154.1" height="28" rx="8" fill="rgba(15, 23, 42, 0.90)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/><text x="566.5" y="99.0" fill="#F8FAFC" font-size="11" font-weight="600" text-anchor="middle" class="font-sans">MCP Server</text>
+    <rect x="651.6" y="81.0" width="162.4" height="28" rx="8" fill="rgba(15, 23, 42, 0.90)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/><text x="732.8" y="99.0" fill="#F8FAFC" font-size="11" font-weight="600" text-anchor="middle" class="font-sans">GitHub Action</text>
+  </g>
+  <line x1="425.0" y1="124" x2="425.0" y2="138" stroke="#94A3B8" stroke-width="1.3" opacity="0.8" class="flow-line"/>  <polygon points="425.0,142 421.0,136 429.0,136" fill="#38BDF8"/>
+  <g id="flow-layer-1">
+    <rect x="22" y="144" width="806" height="54" rx="10" fill="rgba(30, 41, 59, 0.85)" stroke="url(#modern-flow-border-grad)" stroke-width="1.4"/>
+    <rect x="22" y="154" width="3" height="34" rx="1.5" fill="#38BDF8"/>
+    <text x="38" y="175.0" fill="#38BDF8" font-size="10.5" font-weight="700" letter-spacing="0.06em" class="font-sans">CORE ENGINE</text>
+    <line x1="170" y1="156" x2="170" y2="186" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1" opacity="0.7"/>
+    <rect x="186.0" y="157.0" width="134.7" height="28" rx="8" fill="rgba(15, 23, 42, 0.90)" stroke="#06B6D4" stroke-width="1"/><text x="253.4" y="175.0" fill="#F8FAFC" font-size="11" font-weight="600" text-anchor="middle" class="font-sans">Compiler</text>
+    <rect x="328.7" y="157.0" width="168.6" height="28" rx="8" fill="rgba(15, 23, 42, 0.90)" stroke="#06B6D4" stroke-width="1"/><text x="413.0" y="175.0" fill="#F8FAFC" font-size="11" font-weight="600" text-anchor="middle" class="font-sans">Theme Registry</text>
+    <rect x="505.3" y="157.0" width="168.4" height="28" rx="8" fill="rgba(15, 23, 42, 0.90)" stroke="#06B6D4" stroke-width="1"/><text x="589.5" y="175.0" fill="#F8FAFC" font-size="11" font-weight="600" text-anchor="middle" class="font-sans">SHA-256 Cache</text>
+    <rect x="681.7" y="157.0" width="132.3" height="28" rx="8" fill="rgba(15, 23, 42, 0.90)" stroke="#06B6D4" stroke-width="1"/><text x="747.9" y="175.0" fill="#F8FAFC" font-size="11" font-weight="600" text-anchor="middle" class="font-sans">Layout</text>
+  </g>
+  <line x1="425.0" y1="200" x2="425.0" y2="214" stroke="#94A3B8" stroke-width="1.3" opacity="0.8" class="flow-line"/>  <polygon points="425.0,218 421.0,212 429.0,212" fill="#38BDF8"/>
+  <g id="flow-layer-2">
+    <rect x="22" y="220" width="806" height="54" rx="10" fill="rgba(30, 41, 59, 0.85)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/>
+    
+    <text x="38" y="251.0" fill="#94A3B8" font-size="10.5" font-weight="700" letter-spacing="0.06em" class="font-sans">OUTPUT</text>
+    <line x1="170" y1="232" x2="170" y2="262" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1" opacity="0.7"/>
+    <rect x="186.0" y="233.0" width="306.0" height="28" rx="8" fill="rgba(15, 23, 42, 0.90)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/><text x="339.0" y="251.0" fill="#F8FAFC" font-size="11" font-weight="600" text-anchor="middle" class="font-sans">Adaptive SVG Assets</text>
+    <rect x="500.0" y="233.0" width="314.0" height="28" rx="8" fill="rgba(15, 23, 42, 0.90)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/><text x="657.0" y="251.0" fill="#F8FAFC" font-size="11" font-weight="600" text-anchor="middle" class="font-sans">Compiled README.md</text>
+  </g>
+</svg>

@@ -76,6 +76,331 @@ def render_modern_defs(
     return f"{grad_markup}{glow_markup}"
 
 
+def render_modern_chassis(width: int, height: int, prefix: str, fill: str) -> str:
+    """
+    Large Modern card chassis shared by starchart-class blocks:
+    rx=14 body with gradient border and a 2px primary->accent top accent line.
+    Requires render_modern_defs(c, prefix) inside <defs>.
+    """
+    return (
+        f'<rect x="2" y="2" width="{width - 4}" height="{height - 4}" rx="14" fill="{fill}" '
+        f'stroke="url(#{prefix}-border-grad)" stroke-width="1.2"/>\n'
+        f'  <path d="M 16 2 L {width - 16} 2" stroke="url(#{prefix}-accent-grad)" stroke-width="2" stroke-linecap="round"/>'
+    )
+
+
+def render_modern_pill(
+    x: float,
+    y: float,
+    text: str,
+    color: str,
+    fill: str,
+    font_size: float = 10.5,
+    height: int = 22,
+    min_width: int = 0,
+    weight: int = 700,
+    anchor_right: bool = False,
+) -> "tuple[str, int]":
+    """
+    Rounded pill badge (rx = h/2) used by Modern blocks.
+    Text must already be XML-escaped. Returns (markup, width).
+    If anchor_right is True, x is the pill's right edge.
+    """
+    from generator.layout import measure_sans_text_width
+    w = max(min_width, int(measure_sans_text_width(text, font_size) + 22))
+    px = x - w if anchor_right else x
+    ty = round(height / 2 + font_size * 0.36, 1)
+    markup = (
+        f'<g transform="translate({px:.1f}, {y:.1f})">'
+        f'<rect x="0" y="0" width="{w}" height="{height}" rx="{height / 2}" fill="{fill}" stroke="{color}" stroke-width="1"/>'
+        f'<text x="{w / 2:.1f}" y="{ty}" fill="{color}" font-size="{font_size}" font-weight="{weight}" '
+        f'text-anchor="middle" class="font-sans">{text}</text></g>'
+    )
+    return markup, w
+
+
+def render_modern_block_header(
+    title: str,
+    subtitle: str,
+    c: dict,
+    x: int = 20,
+    y: int = 18,
+    max_width: float = 600,
+) -> str:
+    """
+    Starchart-style block header: success LED + bold title + '/ subtitle' in mono.
+    Title/subtitle are raw strings (escaped + clamped here).
+    """
+    from generator.layout import measure_sans_text_width, clamp_sans_text_to_width
+    t = escape_xml(str(title or "").upper())
+    s = escape_xml(str(subtitle or ""))
+    t_disp = clamp_sans_text_to_width(t, max(60.0, max_width * 0.62), 12)
+    t_w = measure_sans_text_width(t_disp, 12) + len(t_disp) * 0.45
+    sub_markup = ""
+    if s:
+        s_disp = clamp_sans_text_to_width(s, max(40.0, max_width - t_w - 48), 11)
+        sub_markup = (
+            f'<text x="{30 + int(t_w)}" y="18" fill="{c["text_dim"]}" font-size="11" class="font-mono">/ {s_disp}</text>'
+        )
+    return (
+        f'<g transform="translate({x}, {y})">'
+        f'<circle cx="8" cy="14" r="3.5" fill="{c["success"]}"/>'
+        f'<text x="18" y="18" fill="{c["text_main"]}" font-size="12" font-weight="700" letter-spacing="0.03em" class="font-sans">{t_disp}</text>'
+        f'{sub_markup}</g>'
+    )
+
+
+def warn_style_fallback(component: str, style_name: str) -> None:
+    """Emits a one-line warning when a Modern-only block is requested in another style."""
+    if style_name and style_name != "modern":
+        import sys
+        print(
+            f"[readme-kit] WARNING: '{component}' has no '{style_name}' geometry yet; "
+            f"rendered with Modern geometry using the requested theme palette.",
+            file=sys.stderr,
+        )
+
+
+# ---------------------------------------------------------------------------
+# Shared Pixel & Sketch Helpers (used by Tier-1 and future components)
+# ---------------------------------------------------------------------------
+
+PIXEL_BASE_STYLES = """
+    .font-px-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+"""
+
+_TACTICAL_THEMES = ("tactical", "amber", "amber_crt")
+_MINIMAL_THEMES = (
+    "minimal", "clean-mono", "clean_mono", "academic-paper", "academic_paper",
+    "corporate-blue", "corporate_blue", "tokyo", "tokyo_night",
+    "swiss-mono", "swiss_mono", "executive-slate", "executive_slate",
+)
+
+
+def resolve_pixel_flavor(theme_name: str) -> str:
+    """Maps a theme name to one of the 3 canonical Pixel geometric flavors."""
+    t = str(theme_name or "").strip().lower()
+    if t in _TACTICAL_THEMES:
+        return "tactical"
+    if t in _MINIMAL_THEMES:
+        return "minimal"
+    return "cyberpunk"
+
+
+def render_pixel_chassis(
+    width: int,
+    height: int,
+    flavor: str,
+    c: dict,
+    x: float = 1,
+    y: float = 2,
+) -> str:
+    """Renders an outer Pixel HUD chassis matching metrics/progress/starchart."""
+    prim = c["primary"]
+    acc = c["accent"]
+    panel = c["panel"]
+    border = c["border"]
+    w = width - x * 2
+    h = height - y - 2
+    x2 = x + w
+    y2 = y + h
+    if flavor == "tactical":
+        ch = 10
+        return (
+            f'<polygon points="{x},{y} {x2},{y} {x2},{y2 - ch} {x2 - ch},{y2} {x + ch},{y2} {x},{y2 - ch}" '
+            f'fill="{panel}" stroke="{border}" stroke-width="1.5"/>\n'
+            f'  <polygon points="{x},{y} {x + 14},{y} {x},{y + 14}" fill="{prim}"/>\n'
+            f'  <polygon points="{x2},{y} {x2 - 14},{y} {x2},{y + 14}" fill="{acc}"/>\n'
+            f'  <line x1="{x + 14}" y1="{y2 - 1}" x2="{x2 - 14}" y2="{y2 - 1}" stroke="{prim}" stroke-width="1.5" stroke-dasharray="6 3"/>'
+        )
+    if flavor == "minimal":
+        return (
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{panel}" stroke="{border}" stroke-width="1"/>\n'
+            f'  <line x1="{x}" y1="{y}" x2="{x2}" y2="{y}" stroke="{prim}" stroke-width="2"/>\n'
+            f'  <rect x="{x2 - 8}" y="{y + 6}" width="2" height="2" fill="{prim}"/>'
+        )
+    # cyberpunk
+    return (
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{panel}" stroke="{border}" stroke-width="1.5"/>\n'
+        f'  <rect x="{x}" y="{y}" width="6" height="6" fill="{prim}"/>\n'
+        f'  <rect x="{x2 - 6}" y="{y}" width="6" height="6" fill="{acc}"/>\n'
+        f'  <rect x="{x}" y="{y2 - 6}" width="6" height="6" fill="{acc}"/>\n'
+        f'  <rect x="{x2 - 6}" y="{y2 - 6}" width="6" height="6" fill="{prim}"/>'
+    )
+
+
+def render_pixel_card(
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    flavor: str,
+    c: dict,
+    highlight: bool = False,
+) -> str:
+    """Renders a Pixel HUD card hull (chamfered / minimal / L-bracketed)."""
+    prim = c["primary"]
+    acc = c["accent"]
+    panel = c["panel"]
+    border = prim if highlight else c["border"]
+    sw = "1.5" if highlight else "1.2"
+    x2 = x + w
+    y2 = y + h
+    if flavor == "tactical":
+        ch = 7
+        return (
+            f'<polygon points="{x + ch},{y} {x2},{y} {x2},{y2 - ch} {x2 - ch},{y2} {x},{y2} {x},{y + ch}" '
+            f'fill="{panel}" stroke="{border}" stroke-width="{sw}"/>'
+            f'<polygon points="{x2 - 11},{y + 3} {x2 - 3},{y + 3} {x2 - 3},{y + 11}" fill="{prim if highlight else acc}"/>'
+            f'<line x1="{x + 10}" y1="{y2 - 1}" x2="{x2 - 10}" y2="{y2 - 1}" stroke="{prim}" stroke-width="1.5" stroke-dasharray="4 2"/>'
+        )
+    if flavor == "minimal":
+        return (
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{panel}" stroke="{border}" stroke-width="1"/>'
+            f'<line x1="{x}" y1="{y}" x2="{x2}" y2="{y}" stroke="{prim if highlight else c["border"]}" stroke-width="{"2.5" if highlight else "2"}"/>'
+            f'<rect x="{x2 - 6}" y="{y + 6}" width="2" height="2" fill="{prim}"/>'
+        )
+    # cyberpunk
+    bl = 8
+    return (
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{panel}" stroke="{border}" stroke-width="{sw}"/>'
+        f'<line x1="{x}" y1="{y + bl}" x2="{x}" y2="{y}" stroke="{prim}" stroke-width="2"/>'
+        f'<line x1="{x}" y1="{y}" x2="{x + bl}" y2="{y}" stroke="{prim}" stroke-width="2"/>'
+        f'<line x1="{x2 - bl}" y1="{y}" x2="{x2}" y2="{y}" stroke="{prim}" stroke-width="2"/>'
+        f'<line x1="{x2}" y1="{y}" x2="{x2}" y2="{y + bl}" stroke="{prim}" stroke-width="2"/>'
+        f'<line x1="{x}" y1="{y2 - bl}" x2="{x}" y2="{y2}" stroke="{prim}" stroke-width="2"/>'
+        f'<line x1="{x}" y1="{y2}" x2="{x + bl}" y2="{y2}" stroke="{prim}" stroke-width="2"/>'
+        f'<line x1="{x2 - bl}" y1="{y2}" x2="{x2}" y2="{y2}" stroke="{prim}" stroke-width="2"/>'
+        f'<line x1="{x2}" y1="{y2 - bl}" x2="{x2}" y2="{y2}" stroke="{prim}" stroke-width="2"/>'
+        f'<rect x="{x + 6}" y="{y + 6}" width="2" height="2" fill="{acc}"/>'
+    )
+
+
+def render_pixel_block_header(
+    title: str,
+    subtitle: str,
+    flavor: str,
+    c: dict,
+    width: int,
+    right_tag: str = "",
+    right_color: Optional[str] = None,
+    x: int = 18,
+    y: int = 30,
+) -> str:
+    """Renders a monospace HUD header with optional boxed right tag."""
+    from generator.layout import measure_mono_text_width, clamp_text_to_width
+    prim = c["primary"]
+    acc = right_color or c["accent"]
+    bg = c["bg"]
+    title_col = c.get("title_front", prim)
+    text_dim = c["text_dim"]
+
+    glyph = "▶ " if flavor == "tactical" else ("▪ " if flavor == "minimal" else "■ ")
+    sep = " / " if flavor == "minimal" else " // "
+
+    tag_svg = ""
+    tag_reserve = 0
+    if right_tag:
+        rt_clean = escape_xml(str(right_tag).upper())
+        tw = max(56, int(measure_mono_text_width(rt_clean, 10) + 18))
+        tx = width - tw - 18
+        tag_svg = (
+            f'<rect x="{tx}" y="{y - 13}" width="{tw}" height="18" fill="{bg}" stroke="{acc}" stroke-width="1"/>'
+            f'<text x="{tx + tw / 2:.1f}" y="{y - 1}" fill="{acc}" font-size="10" font-weight="700" '
+            f'text-anchor="middle" class="font-px-mono">{rt_clean}</text>'
+        )
+        tag_reserve = tw + 24
+
+    max_w = max(80.0, width - x - 18 - tag_reserve)
+    t_str = f"{glyph}{str(title or '').upper()}"
+    t_disp = clamp_text_to_width(escape_xml(t_str), max_w * 0.65 if subtitle else max_w, 12)
+    t_w = measure_mono_text_width(t_disp, 12)
+    sub_svg = ""
+    if subtitle:
+        rem = max_w - t_w - 8
+        if rem > 48:
+            s_disp = clamp_text_to_width(escape_xml(f"{sep}{subtitle}"), rem, 11)
+            sub_svg = f'<text x="{x + t_w + 4:.1f}" y="{y}" fill="{text_dim}" font-size="11" class="font-px-mono">{s_disp}</text>'
+
+    return (
+        f'<text x="{x}" y="{y}" fill="{title_col}" font-size="12" font-weight="700" '
+        f'letter-spacing="0.5px" class="font-px-mono">{t_disp}</text>{sub_svg}{tag_svg}'
+    )
+
+
+def render_sketch_chassis(
+    width: int,
+    height: int,
+    prefix: str,
+    c: dict,
+    seed: int = 300,
+    tape: bool = True,
+) -> str:
+    """Renders a rough hand-drawn outer hull with optional centered washi tape."""
+    hull = render_rough_rect(
+        x=2, y=2, w=width - 4, h=height - 4,
+        stroke=c["border"], stroke_width=1.4, fill=c["bg"], rx=8, seed=seed,
+    )
+    tape_svg = ""
+    if tape:
+        tx = width // 2
+        tert = c.get("tertiary", "#FDE047")
+        tape_svg = (
+            f'\n  <polygon points="{tx - 45} 0, {tx + 45} 0, {tx + 36} 12, {tx - 54} 12" '
+            f'fill="url(#{prefix}-tape)" stroke="{tert}" stroke-width="0.8" opacity="0.8"/>'
+        )
+    return f"{hull}{tape_svg}"
+
+
+def render_sketch_block_header(
+    title: str,
+    subtitle: str,
+    c: dict,
+    width: int,
+    right_tag: str = "",
+    right_color: Optional[str] = None,
+    seed: int = 310,
+    x: int = 24,
+    y: int = 32,
+) -> str:
+    """Renders a handwritten Sketch block header with optional rough tag box."""
+    from generator.layout import measure_sans_text_width, clamp_sans_text_to_width
+    prim = c["primary"]
+    acc = right_color or c["accent"]
+    panel = c["panel"]
+    text_dim = c["text_dim"]
+
+    tag_svg = ""
+    tag_reserve = 0
+    if right_tag:
+        rt_clean = escape_xml(str(right_tag))
+        tw = max(58, int(measure_sans_text_width(rt_clean, 10.5) + 22))
+        tx = width - tw - 22
+        tbox = render_rough_rect(x=tx, y=y - 16, w=tw, h=22, stroke=acc, stroke_width=1.1, fill=panel, rx=4, seed=seed + 5, overshoot=1.5)
+        tag_svg = (
+            f"{tbox}\n  "
+            f'<text x="{tx + tw / 2:.1f}" y="{y - 1}" fill="{acc}" font-size="10.5" font-weight="700" '
+            f'text-anchor="middle" class="font-sketch">{rt_clean}</text>'
+        )
+        tag_reserve = tw + 28
+
+    max_w = max(80.0, width - x - 22 - tag_reserve)
+    t_str = f"★ {str(title or '').upper()}"
+    t_disp = clamp_sans_text_to_width(escape_xml(t_str), max_w * 0.65 if subtitle else max_w, 13.5)
+    t_w = measure_sans_text_width(t_disp, 13.5)
+    sub_svg = ""
+    if subtitle:
+        rem = max_w - t_w - 22
+        if rem > 48:
+            s_disp = clamp_sans_text_to_width(escape_xml(f"// {subtitle}"), rem, 11)
+            sub_svg = f'<text x="{x + t_w + 18:.1f}" y="{y}" fill="{text_dim}" font-size="11" class="font-sketch">{s_disp}</text>'
+
+    return (
+        f'<text x="{x}" y="{y}" fill="{prim}" font-size="13.5" font-weight="700" class="font-sketch">{t_disp}</text>'
+        f"{sub_svg}{tag_svg}"
+    )
+
+
 SKETCH_BASE_STYLES = """
     .font-sketch { font-family: 'Virgil', 'Architects Daughter', 'Comic Shanns', 'Kalam', 'Chalkboard SE', 'Comic Sans MS', 'Casual', cursive, sans-serif; }
     .font-sketch-mono { font-family: 'SF Mono', 'JetBrains Mono', 'Fira Code', Menlo, monospace; }

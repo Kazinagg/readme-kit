@@ -101,7 +101,7 @@
 
     <!-- Status Pill -->
     <rect x="744" y="23" width="82" height="18" rx="9" fill="var(--bg-glass)" stroke="var(--status)" stroke-width="0.8"/>
-    <circle cx="754" y="32" r="2.5" fill="var(--status)"/>
+    <circle cx="754" cy="32" r="2.5" fill="var(--status)"/>
     <text x="762" y="36" fill="var(--status)" font-size="10" font-weight="700" class="font-sans">COMPLETED</text>
 
     <!-- Description -->
@@ -123,7 +123,7 @@
 
     <!-- Status Pill -->
     <rect x="737" y="95" width="89" height="18" rx="9" fill="var(--bg-glass)" stroke="var(--accent)" stroke-width="0.8"/>
-    <circle cx="747" y="104" r="2.5" fill="var(--accent)"/>
+    <circle cx="747" cy="104" r="2.5" fill="var(--accent)"/>
     <text x="755" y="108" fill="var(--accent)" font-size="10" font-weight="700" class="font-sans">IN PROGRESS</text>
 
     <!-- Description -->
@@ -144,7 +144,7 @@
 
     <!-- Status Pill -->
     <rect x="752" y="167" width="74" height="18" rx="9" fill="var(--bg-glass)" stroke="var(--text-dim)" stroke-width="0.8"/>
-    <circle cx="762" y="176" r="2.5" fill="var(--text-dim)"/>
+    <circle cx="762" cy="176" r="2.5" fill="var(--text-dim)"/>
     <text x="770" y="180" fill="var(--text-dim)" font-size="10" font-weight="700" class="font-sans">PLANNED</text>
 
     <!-- Description -->

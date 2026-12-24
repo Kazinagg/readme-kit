@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 102" width="100%" height="100%">
+  <defs>
+    <style>
+      
+
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    .font-mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, monospace; }
+    .btn-hover { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .btn-hover:hover { opacity: 0.85; }
+
+    </style>
+  </defs>
+  <g id="metric-card-0">
+    <rect x="2" y="3" width="201" height="96" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="18" y="28" fill="#64748B" font-size="11" font-weight="600" class="font-sans">BUILD TIME</text>
+    <g transform="translate(149, 15)">
+      <rect x="0" y="0" width="42" height="18" rx="9" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="21" y="12" fill="#2784ad" font-size="9" font-weight="600" text-anchor="middle" class="font-sans">FAST</text>
+    </g>
+    <text x="18" y="59" fill="#0F172A" font-size="26" font-weight="700" class="font-sans" letter-spacing="-0.5">38ms</text>
+    <text x="18" y="83" fill="#10B981" font-size="10.5" font-weight="600" class="font-sans">↑ SHA-256 cache</text>
+    <path d="M 147 81 Q 159 73 171 77 T 191 71" fill="none" stroke="#2784ad" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+    <circle cx="191" cy="71" r="2.5" fill="#06B6D4"/>
+  </g>
+  <g id="metric-card-1">
+    <rect x="217" y="3" width="201" height="96" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="233" y="28" fill="#64748B" font-size="11" font-weight="600" class="font-sans">BLOCKS</text>
+    <g transform="translate(367, 15)">
+      <rect x="0" y="0" width="39" height="18" rx="9" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="19" y="12" fill="#2784ad" font-size="9" font-weight="600" text-anchor="middle" class="font-sans">NEW</text>
+    </g>
+    <text x="233" y="59" fill="#0F172A" font-size="26" font-weight="700" class="font-sans" letter-spacing="-0.5">22</text>
+    <text x="233" y="83" fill="#10B981" font-size="10.5" font-weight="600" class="font-sans">↑ +6 Tier 1</text>
+    <path d="M 362 81 Q 374 73 386 77 T 406 71" fill="none" stroke="#2784ad" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+    <circle cx="406" cy="71" r="2.5" fill="#06B6D4"/>
+  </g>
+  <g id="metric-card-2">
+    <rect x="432" y="3" width="201" height="96" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="448" y="28" fill="#64748B" font-size="11" font-weight="600" class="font-sans">DEPS</text>
+    
+    <text x="448" y="59" fill="#0F172A" font-size="26" font-weight="700" class="font-sans" letter-spacing="-0.5">0</text>
+    <text x="448" y="83" fill="#64748B" font-size="10.5" font-weight="600" class="font-sans">stdlib only</text>
+    <path d="M 577 81 Q 589 73 601 77 T 621 71" fill="none" stroke="#2784ad" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+    <circle cx="621" cy="71" r="2.5" fill="#06B6D4"/>
+  </g>
+  <g id="metric-card-3">
+    <rect x="647" y="3" width="201" height="96" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="663" y="28" fill="#64748B" font-size="11" font-weight="600" class="font-sans">TESTS</text>
+    <g transform="translate(805, 15)">
+      <rect x="0" y="0" width="31" height="18" rx="9" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="15" y="12" fill="#2784ad" font-size="9" font-weight="600" text-anchor="middle" class="font-sans">OK</text>
+    </g>
+    <text x="663" y="59" fill="#0F172A" font-size="26" font-weight="700" class="font-sans" letter-spacing="-0.5">226</text>
+    <text x="663" y="83" fill="#10B981" font-size="10.5" font-weight="600" class="font-sans">↑ 100% pass</text>
+    <path d="M 792 81 Q 804 73 816 77 T 836 71" fill="none" stroke="#2784ad" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+    <circle cx="836" cy="71" r="2.5" fill="#06B6D4"/>
+  </g>
+</svg>

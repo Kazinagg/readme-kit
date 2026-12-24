@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 126" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      :root {
+        --bg-glass: rgba(20, 14, 6, 0.88);
+        --bg-panel: rgba(30, 22, 10, 0.82);
+        --border-chassis: rgba(50, 36, 16, 0.85);
+        --primary: #F59E0B;
+        --accent: #EA580C;
+        --tertiary: #EF4444;
+        --title-front: #F59E0B;
+        --title-mid: #92400E;
+        --title-dark: #451A03;
+        --text-main: #FFFBEB;
+        --text-dim: #D97706;
+        --status: #10B981;
+        --warning: #F59E0B;
+        --grid-op: 0.08;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-glass: rgba(20, 14, 6, 0.88);
+          --bg-panel: rgba(30, 22, 10, 0.82);
+          --border-chassis: rgba(50, 36, 16, 0.85);
+          --primary: #F59E0B;
+          --accent: #EA580C;
+          --tertiary: #EF4444;
+          --title-front: #F59E0B;
+          --title-mid: #92400E;
+          --title-dark: #451A03;
+          --text-main: #FFFBEB;
+          --text-dim: #D97706;
+          --status: #10B981;
+          --warning: #F59E0B;
+          --grid-op: 0.08;
+        }
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg-glass: #FFFBEB;
+          --bg-panel: #FEF3C7;
+          --border-chassis: #FDE68A;
+          --primary: #B45309;
+          --accent: #C2410C;
+          --tertiary: #B91C1C;
+          --title-front: #B45309;
+          --title-mid: #78350F;
+          --title-dark: #451A03;
+          --text-main: #1F2937;
+          --text-dim: #6B7280;
+          --status: #15803D;
+          --warning: #B45309;
+          --grid-op: 0.10;
+        }
+      }
+      @media (hover: hover) {
+        .btn-hover:hover, a:hover polygon, a:hover rect {
+          filter: drop-shadow(0 0 6px var(--primary, #F59E0B));
+          cursor: pointer;
+          transition: filter 0.2s ease;
+        }
+      }
+
+
+    .font-px-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+
+    </style>
+  </defs>
+  <g id="px-repocard-0"><polygon points="9.0,3 419.0,3 419.0,116 412.0,123 2.0,123 2.0,10" fill="var(--bg-panel)" stroke="var(--primary)" stroke-width="1.5"/><polygon points="408.0,6 416.0,6 416.0,14" fill="var(--primary)"/><line x1="12.0" y1="122" x2="409.0" y2="122" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 2"/><g transform="translate(15.0, 18) scale(0.75)" color="var(--primary)"><path d="M5 3.5H15.5V14.5H6.5C5.7 14.5 5 15.2 5 16C5 16.8 5.7 17.5 6.5 17.5H15.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 16V3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="36.0" y="29" fill="var(--text-dim)" font-size="11" class="font-px-mono">Kazinagg/</text><text x="96.4" y="29" fill="var(--title-front)" font-size="12" font-weight="700" class="font-px-mono">readme-kit</text><rect x="365.0" y="16" width="42" height="17" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="1"/><text x="386.0" y="28" fill="var(--text-dim)" font-size="9" font-weight="700" text-anchor="middle" class="font-px-mono">MIT</text><text x="16.0" y="55" fill="var(--text-dim)" font-size="10.5" class="font-px-mono">Modular SVG design system for GitHub repositories and</text><text x="16.0" y="70" fill="var(--text-dim)" font-size="10.5" class="font-px-mono">developer profiles.</text><line x1="16.0" y1="89" x2="405.0" y2="89" stroke="var(--border-chassis)" stroke-width="1" stroke-dasharray="3 3"/><rect x="16.0" y="99" width="8" height="8" fill="#3572A5"/><text x="29.0" y="107" fill="var(--text-main)" font-size="10" class="font-px-mono">Python</text><g transform="translate(79.6, 97) scale(0.62)" color="var(--accent)"><path d="M10 2.8L12.2 7.3L17.1 8L13.6 11.4L14.4 16.3L10 14L5.6 16.3L6.4 11.4L2.9 8L7.8 7.3L10 2.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="94.6" y="107" fill="var(--text-dim)" font-size="10" class="font-px-mono">1.6k</text><g transform="translate(133.0, 97) scale(0.62)" color="var(--text-dim)"><circle cx="6" cy="4.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="4.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="15.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 6.3V8C6 9.1 6.9 10 8 10H12C13.1 10 14 9.1 14 8V6.3M10 10V13.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="148.0" y="107" fill="var(--text-dim)" font-size="10" class="font-px-mono">142</text></g>
+  <g id="px-repocard-1"><polygon points="438.0,3 848.0,3 848.0,116 841.0,123 431.0,123 431.0,10" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1.2"/><polygon points="837.0,6 845.0,6 845.0,14" fill="var(--accent)"/><line x1="441.0" y1="122" x2="838.0" y2="122" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 2"/><g transform="translate(444.0, 18) scale(0.75)" color="var(--primary)"><path d="M5 3.5H15.5V14.5H6.5C5.7 14.5 5 15.2 5 16C5 16.8 5.7 17.5 6.5 17.5H15.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 16V3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="465.0" y="29" fill="var(--text-dim)" font-size="11" class="font-px-mono">astral-sh/</text><text x="532.1" y="29" fill="var(--title-front)" font-size="12" font-weight="700" class="font-px-mono">uv</text><rect x="770.0" y="16" width="66" height="17" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="1"/><text x="803.0" y="28" fill="var(--text-dim)" font-size="9" font-weight="700" text-anchor="middle" class="font-px-mono">APACHE-2.0</text><text x="445.0" y="55" fill="var(--text-dim)" font-size="10.5" class="font-px-mono">An extremely fast Python package and project manager,</text><text x="445.0" y="70" fill="var(--text-dim)" font-size="10.5" class="font-px-mono">written in Rust.</text><line x1="445.0" y1="89" x2="834.0" y2="89" stroke="var(--border-chassis)" stroke-width="1" stroke-dasharray="3 3"/><rect x="445.0" y="99" width="8" height="8" fill="#DEA584"/><text x="458.0" y="107" fill="var(--text-main)" font-size="10" class="font-px-mono">Rust</text><g transform="translate(496.4, 97) scale(0.62)" color="var(--accent)"><path d="M10 2.8L12.2 7.3L17.1 8L13.6 11.4L14.4 16.3L10 14L5.6 16.3L6.4 11.4L2.9 8L7.8 7.3L10 2.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="511.4" y="107" fill="var(--text-dim)" font-size="10" class="font-px-mono">45k</text><g transform="translate(543.7, 97) scale(0.62)" color="var(--text-dim)"><circle cx="6" cy="4.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="4.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="15.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 6.3V8C6 9.1 6.9 10 8 10H12C13.1 10 14 9.1 14 8V6.3M10 10V13.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="558.7" y="107" fill="var(--text-dim)" font-size="10" class="font-px-mono">1.2k</text></g>
+</svg>

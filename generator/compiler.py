@@ -43,6 +43,13 @@ from generator.engine import (
     generate_social,
     generate_starchart,
     generate_profile_card,
+    generate_filetree,
+    generate_features,
+    generate_flow,
+    generate_benchmark,
+    generate_comparison,
+    generate_repocard,
+    resolve_repocard_items,
     validate_svg,
     escape_xml
 )
@@ -1141,6 +1148,234 @@ class MarkdownCompiler:
 
         text = profile_regex.sub(repl_profile, text)
 
+        # Helper to parse container item lines like: - key="val" key2="val2"
+        def _parse_item_lines(inner, prefixes=()):
+            parsed_items = []
+            for line in inner.splitlines():
+                line = line.strip()
+                if not line:
+                    continue
+                if line.startswith("<!--") and line.endswith("-->"):
+                    line = line[4:-3].strip()
+                if line.startswith(("-", "*")):
+                    line = line[1:].strip()
+                for prefix in prefixes:
+                    if line.lower().startswith(prefix):
+                        rest = line[len(prefix):]
+                        if not rest or rest[0].isspace():
+                            line = rest.strip()
+                            break
+                item_attrs = parse_directive_attrs(line)
+                if item_attrs:
+                    parsed_items.append(item_attrs)
+            return parsed_items
+
+        # ---------------------------------------------------------------
+        # 15. TIER-1 MODERN BLOCKS: FILETREE (Container FIRST, then Standalone)
+        # ---------------------------------------------------------------
+        filetree_block_regex = re.compile(
+            r'<!--\s*(?:pixel-kit|readme-kit):filetree\s*(.*?)\s*-->((?:(?!<!--\s*/?(?:pixel-kit|readme-kit):filetree)[\s\S])*?)<!--\s*/(?:pixel-kit|readme-kit):filetree\s*-->',
+            re.IGNORECASE
+        )
+
+        def repl_filetree_block(m):
+            attrs = parse_directive_attrs(m.group(1))
+            inner = m.group(2)
+            style, theme = normalize_style_and_theme(attrs.get("style"), attrs.get("theme"))
+            kwargs = {
+                "text": inner,
+                "title": attrs.get("title", "PROJECT STRUCTURE"),
+                "root_label": attrs.get("root") or attrs.get("root_label"),
+                "highlight": attrs.get("highlight"),
+                "max_rows": int(attrs["max_rows"]) if attrs.get("max_rows", "").isdigit() else 40,
+                "width": int(attrs["width"]) if attrs.get("width", "").isdigit() else 850,
+                "style": style, "theme": theme,
+                "primary": attrs.get("primary"), "accent": attrs.get("accent"), "preset": attrs.get("preset"),
+            }
+            return self._render_asset_markup(generate_filetree, kwargs, attrs, f"filetree-{theme}", alt=kwargs["title"], is_full_width=True)
+
+        text = filetree_block_regex.sub(repl_filetree_block, text)
+
+        filetree_single_regex = re.compile(r'<!--\s*(?:pixel-kit|readme-kit):filetree\s+(.*?)\s*-->', re.IGNORECASE)
+
+        def repl_filetree_single(m):
+            attrs = parse_directive_attrs(m.group(1))
+            style, theme = normalize_style_and_theme(attrs.get("style"), attrs.get("theme"))
+            kwargs = {
+                "path": attrs.get("path", "."),
+                "root_dir": template_dir or os.getcwd(),
+                "depth": int(attrs["depth"]) if attrs.get("depth", "").isdigit() else 2,
+                "ignore": attrs.get("ignore"),
+                "limit": int(attrs["limit"]) if attrs.get("limit", "").isdigit() else 0,
+                "title": attrs.get("title", "PROJECT STRUCTURE"),
+                "root_label": attrs.get("root") or attrs.get("root_label"),
+                "highlight": attrs.get("highlight"),
+                "max_rows": int(attrs["max_rows"]) if attrs.get("max_rows", "").isdigit() else 40,
+                "width": int(attrs["width"]) if attrs.get("width", "").isdigit() else 850,
+                "style": style, "theme": theme,
+                "primary": attrs.get("primary"), "accent": attrs.get("accent"), "preset": attrs.get("preset"),
+            }
+            return self._render_asset_markup(generate_filetree, kwargs, attrs, f"filetree-{theme}", alt=kwargs["title"], is_full_width=True)
+
+        text = filetree_single_regex.sub(repl_filetree_single, text)
+
+        # ---------------------------------------------------------------
+        # 16. TIER-1 MODERN BLOCKS: FEATURES / BENTO
+        # ---------------------------------------------------------------
+        features_regex = re.compile(
+            r'<!--\s*(?:pixel-kit|readme-kit):(features|bento)\s*(.*?)\s*-->((?:(?!<!--\s*/?(?:pixel-kit|readme-kit):(?:features|bento))[\s\S])*?)<!--\s*/(?:pixel-kit|readme-kit):\1\s*-->',
+            re.IGNORECASE
+        )
+
+        def repl_features(m):
+            attrs = parse_directive_attrs(m.group(2))
+            items = _parse_item_lines(m.group(3), ("feature", "card", "item"))
+            style, theme = normalize_style_and_theme(attrs.get("style"), attrs.get("theme"))
+            cols = int(attrs["columns"]) if attrs.get("columns", "").isdigit() else 3
+            kwargs = {
+                "items": items or None,
+                "columns": cols,
+                "title": attrs.get("title"),
+                "subtitle": attrs.get("subtitle"),
+                "width": int(attrs["width"]) if attrs.get("width", "").isdigit() else 850,
+                "style": style, "theme": theme,
+                "primary": attrs.get("primary"), "accent": attrs.get("accent"), "preset": attrs.get("preset"),
+            }
+            return self._render_asset_markup(generate_features, kwargs, attrs, f"features-{theme}", alt=attrs.get("title") or "Features", is_full_width=True)
+
+        text = features_regex.sub(repl_features, text)
+
+        # ---------------------------------------------------------------
+        # 17. TIER-1 MODERN BLOCKS: FLOW / ARCHITECTURE
+        # ---------------------------------------------------------------
+        flow_regex = re.compile(
+            r'<!--\s*(?:pixel-kit|readme-kit):(flow|architecture)\s*(.*?)\s*-->((?:(?!<!--\s*/?(?:pixel-kit|readme-kit):(?:flow|architecture))[\s\S])*?)<!--\s*/(?:pixel-kit|readme-kit):\1\s*-->',
+            re.IGNORECASE
+        )
+
+        def repl_flow(m):
+            attrs = parse_directive_attrs(m.group(2))
+            items = _parse_item_lines(m.group(3), ("node", "stage", "step", "item"))
+            style, theme = normalize_style_and_theme(attrs.get("style"), attrs.get("theme"))
+            animate = attrs.get("animate", "true").lower() not in ("false", "0", "no")
+            kwargs = {
+                "items": items or None,
+                "layout": attrs.get("layout", "pipeline"),
+                "title": attrs.get("title", "ARCHITECTURE"),
+                "subtitle": attrs.get("subtitle"),
+                "animate": animate,
+                "width": int(attrs["width"]) if attrs.get("width", "").isdigit() else 850,
+                "style": style, "theme": theme,
+                "primary": attrs.get("primary"), "accent": attrs.get("accent"), "preset": attrs.get("preset"),
+            }
+            return self._render_asset_markup(generate_flow, kwargs, attrs, f"flow-{theme}", alt=kwargs["title"], is_full_width=True)
+
+        text = flow_regex.sub(repl_flow, text)
+
+        # ---------------------------------------------------------------
+        # 18. TIER-1 MODERN BLOCKS: BENCHMARK
+        # ---------------------------------------------------------------
+        benchmark_regex = re.compile(
+            r'<!--\s*(?:pixel-kit|readme-kit):benchmark\s*(.*?)\s*-->((?:(?!<!--\s*/?(?:pixel-kit|readme-kit):benchmark)[\s\S])*?)<!--\s*/(?:pixel-kit|readme-kit):benchmark\s*-->',
+            re.IGNORECASE
+        )
+
+        def repl_benchmark(m):
+            attrs = parse_directive_attrs(m.group(1))
+            items = _parse_item_lines(m.group(2), ("bar", "row", "item"))
+            style, theme = normalize_style_and_theme(attrs.get("style"), attrs.get("theme"))
+            lib_val = attrs.get("lower_is_better", "true").lower() not in ("false", "0", "no")
+            kwargs = {
+                "items": items or None,
+                "title": attrs.get("title", "BENCHMARK"),
+                "unit": attrs.get("unit", ""),
+                "lower_is_better": lib_val,
+                "caption": attrs.get("caption"),
+                "compare": attrs.get("compare", "second"),
+                "sort": attrs.get("sort", "none"),
+                "width": int(attrs["width"]) if attrs.get("width", "").isdigit() else 850,
+                "style": style, "theme": theme,
+                "primary": attrs.get("primary"), "accent": attrs.get("accent"), "preset": attrs.get("preset"),
+            }
+            return self._render_asset_markup(generate_benchmark, kwargs, attrs, f"benchmark-{theme}", alt=kwargs["title"], is_full_width=True)
+
+        text = benchmark_regex.sub(repl_benchmark, text)
+
+        # ---------------------------------------------------------------
+        # 19. TIER-1 MODERN BLOCKS: COMPARISON
+        # ---------------------------------------------------------------
+        comparison_regex = re.compile(
+            r'<!--\s*(?:pixel-kit|readme-kit):comparison\s*(.*?)\s*-->((?:(?!<!--\s*/?(?:pixel-kit|readme-kit):comparison)[\s\S])*?)<!--\s*/(?:pixel-kit|readme-kit):comparison\s*-->',
+            re.IGNORECASE
+        )
+
+        def repl_comparison(m):
+            attrs = parse_directive_attrs(m.group(1))
+            rows = _parse_item_lines(m.group(2), ("row", "item"))
+            style, theme = normalize_style_and_theme(attrs.get("style"), attrs.get("theme"))
+            kwargs = {
+                "columns": attrs.get("columns"),
+                "rows": rows or None,
+                "title": attrs.get("title", "COMPARISON"),
+                "subtitle": attrs.get("subtitle"),
+                "width": int(attrs["width"]) if attrs.get("width", "").isdigit() else 850,
+                "style": style, "theme": theme,
+                "primary": attrs.get("primary"), "accent": attrs.get("accent"), "preset": attrs.get("preset"),
+            }
+            return self._render_asset_markup(generate_comparison, kwargs, attrs, f"comparison-{theme}", alt=kwargs["title"], is_full_width=True)
+
+        text = comparison_regex.sub(repl_comparison, text)
+
+        # ---------------------------------------------------------------
+        # 20. TIER-1 MODERN BLOCKS: REPOCARD (Container FIRST, then Standalone)
+        # ---------------------------------------------------------------
+        def _emit_repocards(attrs, items=None, repos=None):
+            style, theme = normalize_style_and_theme(attrs.get("style"), attrs.get("theme"))
+            cols = int(attrs["columns"]) if attrs.get("columns", "").isdigit() else 2
+            cols = max(1, min(cols, 3))
+            auto_fetch = attrs.get("auto_fetch", "").lower() in ("true", "1", "yes") or self.fetch_github
+            clickable = attrs.get("clickable", "").lower() in ("true", "1", "yes")
+            base_w = int(attrs["width"]) if attrs.get("width", "").isdigit() else 850
+            common_kw = {
+                "style": style, "theme": theme,
+                "primary": attrs.get("primary"), "accent": attrs.get("accent"), "preset": attrs.get("preset"),
+            }
+            if clickable:
+                resolved = resolve_repocard_items(items=items, repos=repos, auto_fetch=auto_fetch)
+                card_w = 850 if cols == 1 else (418 if cols == 2 else 274)
+                pct = "100" if cols == 1 else ("49" if cols == 2 else "32")
+                parts = []
+                for idx, rec in enumerate(resolved):
+                    card_attrs = {k: v for k, v in attrs.items() if k != "out"}
+                    card_attrs.pop("link", None)
+                    href = f"https://github.com/{rec['repo']}" if "/" in rec["repo"] else None
+                    kw = dict(common_kw, items=[rec], columns=1, auto_fetch=False, width=card_w)
+                    tag = self._render_asset_markup(
+                        generate_repocard, kw, card_attrs, f"repocard-{theme}",
+                        alt=rec["repo"], is_full_width=False, link=href,
+                    )
+                    tag = tag.replace("<img ", f'<img width="{pct}%" ')
+                    parts.append(tag)
+                return '<div align="center">\n' + "\n&nbsp;\n".join(parts) + "\n</div>"
+
+            kwargs = dict(common_kw, items=items or None, repos=repos, columns=cols, auto_fetch=auto_fetch, width=base_w)
+            return self._render_asset_markup(generate_repocard, kwargs, attrs, f"repocard-{theme}", alt="Repositories", is_full_width=True)
+
+        repocard_block_regex = re.compile(
+            r'<!--\s*(?:pixel-kit|readme-kit):repocard\s*(.*?)\s*-->((?:(?!<!--\s*/?(?:pixel-kit|readme-kit):repocard)[\s\S])*?)<!--\s*/(?:pixel-kit|readme-kit):repocard\s*-->',
+            re.IGNORECASE
+        )
+        text = repocard_block_regex.sub(
+            lambda m: _emit_repocards(parse_directive_attrs(m.group(1)), items=_parse_item_lines(m.group(2), ("card", "item"))),
+            text,
+        )
+
+        repocard_single_regex = re.compile(r'<!--\s*(?:pixel-kit|readme-kit):repocard\s+(.*?)\s*-->', re.IGNORECASE)
+        text = repocard_single_regex.sub(
+            lambda m: _emit_repocards(parse_directive_attrs(m.group(1)), repos=parse_directive_attrs(m.group(1)).get("repos")),
+            text,
+        )
+
         self.cache.save()
         return text
 
@@ -1163,7 +1398,8 @@ class MarkdownCompiler:
         with open(input_filepath, "r", encoding="utf-8") as f:
             template_content = f.read()
 
-        compiled_content = self.compile_text(template_content)
+        template_dir = os.path.dirname(os.path.abspath(input_filepath))
+        compiled_content = self.compile_text(template_content, template_dir=template_dir)
 
         os.makedirs(os.path.dirname(os.path.abspath(output_filepath)), exist_ok=True)
         with open(output_filepath, "w", encoding="utf-8") as f:

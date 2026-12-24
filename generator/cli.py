@@ -36,6 +36,12 @@ from generator.engine import (
     generate_social,
     generate_starchart,
     generate_profile_card,
+    generate_filetree,
+    generate_features,
+    generate_flow,
+    generate_benchmark,
+    generate_comparison,
+    generate_repocard,
     validate_svg
 )
 from generator.themes import normalize_style_and_theme, VALID_STYLES
@@ -739,6 +745,135 @@ def build_parser():
     p_prf.add_argument("--fetch-github", action="store_true", help="Fetch bio, name, location and repos count from GitHub API")
     p_prf.add_argument("--output", "-o", help="Target SVG destination path")
     p_prf.set_defaults(func=cmd_profile)
+
+    def _load_json_or_none(raw):
+        import json
+        if not raw:
+            return None
+        if os.path.isfile(raw):
+            with open(raw, "r", encoding="utf-8") as f:
+                return json.load(f)
+        return json.loads(raw)
+
+    def _add_common(p):
+        p.add_argument("--style", choices=style_choices, default="modern", help="Geometry style (modern; pixel/sketch warn and fallback)")
+        p.add_argument("--theme", help="Color palette theme")
+        p.add_argument("--mode", choices=mode_choices, default="auto", help="Theme mode")
+        p.add_argument("--preset", help="Named palette preset or path to JSON")
+        p.add_argument("--primary", help="Primary brand hex color")
+        p.add_argument("--accent", help="Secondary accent hex color")
+        p.add_argument("--width", type=int, default=850, help="SVG viewBox width (default: 850)")
+        p.add_argument("--output", "-o", help="Target SVG destination path")
+
+    def cmd_filetree(args):
+        style, theme = normalize_style_and_theme(getattr(args, "style", None), getattr(args, "theme", None))
+        handle_cli_output(args, generate_filetree, {
+            "path": args.path, "depth": args.depth, "ignore": args.ignore, "limit": args.limit,
+            "title": args.title, "highlight": args.highlight, "max_rows": args.max_rows,
+            "width": args.width, "style": style, "theme": theme,
+            "primary": args.primary, "accent": args.accent, "preset": args.preset,
+        }, f"filetree-{theme}")
+
+    p_ft = subparsers.add_parser("filetree", help="Generate Modern project directory tree SVG")
+    _add_common(p_ft)
+    p_ft.add_argument("--path", default=".", help="Directory path to scan (default: .)")
+    p_ft.add_argument("--depth", type=int, default=2, help="Scan depth (default: 2)")
+    p_ft.add_argument("--ignore", help="Extra comma-separated ignore patterns")
+    p_ft.add_argument("--limit", type=int, default=0, help="Max entries per directory (0 = unlimited)")
+    p_ft.add_argument("--title", default="PROJECT STRUCTURE", help="Header title")
+    p_ft.add_argument("--highlight", help="Comma-separated paths/names to highlight")
+    p_ft.add_argument("--max-rows", type=int, default=40, help="Max rendered rows (default: 40)")
+    p_ft.set_defaults(func=cmd_filetree)
+
+    def cmd_features(args):
+        style, theme = normalize_style_and_theme(getattr(args, "style", None), getattr(args, "theme", None))
+        handle_cli_output(args, generate_features, {
+            "items": _load_json_or_none(args.items), "columns": args.columns,
+            "title": args.title, "subtitle": args.subtitle,
+            "width": args.width, "style": style, "theme": theme,
+            "primary": args.primary, "accent": args.accent, "preset": args.preset,
+        }, f"features-{theme}")
+
+    p_feat = subparsers.add_parser("features", help="Generate Modern bento feature cards grid")
+    _add_common(p_feat)
+    p_feat.add_argument("--items", help="JSON string or path to JSON list of feature dicts")
+    p_feat.add_argument("--columns", type=int, default=3, help="Number of columns (1-4)")
+    p_feat.add_argument("--title", help="Optional section title")
+    p_feat.add_argument("--subtitle", help="Optional section subtitle")
+    p_feat.set_defaults(func=cmd_features)
+
+    def cmd_flow(args):
+        style, theme = normalize_style_and_theme(getattr(args, "style", None), getattr(args, "theme", None))
+        handle_cli_output(args, generate_flow, {
+            "items": _load_json_or_none(args.items), "layout": args.layout,
+            "title": args.title, "subtitle": args.subtitle, "animate": not args.no_animate,
+            "width": args.width, "style": style, "theme": theme,
+            "primary": args.primary, "accent": args.accent, "preset": args.preset,
+        }, f"flow-{theme}")
+
+    p_flw = subparsers.add_parser("flow", help="Generate Modern pipeline or layered architecture diagram")
+    _add_common(p_flw)
+    p_flw.add_argument("--items", help="JSON string or path to JSON list of node/layer dicts")
+    p_flw.add_argument("--layout", choices=["pipeline", "layers"], default="pipeline")
+    p_flw.add_argument("--title", default="ARCHITECTURE", help="Header title")
+    p_flw.add_argument("--subtitle", help="Optional header subtitle")
+    p_flw.add_argument("--no-animate", action="store_true", help="Disable dashed flow animation")
+    p_flw.set_defaults(func=cmd_flow)
+
+    def cmd_benchmark(args):
+        style, theme = normalize_style_and_theme(getattr(args, "style", None), getattr(args, "theme", None))
+        handle_cli_output(args, generate_benchmark, {
+            "items": _load_json_or_none(args.items), "title": args.title, "unit": args.unit,
+            "lower_is_better": not args.higher_is_better, "caption": args.caption,
+            "compare": args.compare, "sort": args.sort,
+            "width": args.width, "style": style, "theme": theme,
+            "primary": args.primary, "accent": args.accent, "preset": args.preset,
+        }, f"benchmark-{theme}")
+
+    p_bmk = subparsers.add_parser("benchmark", help="Generate Modern horizontal benchmark bar chart")
+    _add_common(p_bmk)
+    p_bmk.add_argument("--items", help="JSON string or path to JSON list of {label,value,highlight}")
+    p_bmk.add_argument("--title", default="BENCHMARK", help="Header title")
+    p_bmk.add_argument("--unit", default="", help="Value unit suffix (e.g. s, ms, req/s)")
+    p_bmk.add_argument("--higher-is-better", action="store_true", help="Invert comparison (higher wins)")
+    p_bmk.add_argument("--caption", help="Optional subtitle / methodology note")
+    p_bmk.add_argument("--compare", choices=["second", "slowest"], default="second")
+    p_bmk.add_argument("--sort", choices=["none", "asc", "desc"], default="none")
+    p_bmk.set_defaults(func=cmd_benchmark)
+
+    def cmd_comparison(args):
+        style, theme = normalize_style_and_theme(getattr(args, "style", None), getattr(args, "theme", None))
+        handle_cli_output(args, generate_comparison, {
+            "columns": args.columns, "rows": _load_json_or_none(args.rows),
+            "title": args.title, "subtitle": args.subtitle,
+            "width": args.width, "style": style, "theme": theme,
+            "primary": args.primary, "accent": args.accent, "preset": args.preset,
+        }, f"comparison-{theme}")
+
+    p_cmp = subparsers.add_parser("comparison", help="Generate Modern feature comparison matrix")
+    _add_common(p_cmp)
+    p_cmp.add_argument("--columns", help="Comma-separated columns (suffix * to highlight)")
+    p_cmp.add_argument("--rows", help="JSON string or path to JSON list of {feature,values}")
+    p_cmp.add_argument("--title", default="COMPARISON", help="Header title")
+    p_cmp.add_argument("--subtitle", help="Optional header subtitle")
+    p_cmp.set_defaults(func=cmd_comparison)
+
+    def cmd_repocard(args):
+        style, theme = normalize_style_and_theme(getattr(args, "style", None), getattr(args, "theme", None))
+        handle_cli_output(args, generate_repocard, {
+            "items": _load_json_or_none(args.items), "repos": args.repos,
+            "columns": args.columns, "auto_fetch": args.fetch_github,
+            "width": args.width, "style": style, "theme": theme,
+            "primary": args.primary, "accent": args.accent, "preset": args.preset,
+        }, f"repocard-{theme}")
+
+    p_rpc = subparsers.add_parser("repocard", help="Generate Modern GitHub repository showcase cards")
+    _add_common(p_rpc)
+    p_rpc.add_argument("--repos", help="Comma-separated owner/repo list")
+    p_rpc.add_argument("--items", help="JSON string or path to JSON list of repo dicts")
+    p_rpc.add_argument("--columns", type=int, default=2, help="Number of columns (1-3)")
+    p_rpc.add_argument("--fetch-github", action="store_true", help="Hydrate missing fields from GitHub API")
+    p_rpc.set_defaults(func=cmd_repocard)
 
     return parser
 

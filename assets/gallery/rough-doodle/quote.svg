@@ -3,36 +3,36 @@
     <style>
       
       :root {
-        --bg-glass: rgba(18, 18, 18, 0.95);
-        --bg-panel: rgba(28, 28, 28, 0.90);
-        --border-chassis: #E0E0E0;
-        --primary: #A78BFA;
-        --accent: #6EE7B7;
-        --tertiary: #FDE047;
-        --title-front: #F3F4F6;
-        --title-mid: #E0E0E0;
-        --title-dark: #A78BFA;
-        --text-main: #F3F4F6;
-        --text-dim: #9CA3AF;
-        --status: #6EE7B7;
-        --warning: #FDE047;
+        --bg-glass: #FDFDFD;
+        --bg-panel: #F4F4F5;
+        --border-chassis: #1F2937;
+        --primary: #4F46E5;
+        --accent: #059669;
+        --tertiary: #D97706;
+        --title-front: #111827;
+        --title-mid: #374151;
+        --title-dark: #4F46E5;
+        --text-main: #111827;
+        --text-dim: #4B5563;
+        --status: #059669;
+        --warning: #D97706;
         --grid-op: 0.06;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg-glass: rgba(18, 18, 18, 0.95);
-          --bg-panel: rgba(28, 28, 28, 0.90);
-          --border-chassis: #E0E0E0;
-          --primary: #A78BFA;
-          --accent: #6EE7B7;
-          --tertiary: #FDE047;
-          --title-front: #F3F4F6;
-          --title-mid: #E0E0E0;
-          --title-dark: #A78BFA;
-          --text-main: #F3F4F6;
-          --text-dim: #9CA3AF;
-          --status: #6EE7B7;
-          --warning: #FDE047;
+          --bg-glass: rgba(28, 30, 36, 0.95);
+          --bg-panel: rgba(38, 41, 50, 0.90);
+          --border-chassis: #94A3B8;
+          --primary: #818CF8;
+          --accent: #34D399;
+          --tertiary: #FBBF24;
+          --title-front: #F8FAFC;
+          --title-mid: #94A3B8;
+          --title-dark: #818CF8;
+          --text-main: #F8FAFC;
+          --text-dim: #94A3B8;
+          --status: #34D399;
+          --warning: #FBBF24;
           --grid-op: 0.06;
         }
       }
@@ -56,7 +56,7 @@
       }
       @media (hover: hover) {
         .btn-hover:hover, a:hover polygon, a:hover rect {
-          filter: drop-shadow(0 0 6px var(--primary, #A78BFA));
+          filter: drop-shadow(0 0 6px var(--primary, #4F46E5));
           cursor: pointer;
           transition: filter 0.2s ease;
         }

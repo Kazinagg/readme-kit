@@ -75,6 +75,17 @@ from generator.components.social import (
     generate_starchart,
     generate_profile_card,
 )
+from generator.components.filetree import generate_filetree
+from generator.components.features import generate_features
+from generator.components.flow import generate_flow
+from generator.components.charts import (
+    generate_benchmark,
+    generate_comparison,
+)
+from generator.components.repocard import (
+    generate_repocard,
+    resolve_repocard_items,
+)
 
 __all__ = [
     # Themes
@@ -121,4 +132,11 @@ __all__ = [
     "generate_social",
     "generate_starchart",
     "generate_profile_card",
+    "generate_filetree",
+    "generate_features",
+    "generate_flow",
+    "generate_benchmark",
+    "generate_comparison",
+    "generate_repocard",
+    "resolve_repocard_items",
 ]

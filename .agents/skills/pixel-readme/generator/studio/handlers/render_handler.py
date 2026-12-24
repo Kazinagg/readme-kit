@@ -21,6 +21,12 @@ from generator.engine import (
     generate_social,
     generate_starchart,
     generate_profile_card,
+    generate_filetree,
+    generate_features,
+    generate_flow,
+    generate_benchmark,
+    generate_comparison,
+    generate_repocard,
 )
 from generator.themes import normalize_style_and_theme
 
@@ -193,6 +199,86 @@ def handle_render_request(handler, query: Dict[str, list]) -> None:
                 style=style, theme=theme, mode=mode, preset=preset, primary=primary, accent=accent,
                 name=p_name, role=p_role, bio=p_bio, status=p_stat, location=p_loc, badge=p_bdg
             )
+        elif btype in ("filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard"):
+            from generator.compiler import parse_directive_attrs
+
+            def _parse_lines(raw_text, prefixes=()):
+                out = []
+                for line in (raw_text or "").splitlines():
+                    line = line.strip()
+                    if not line:
+                        continue
+                    if line.startswith(("-", "*")):
+                        line = line[1:].strip()
+                    for pfx in prefixes:
+                        if line.lower().startswith(pfx):
+                            rest = line[len(pfx):]
+                            if not rest or rest[0].isspace():
+                                line = rest.strip()
+                                break
+                    ia = parse_directive_attrs(line)
+                    if ia:
+                        out.append(ia)
+                return out
+
+            common_kw = dict(style=style, theme=theme, mode=mode, preset=preset, primary=primary, accent=accent)
+            if btype == "filetree":
+                ft_text = body or query.get("text", [None])[0]
+                if not ft_text and not query.get("path", [None])[0]:
+                    ft_text = "readme-kit/\n├── generator/        # Core SVG engine\n│   ├── components/   # Block renderers\n│   └── compiler.py   # Directive compiler *\n├── tests/            # Automated suites\n└── README.md"
+                svg = generate_filetree(
+                    text=ft_text,
+                    title=title or query.get("title", ["PROJECT STRUCTURE"])[0],
+                    highlight=query.get("highlight", [None])[0],
+                    **common_kw,
+                )
+            elif btype in ("features", "bento"):
+                parsed = _parse_lines(body or items, ("feature", "card", "item"))
+                svg = generate_features(
+                    items=parsed or None,
+                    columns=cols_val if cols_val and 1 <= cols_val <= 4 else 3,
+                    title=title or None,
+                    subtitle=subtitle or None,
+                    **common_kw,
+                )
+            elif btype in ("flow", "architecture"):
+                parsed = _parse_lines(body or items, ("node", "stage", "step", "item"))
+                lay = query.get("layout", ["pipeline"])[0]
+                svg = generate_flow(
+                    items=parsed or None,
+                    layout=lay,
+                    title=title or "ARCHITECTURE",
+                    subtitle=subtitle or None,
+                    **common_kw,
+                )
+            elif btype == "benchmark":
+                parsed = _parse_lines(body or items, ("bar", "row", "item"))
+                svg = generate_benchmark(
+                    items=parsed or None,
+                    title=title or "BENCHMARK",
+                    unit=query.get("unit", ["s"])[0],
+                    lower_is_better=query.get("lower_is_better", ["true"])[0].lower() not in ("false", "0", "no"),
+                    caption=query.get("caption", [subtitle or None])[0],
+                    **common_kw,
+                )
+            elif btype == "comparison":
+                parsed = _parse_lines(body or items, ("row", "item"))
+                svg = generate_comparison(
+                    columns=query.get("columns", [None])[0],
+                    rows=parsed or None,
+                    title=title or "COMPARISON",
+                    subtitle=subtitle or None,
+                    **common_kw,
+                )
+            else:  # repocard
+                parsed = _parse_lines(body or items, ("card", "item"))
+                svg = generate_repocard(
+                    items=parsed or None,
+                    repos=query.get("repos", [None])[0] or (repo if repo else None),
+                    columns=cols_val if cols_val and 1 <= cols_val <= 3 else 2,
+                    auto_fetch=False,
+                    **common_kw,
+                )
         else:
             handler.send_error(400, f"Unsupported block type: {btype}")
             return

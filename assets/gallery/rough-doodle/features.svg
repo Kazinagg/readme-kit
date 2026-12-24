@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 180" width="100%" height="100%">
+  <defs>
+    <style>
+      
+      :root {
+        --bg-glass: #FDFDFD;
+        --bg-panel: #F4F4F5;
+        --border-chassis: #1F2937;
+        --primary: #4F46E5;
+        --accent: #059669;
+        --tertiary: #D97706;
+        --title-front: #111827;
+        --title-mid: #374151;
+        --title-dark: #4F46E5;
+        --text-main: #111827;
+        --text-dim: #4B5563;
+        --status: #059669;
+        --warning: #D97706;
+        --grid-op: 0.06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-glass: rgba(28, 30, 36, 0.95);
+          --bg-panel: rgba(38, 41, 50, 0.90);
+          --border-chassis: #94A3B8;
+          --primary: #818CF8;
+          --accent: #34D399;
+          --tertiary: #FBBF24;
+          --title-front: #F8FAFC;
+          --title-mid: #94A3B8;
+          --title-dark: #818CF8;
+          --text-main: #F8FAFC;
+          --text-dim: #94A3B8;
+          --status: #34D399;
+          --warning: #FBBF24;
+          --grid-op: 0.06;
+        }
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg-glass: #FDFDFD;
+          --bg-panel: #F4F4F5;
+          --border-chassis: #1F2937;
+          --primary: #4F46E5;
+          --accent: #059669;
+          --tertiary: #D97706;
+          --title-front: #111827;
+          --title-mid: #374151;
+          --title-dark: #4F46E5;
+          --text-main: #111827;
+          --text-dim: #4B5563;
+          --status: #059669;
+          --warning: #D97706;
+          --grid-op: 0.06;
+        }
+      }
+      @media (hover: hover) {
+        .btn-hover:hover, a:hover polygon, a:hover rect {
+          filter: drop-shadow(0 0 6px var(--primary, #4F46E5));
+          cursor: pointer;
+          transition: filter 0.2s ease;
+        }
+      }
+
+
+    .font-sketch { font-family: 'Virgil', 'Architects Daughter', 'Comic Shanns', 'Kalam', 'Chalkboard SE', 'Comic Sans MS', 'Casual', cursive, sans-serif; }
+    .font-sketch-mono { font-family: 'SF Mono', 'JetBrains Mono', 'Fira Code', Menlo, monospace; }
+    .sketch-hover { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .sketch-hover:hover { opacity: 0.85; transform: scale(1.01); }
+
+    </style>
+    <pattern id="featuresSketch-hatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="var(--primary)" stroke-width="1.3" opacity="0.45" />
+    </pattern>
+    <pattern id="featuresSketch-crosshatch" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="var(--accent)" stroke-width="1.2" opacity="0.4" />
+      <line x1="0" y1="0" x2="12" y2="0" stroke="var(--accent)" stroke-width="1.2" opacity="0.4" />
+    </pattern>
+    <pattern id="featuresSketch-hatch-accent" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="var(--accent)" stroke-width="1.3" opacity="0.5" />
+    </pattern>
+    <linearGradient id="featuresSketch-tape" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#fef08a" stop-opacity="0.25" />
+    </linearGradient>
+  </defs>
+  <text x="8" y="26" fill="var(--primary)" font-size="13.5" font-weight="700" class="font-sketch">★ WHY READMEKIT</text><text x="158.4" y="26" fill="var(--text-dim)" font-size="11" class="font-sketch">// 3 capabilities</text>
+  <g id="sk-feature-0">
+    <rect x="3.0" y="44" width="272.0" height="128" rx="6" fill="var(--bg-glass)" fill-opacity="1.0" />
+    <path d="M -0.07 43.91 Q 137.91 43.63 278.57 43.14" stroke="var(--border-chassis)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 0.41 44.29 Q 139.33 43.76 276.79 43.67" stroke="var(--border-chassis)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 274.23 41.21 Q 275.78 109.49 275.07 175.04" stroke="var(--border-chassis)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 274.75 41.63 Q 273.84 109.15 275.41 175.29" stroke="var(--border-chassis)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 278.58 171.16 Q 137.69 171.4 0.74 172.71" stroke="var(--border-chassis)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 276.8 171.69 Q 139.51 171.94 1.05 172.93" stroke="var(--border-chassis)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 3.06 175.04 Q 3.27 108.98 2.85 41.82" stroke="var(--border-chassis)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 3.41 175.29 Q 2.25 106.68 3.24 42.12" stroke="var(--border-chassis)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    
+    <rect x="19.0" y="59" width="32" height="32" rx="5" fill="var(--bg-panel)" fill-opacity="1.0" />
+    <path d="M 17.52 59.2 Q 36.13 57.25 51.14 58.41" stroke="var(--border-chassis)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 17.94 59.52 Q 36.43 59.86 51.71 58.89" stroke="var(--border-chassis)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 50.94 58.22 Q 49.24 73.95 50.66 92.34" stroke="var(--border-chassis)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 51.31 58.49 Q 51.87 75.3 51.09 92.67" stroke="var(--border-chassis)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 53.08 89.95 Q 33.26 89.98 18.96 90.24" stroke="var(--border-chassis)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 51.34 90.52 Q 35.85 91.28 17.17 90.75" stroke="var(--border-chassis)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 19.56 93.23 Q 20.01 76.72 19.34 58.61" stroke="var(--border-chassis)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 19.81 91.47 Q 17.65 75.96 19.63 56.89" stroke="var(--border-chassis)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <g transform="translate(25.0, 65)" color="var(--primary)"><path d="M11 2L4 11.5H9.5L8.5 18L16 8.5H10.5L11 2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <rect x="213.0" y="60" width="48" height="20" rx="4" fill="var(--bg-panel)" fill-opacity="1.0" />
+    <path d="M 212.37 60.85 Q 236.55 60.26 262.98 59.05" stroke="var(--primary)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 212.66 59.12 Q 236.82 59.25 261.22 59.6" stroke="var(--primary)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 260.64 59.12 Q 260.13 69.85 262.15 80.22" stroke="var(--primary)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 261.07 59.46 Q 261.16 69.59 260.36 80.74" stroke="var(--primary)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 261.99 79.18 Q 236.5 78.28 210.89 79.36" stroke="var(--primary)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 261.33 79.71 Q 238.41 80.84 211.47 79.85" stroke="var(--primary)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 212.33 80.81 Q 212.76 68.55 214.02 58.09" stroke="var(--primary)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 212.83 81.21 Q 214.19 70.62 212.25 58.63" stroke="var(--primary)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" /><text x="237.0" y="74" fill="var(--primary)" font-size="10" font-weight="700" text-anchor="middle" class="font-sketch">FAST</text>
+    <text x="19.0" y="112" fill="var(--text-main)" font-size="13" font-weight="700" class="font-sketch">Incremental Builds</text>
+    <text x="19.0" y="132" fill="var(--text-dim)" font-size="11.5" class="font-sketch">SHA-256 asset cache skips unchanged SVGs</text><text x="19.0" y="148" fill="var(--text-dim)" font-size="11.5" class="font-sketch">for 10-40 ms rebuilds.</text>
+    
+  </g>
+  <g id="sk-feature-1">
+    <rect x="289.0" y="44" width="272.0" height="128" rx="6" fill="var(--bg-glass)" fill-opacity="1.0" />
+    <path d="M 285.89 43.87 Q 423.85 43.56 564.53 43.1" stroke="var(--border-chassis)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 286.37 44.25 Q 425.38 43.81 563.65 44.53" stroke="var(--border-chassis)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 561.31 42.28 Q 559.79 107.5 561.03 175.0" stroke="var(--border-chassis)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 561.61 40.57 Q 561.43 107.86 561.38 175.26" stroke="var(--border-chassis)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 564.54 171.12 Q 425.3 173.01 285.41 171.38" stroke="var(--border-chassis)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 562.77 171.65 Q 424.22 170.65 285.99 171.87" stroke="var(--border-chassis)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 290.14 173.72 Q 287.28 106.99 288.81 41.78" stroke="var(--border-chassis)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 288.35 174.23 Q 289.84 108.26 289.2 42.08" stroke="var(--border-chassis)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    
+    <rect x="305.0" y="59" width="32" height="32" rx="5" fill="var(--bg-panel)" fill-opacity="1.0" />
+    <path d="M 304.04 59.71 Q 319.3 58.01 337.65 58.93" stroke="var(--border-chassis)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 304.35 59.93 Q 321.82 59.25 338.12 59.3" stroke="var(--border-chassis)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 337.45 58.73 Q 336.01 74.72 337.17 92.85" stroke="var(--border-chassis)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 337.72 56.98 Q 337.26 74.69 336.47 92.05" stroke="var(--border-chassis)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 338.3 91.58 Q 321.7 92.41 303.07 90.75" stroke="var(--border-chassis)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 338.64 91.82 Q 319.9 92.21 304.47 90.13" stroke="var(--border-chassis)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 304.78 92.46 Q 304.85 75.56 305.85 56.72" stroke="var(--border-chassis)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 305.19 92.77 Q 304.58 74.01 304.12 57.3" stroke="var(--border-chassis)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <g transform="translate(311.0, 65)" color="var(--primary)"><path d="M10 2.5L16 5V9.5C16 13.3 13.4 16.3 10 17.5C6.6 16.3 4 13.3 4 9.5V5L10 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.3 10L9.2 11.9L12.8 8.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    
+    <text x="305.0" y="112" fill="var(--text-main)" font-size="13" font-weight="700" class="font-sketch">Zero Dependencies</text>
+    <text x="305.0" y="132" fill="var(--text-dim)" font-size="11.5" class="font-sketch">Pure Python stdlib runtime with strict XML</text><text x="305.0" y="148" fill="var(--text-dim)" font-size="11.5" class="font-sketch">validation on every output.</text>
+    
+  </g>
+  <g id="sk-feature-2">
+    <rect x="575.0" y="44" width="272.0" height="128" rx="6" fill="var(--bg-glass)" fill-opacity="1.0" />
+    <path d="M 572.97 44.94 Q 711.46 45.17 849.2 44.18" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 573.23 43.19 Q 710.09 45.4 849.62 44.5" stroke="var(--primary)" stroke-width="1.27" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 847.27 42.24 Q 845.73 107.44 846.99 174.96" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 847.57 42.45 Q 847.48 107.9 847.35 175.23" stroke="var(--primary)" stroke-width="1.27" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 850.5 171.08 Q 711.24 172.95 571.37 171.34" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 848.74 171.62 Q 710.27 170.7 571.95 171.83" stroke="var(--primary)" stroke-width="1.27" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 576.1 173.67 Q 573.22 106.93 575.88 40.45" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 574.32 174.2 Q 575.88 108.31 574.14 41.02" stroke="var(--primary)" stroke-width="1.27" stroke-linecap="round" fill="none" opacity="0.75" />
+    <polygon points="689.0 39, 733.0 39, 729.0 51, 685.0 51" fill="url(#featuresSketch-tape)" stroke="var(--tertiary)" stroke-width="0.7" opacity="0.85"/>
+    <rect x="591.0" y="59" width="32" height="32" rx="5" fill="var(--bg-panel)" fill-opacity="1.0" />
+    <path d="M 589.26 58.94 Q 607.74 60.45 625.28 58.15" stroke="var(--accent)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 589.73 59.31 Q 605.87 60.18 623.5 58.68" stroke="var(--accent)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 622.68 57.95 Q 624.44 73.55 622.4 92.07" stroke="var(--accent)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 623.1 58.28 Q 624.19 75.62 622.88 92.46" stroke="var(--accent)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 624.81 92.09 Q 608.47 89.58 590.7 89.97" stroke="var(--accent)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 625.05 90.31 Q 608.17 91.6 588.96 90.54" stroke="var(--accent)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 591.3 92.97 Q 591.61 76.32 591.07 58.35" stroke="var(--accent)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 591.6 91.26 Q 589.97 76.28 591.42 58.6" stroke="var(--accent)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <g transform="translate(597.0, 65)" color="var(--primary)"><path d="M10 3L17.5 7L10 11L2.5 7L10 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 10.5L10 14.5L17.5 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 13.8L10 17.8L17.5 13.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/></g>
+    
+    <text x="591.0" y="112" fill="var(--primary)" font-size="13" font-weight="700" class="font-sketch">Adaptive Theming</text>
+    <text x="591.0" y="132" fill="var(--text-dim)" font-size="11.5" class="font-sketch">Automatic dark/light CSS variables tuned for</text><text x="591.0" y="148" fill="var(--text-dim)" font-size="11.5" class="font-sketch">native GitHub rendering.</text>
+    <path d="M 830.5,150.0 L 834.0,160.6 L 825.9,153.8 L 836.7,154.5 L 827.1,159.9 L 830.7,150.7" stroke="var(--tertiary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="var(--tertiary)" />
+  </g>
+</svg>

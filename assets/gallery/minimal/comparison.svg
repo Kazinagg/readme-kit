@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 290" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      :root {
+        --bg-glass: rgba(15, 18, 30, 0.85);
+        --bg-panel: rgba(22, 27, 46, 0.80);
+        --border-chassis: rgba(41, 46, 66, 0.85);
+        --primary: #4F8BFF;
+        --accent: #A855F7;
+        --tertiary: #06B6D4;
+        --title-front: #4F8BFF;
+        --title-mid: #2563EB;
+        --title-dark: #1E3A8A;
+        --text-main: #F1F5F9;
+        --text-dim: #94A3B8;
+        --status: #10B981;
+        --warning: #F59E0B;
+        --grid-op: 0.08;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-glass: rgba(15, 18, 30, 0.85);
+          --bg-panel: rgba(22, 27, 46, 0.80);
+          --border-chassis: rgba(41, 46, 66, 0.85);
+          --primary: #4F8BFF;
+          --accent: #A855F7;
+          --tertiary: #06B6D4;
+          --title-front: #4F8BFF;
+          --title-mid: #2563EB;
+          --title-dark: #1E3A8A;
+          --text-main: #F1F5F9;
+          --text-dim: #94A3B8;
+          --status: #10B981;
+          --warning: #F59E0B;
+          --grid-op: 0.08;
+        }
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg-glass: #F8FAFC;
+          --bg-panel: #F1F5F9;
+          --border-chassis: #E2E8F0;
+          --primary: #1D4ED8;
+          --accent: #6D28D9;
+          --tertiary: #0891B2;
+          --title-front: #1D4ED8;
+          --title-mid: #1E40AF;
+          --title-dark: #0F172A;
+          --text-main: #0F172A;
+          --text-dim: #64748B;
+          --status: #16A34A;
+          --warning: #D97706;
+          --grid-op: 0.10;
+        }
+      }
+      @media (hover: hover) {
+        .btn-hover:hover, a:hover polygon, a:hover rect {
+          filter: drop-shadow(0 0 6px var(--primary, #4F8BFF));
+          cursor: pointer;
+          transition: filter 0.2s ease;
+        }
+      }
+
+
+    .font-px-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+
+    </style>
+  </defs>
+  <rect x="1" y="2" width="848" height="286" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1"/>
+  <line x1="1" y1="2" x2="849" y2="2" stroke="var(--primary)" stroke-width="2"/>
+  <rect x="841" y="8" width="2" height="2" fill="var(--primary)"/>
+  <text x="18" y="28" fill="var(--title-front)" font-size="12" font-weight="700" letter-spacing="0.5px" class="font-px-mono">▪ COMPARISON</text><text x="117.5" y="28" fill="var(--text-dim)" font-size="11" class="font-px-mono"> / 4 OPTIONS</text>
+  <line x1="16" y1="46" x2="834" y2="46" stroke="var(--border-chassis)" stroke-width="1" stroke-dasharray="4 3"/>
+  <rect x="298.0" y="56" width="126.5" height="210" fill="var(--bg-glass)" stroke="var(--primary)" stroke-width="1.5"/><line x1="298.0" y1="56" x2="424.5" y2="56" stroke="var(--primary)" stroke-width="2.5"/>
+  <text x="26" y="77" fill="var(--text-dim)" font-size="10.5" font-weight="700" class="font-px-mono">FEATURE</text><text x="361.2" y="77" fill="var(--primary)" font-size="10.5" font-weight="700" text-anchor="middle" class="font-px-mono">[ READMEKIT ]</text><text x="495.8" y="77" fill="var(--text-dim)" font-size="10.5" font-weight="600" text-anchor="middle" class="font-px-mono">SHIELDS.IO</text><text x="630.2" y="77" fill="var(--text-dim)" font-size="10.5" font-weight="600" text-anchor="middle" class="font-px-mono">README-STATS</text><text x="764.8" y="77" fill="var(--text-dim)" font-size="10.5" font-weight="600" text-anchor="middle" class="font-px-mono">MANUAL HTML</text>
+  <text x="26" y="119.0" fill="var(--text-main)" font-size="11" class="font-px-mono">Theme-aware SVG (dark / light)</text><rect x="353.2" y="107.0" width="16" height="16" fill="var(--status)" fill-opacity="0.18" stroke="var(--status)" stroke-width="1.2"/><text x="361.2" y="119.0" fill="var(--status)" font-size="11" font-weight="700" text-anchor="middle" class="font-px-mono">✓</text><rect x="487.8" y="107.0" width="16" height="16" fill="var(--warning)" fill-opacity="0.18" stroke="var(--warning)" stroke-width="1.2"/><text x="495.8" y="119.0" fill="var(--warning)" font-size="11" font-weight="700" text-anchor="middle" class="font-px-mono">~</text><rect x="622.2" y="107.0" width="16" height="16" fill="var(--status)" fill-opacity="0.18" stroke="var(--status)" stroke-width="1.2"/><text x="630.2" y="119.0" fill="var(--status)" font-size="11" font-weight="700" text-anchor="middle" class="font-px-mono">✓</text><rect x="756.8" y="107.0" width="16" height="16" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="1"/><text x="764.8" y="119.0" fill="var(--text-dim)" font-size="11" text-anchor="middle" class="font-px-mono">×</text><line x1="18" y1="132" x2="832" y2="132" stroke="var(--border-chassis)" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/><text x="26" y="153.0" fill="var(--text-main)" font-size="11" class="font-px-mono">Zero external runtime service</text><rect x="353.2" y="141.0" width="16" height="16" fill="var(--status)" fill-opacity="0.18" stroke="var(--status)" stroke-width="1.2"/><text x="361.2" y="153.0" fill="var(--status)" font-size="11" font-weight="700" text-anchor="middle" class="font-px-mono">✓</text><rect x="487.8" y="141.0" width="16" height="16" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="1"/><text x="495.8" y="153.0" fill="var(--text-dim)" font-size="11" text-anchor="middle" class="font-px-mono">×</text><rect x="622.2" y="141.0" width="16" height="16" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="1"/><text x="630.2" y="153.0" fill="var(--text-dim)" font-size="11" text-anchor="middle" class="font-px-mono">×</text><rect x="756.8" y="141.0" width="16" height="16" fill="var(--status)" fill-opacity="0.18" stroke="var(--status)" stroke-width="1.2"/><text x="764.8" y="153.0" fill="var(--status)" font-size="11" font-weight="700" text-anchor="middle" class="font-px-mono">✓</text><line x1="18" y1="166" x2="832" y2="166" stroke="var(--border-chassis)" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/><text x="26" y="187.0" fill="var(--text-main)" font-size="11" class="font-px-mono">Full-width layout blocks</text><rect x="353.2" y="175.0" width="16" height="16" fill="var(--status)" fill-opacity="0.18" stroke="var(--status)" stroke-width="1.2"/><text x="361.2" y="187.0" fill="var(--status)" font-size="11" font-weight="700" text-anchor="middle" class="font-px-mono">✓</text><rect x="487.8" y="175.0" width="16" height="16" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="1"/><text x="495.8" y="187.0" fill="var(--text-dim)" font-size="11" text-anchor="middle" class="font-px-mono">×</text><rect x="622.2" y="175.0" width="16" height="16" fill="var(--warning)" fill-opacity="0.18" stroke="var(--warning)" stroke-width="1.2"/><text x="630.2" y="187.0" fill="var(--warning)" font-size="11" font-weight="700" text-anchor="middle" class="font-px-mono">~</text><rect x="756.8" y="175.0" width="16" height="16" fill="var(--status)" fill-opacity="0.18" stroke="var(--status)" stroke-width="1.2"/><text x="764.8" y="187.0" fill="var(--status)" font-size="11" font-weight="700" text-anchor="middle" class="font-px-mono">✓</text><line x1="18" y1="200" x2="832" y2="200" stroke="var(--border-chassis)" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/><text x="26" y="221.0" fill="var(--text-main)" font-size="11" class="font-px-mono">Offline / CI deterministic build</text><rect x="353.2" y="209.0" width="16" height="16" fill="var(--status)" fill-opacity="0.18" stroke="var(--status)" stroke-width="1.2"/><text x="361.2" y="221.0" fill="var(--status)" font-size="11" font-weight="700" text-anchor="middle" class="font-px-mono">✓</text><rect x="487.8" y="209.0" width="16" height="16" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="1"/><text x="495.8" y="221.0" fill="var(--text-dim)" font-size="11" text-anchor="middle" class="font-px-mono">×</text><rect x="622.2" y="209.0" width="16" height="16" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="1"/><text x="630.2" y="221.0" fill="var(--text-dim)" font-size="11" text-anchor="middle" class="font-px-mono">×</text><rect x="756.8" y="209.0" width="16" height="16" fill="var(--status)" fill-opacity="0.18" stroke="var(--status)" stroke-width="1.2"/><text x="764.8" y="221.0" fill="var(--status)" font-size="11" font-weight="700" text-anchor="middle" class="font-px-mono">✓</text><line x1="18" y1="234" x2="832" y2="234" stroke="var(--border-chassis)" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/><text x="26" y="255.0" fill="var(--text-main)" font-size="11" class="font-px-mono">Cost</text><text x="361.2" y="255.0" fill="var(--title-front)" font-size="10.5" font-weight="700" text-anchor="middle" class="font-px-mono">Free</text><text x="495.8" y="255.0" fill="var(--text-dim)" font-size="10.5" font-weight="500" text-anchor="middle" class="font-px-mono">Free</text><text x="630.2" y="255.0" fill="var(--text-dim)" font-size="10.5" font-weight="500" text-anchor="middle" class="font-px-mono">Free</text><text x="764.8" y="255.0" fill="var(--text-dim)" font-size="10.5" font-weight="500" text-anchor="middle" class="font-px-mono">Free</text>
+</svg>
