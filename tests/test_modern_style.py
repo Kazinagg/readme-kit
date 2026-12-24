@@ -205,6 +205,53 @@ Content inside modern window.
                 root = ET.fromstring(content)
                 self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
 
+    def test_modern_window_uses_direct_capping_outside_table(self):
+        combos = [
+            ("modern", "modern-clean"),
+            ("modern", "slate-dark"),
+            ("modern", "nordic-frost"),
+            ("modern", "linear-violet"),
+            ("modern", "emerald-clean"),
+            ("modern", "modern-slate"),
+            ("modern", "clean-mono"),
+            (None, "modern-clean"),
+            (None, "slate-dark"),
+            ("slate-dark", None),
+        ]
+        for style, theme in combos:
+            with self.subTest(style=style, theme=theme):
+                attrs = []
+                if style is not None:
+                    attrs.append(f'style="{style}"')
+                if theme is not None:
+                    attrs.append(f'theme="{theme}"')
+                md_input = (
+                    f'<!-- readme-kit:window {" ".join(attrs)} title="MODERN WIN" -->\n'
+                    "Window body content.\n"
+                    "<!-- /readme-kit:window -->\n"
+                )
+                compiled = self.compiler.compile_text(md_input)
+                self.assertNotIn('<td width="100%" align="center">', compiled)
+                self.assertIn('<table width="100%">', compiled)
+                self.assertIn('<td width="2000">', compiled)
+                top_idx = compiled.index("frame-top-")
+                table_idx = compiled.index('<table width="100%">')
+                table_end_idx = compiled.index("</table>")
+                bot_idx = compiled.index("frame-bottom-")
+                self.assertLess(top_idx, table_idx)
+                self.assertLess(table_end_idx, bot_idx)
+
+    def test_minimal_and_sketch_windows_keep_monolith_table(self):
+        for style, theme in [("pixel", "minimal"), ("sketch", "rough-doodle")]:
+            with self.subTest(style=style, theme=theme):
+                md_input = (
+                    f'<!-- readme-kit:window style="{style}" theme="{theme}" title="MONO WIN" -->\n'
+                    "Monolith body content.\n"
+                    "<!-- /readme-kit:window -->\n"
+                )
+                compiled = self.compiler.compile_text(md_input)
+                self.assertIn('<td width="100%" align="center">', compiled)
+
 
 class TestModernTemplates(unittest.TestCase):
     """Verifies that modern templates exist and can be scaffolded."""

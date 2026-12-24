@@ -344,7 +344,14 @@ class MarkdownCompiler:
                 is_full_width=True
             )
 
-            if style.lower() in ("minimal", "modern", "sketch") or theme.lower() in ("minimal", "clean-mono", "academic-paper", "corporate-blue", "swiss-mono", "executive-slate", "slate-dark", "nordic-frost", "linear-violet", "emerald-clean", "modern-slate", "excali-dark", "whiteboard", "notebook-graph", "blueprint-sketch"):
+            monolith_themes = (
+                "minimal", "clean-mono", "academic-paper", "corporate-blue",
+                "swiss-mono", "executive-slate",
+                "excali-dark", "whiteboard", "notebook-graph", "blueprint-sketch",
+            )
+            if style.lower() != "modern" and (
+                style.lower() in ("minimal", "sketch") or theme.lower() in monolith_themes
+            ):
                 # Integrated 3-row single table monolith
                 return f"""<table width="100%">
 <tr>
@@ -366,7 +373,7 @@ class MarkdownCompiler:
 </tr>
 </table>"""
             else:
-                # Direct capping 1-cell table
+                # Direct capping 1-cell table (caps outside table — pixel & modern)
                 return f"""{rendered_top}
 
 <table width="100%">
