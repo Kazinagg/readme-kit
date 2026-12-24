@@ -77,7 +77,5 @@
   </defs>
   <!-- Crisp 1px top hairline -->
   <line x1="0" y1="0.5" x2="850" y2="0.5" stroke="var(--gh-border)" stroke-width="1" opacity="0.55"/>
-  <!-- Ultra-slim single-line status & action -->
-  <text x="2" y="11.5" fill="var(--text-dim)" font-size="8.5" font-weight="500" opacity="0.75" class="font-mono">MODERN // READY</text>
-  <text x="848" y="11.5" fill="var(--primary)" font-size="8.5" font-weight="600" text-anchor="end" class="font-sans">▲ TOP</text>
+  <text x="848" y="11.5" text-anchor="end" font-size="8.5" class="font-mono"><tspan fill="var(--text-dim)" opacity="0.72">MODERN // READY  ·  </tspan><tspan fill="var(--primary)" font-weight="600" class="font-sans">↑ TOP</tspan></text>
 </svg>

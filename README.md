@@ -1,31 +1,32 @@
 <div id="top"></div>
 
-# Тест: исправление скроллбара и тонкие футеры (`1.3c` Soft Muted сверху)
+# Тест: вариации наполнения для `F4` (18px) и `F1` (14px)
 
-> **Причина горизонтального скроллбара найдена и исправлена:**
-> Атрибут `align="left"` внутри `<td>` заставляет GitHub добавлять `padding-right: 20px` + `box-sizing: content-box` к `<img>`. При `width="100%"` картинка внутри ячейки (`810px` контента) становилась `830px` + padding, распирая таблицу до **`844px > 838px` (`+6px` overflow)**.
->
-> **Решение:**
-> - На **верхней крышке** (вне таблицы) оставляем `align="left"` — там `overflow` нет и стык ровно **`0px`**.
-> - Внутри `<td>` **убираем `align="left"`** — скроллбар исчезает полностью (`838 / 838`).
->
-> Во всех примерах сверху используется **`1.3c Soft Muted`** ([test-top-seam-muted.svg](assets/generated/test-top-seam-muted.svg)). Ветка `main` не затронута.
+> Во всех примерах:
+> - Сверху **`1.3c Soft Muted`** ([test-top-seam-muted.svg](assets/generated/test-top-seam-muted.svg)) с `align="left"` (`0px` стык, без скроллбара).
+> - Внутри `<td>` **без `align="left"`** (скроллбара нет, `scrollWidth === clientWidth`).
+> - Ветка `main` не затронута.
 
 ## Сводная таблица
 
-| № | Футер | Высота viewBox | `align` внутри `<td>` | Особенность |
-| :-: | :--- | :-: | :-: | :--- |
-| **F0** | Без футера (эталон) | — | — | Для сравнения минимального нижнего отступа |
-| **F1** | Slim 14px (стандарт) | `14px` | нет | 1px разделитель + статус слева + `▲ TOP` справа |
-| **F2** | Slim 14px (`align="bottom"`) | `14px` | `bottom` | Проверка: убирает ли `align="bottom"` ~3–4px inline-зазор снизу БЕЗ скроллбара |
-| **F3** | Slim 16px с LED-точкой | `16px` | `bottom` | Затухающая линия + зелёная LED-точка + `▲ RETURN TO TOP` |
-| **F4** | Slim 18px с мягким акцентом `1.3c` | `18px` | `bottom` | Тот же приглушённый градиент, что и у верхней крышки `1.3c` |
-| **F5** | Slim 14px без линии | `14px` | `bottom` | Ультра-минималистичный текст справа без разделительной линии |
-| **F6** | Slim 16px с мини-пилюлей | `16px` | `bottom` | Тонкая линия + мини-pill `▲ TOP` справа |
+| № | Семейство | Высота | Наполнение |
+| :-: | :---: | :-: | :--- |
+| **F4-1** | F4 (акцент `1.3c`) | `18px` | `● MODERN // READY` слева · `▲ RETURN TO TOP` справа |
+| **F4-2** | F4 (акцент `1.3c`) | `18px` | `● ONLINE` слева · `UTF-8 · MARKDOWN · AUTO-THEME` по центру · `▲ TOP` справа |
+| **F4-3** | F4 (акцент `1.3c`) | `18px` | По центру: `· ▲ RETURN TO TOP ·` |
+| **F4-4** | F4 (акцент `1.3c`) | `18px` | Справа: `STATUS: NOMINAL` + мини-pill `▲ TOP` |
+| **F4-5** | F4 (акцент `1.3c`) | `18px` | DevTools-стиль: `✓ READY · v5.2` слева · `↑ BACK TO TOP` справа |
+| **F1-1** | F1 (нейтральный) | `14px` | `MODERN // READY` слева · `▲ TOP` справа |
+| **F1-2** | F1 (нейтральный) | `14px` | По центру: `↑ BACK TO TOP` |
+| **F1-3** | F1 (нейтральный) | `14px` | `● READY` слева · `↑ TOP` справа |
+| **F1-4** | F1 (нейтральный) | `14px` | Только справа: `MODERN // READY · ↑ TOP` |
+| **F1-5** | F1 (нейтральный) | `14px` | `EOF // SECTION` слева · `· · ·` по центру · `↑ TOP` справа |
 
 ---
 
-### F0 — Для сравнения: без футера
+## Часть 1 — Вариации наполнения для `F4` (18px, с мягким акцентом `1.3c`)
+
+### F4-1 — Split: LED-точка + статус слева, `▲ RETURN TO TOP` справа
 
 <div><img src="assets/generated/test-top-seam-muted.svg" align="left" width="100%" /></div>
 <table width="100%">
@@ -34,16 +35,13 @@
 
 ### CORE // MODERN WINDOW
 
-Контент внутри окна остаётся полноценным копируемым Markdown:
-
-- Заголовки, списки и ссылки рендерятся нативно.
-- Код удобно копировать кнопкой GitHub.
-- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+Контент внутри окна остаётся полноценным копируемым Markdown.
 
 ```bash
-readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
 readme-kit compile
 ```
+
+<div><a href="#top"><img src="assets/generated/test-f4-split.svg" width="100%" /></a></div>
 
 </td>
 </tr>
@@ -51,7 +49,7 @@ readme-kit compile
 
 ---
 
-### F1 — Slim 14px (без `align`, стандарт)
+### F4-2 — Three-zone: статус слева, метаданные по центру, `▲ TOP` справа
 
 <div><img src="assets/generated/test-top-seam-muted.svg" align="left" width="100%" /></div>
 <table width="100%">
@@ -60,18 +58,13 @@ readme-kit compile
 
 ### CORE // MODERN WINDOW
 
-Контент внутри окна остаётся полноценным копируемым Markdown:
-
-- Заголовки, списки и ссылки рендерятся нативно.
-- Код удобно копировать кнопкой GitHub.
-- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+Контент внутри окна остаётся полноценным копируемым Markdown.
 
 ```bash
-readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
 readme-kit compile
 ```
 
-<div><a href="#top"><img src="assets/generated/test-footer-slim-14.svg" width="100%" /></a></div>
+<div><a href="#top"><img src="assets/generated/test-f4-threezone.svg" width="100%" /></a></div>
 
 </td>
 </tr>
@@ -79,7 +72,7 @@ readme-kit compile
 
 ---
 
-### F2 — Slim 14px с `align="bottom"`
+### F4-3 — Centered: только `· ▲ RETURN TO TOP ·` по центру
 
 <div><img src="assets/generated/test-top-seam-muted.svg" align="left" width="100%" /></div>
 <table width="100%">
@@ -88,18 +81,13 @@ readme-kit compile
 
 ### CORE // MODERN WINDOW
 
-Контент внутри окна остаётся полноценным копируемым Markdown:
-
-- Заголовки, списки и ссылки рендерятся нативно.
-- Код удобно копировать кнопкой GitHub.
-- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+Контент внутри окна остаётся полноценным копируемым Markdown.
 
 ```bash
-readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
 readme-kit compile
 ```
 
-<div><a href="#top"><img src="assets/generated/test-footer-slim-14.svg" align="bottom" width="100%" /></a></div>
+<div><a href="#top"><img src="assets/generated/test-f4-centered.svg" width="100%" /></a></div>
 
 </td>
 </tr>
@@ -107,7 +95,7 @@ readme-kit compile
 
 ---
 
-### F3 — Slim 16px с LED-точкой статуса (`align="bottom"`)
+### F4-4 — Right-aligned: статус + мини-pill `▲ TOP` справа
 
 <div><img src="assets/generated/test-top-seam-muted.svg" align="left" width="100%" /></div>
 <table width="100%">
@@ -116,18 +104,13 @@ readme-kit compile
 
 ### CORE // MODERN WINDOW
 
-Контент внутри окна остаётся полноценным копируемым Markdown:
-
-- Заголовки, списки и ссылки рендерятся нативно.
-- Код удобно копировать кнопкой GitHub.
-- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+Контент внутри окна остаётся полноценным копируемым Markdown.
 
 ```bash
-readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
 readme-kit compile
 ```
 
-<div><a href="#top"><img src="assets/generated/test-footer-slim-16.svg" align="bottom" width="100%" /></a></div>
+<div><a href="#top"><img src="assets/generated/test-f4-right-pill.svg" width="100%" /></a></div>
 
 </td>
 </tr>
@@ -135,7 +118,7 @@ readme-kit compile
 
 ---
 
-### F4 — Slim 18px в стиле шапки `1.3c` с мягким акцентом (`align="bottom"`)
+### F4-5 — DevTools: `✓ READY · v5.2` слева, `↑ BACK TO TOP` справа
 
 <div><img src="assets/generated/test-top-seam-muted.svg" align="left" width="100%" /></div>
 <table width="100%">
@@ -144,18 +127,13 @@ readme-kit compile
 
 ### CORE // MODERN WINDOW
 
-Контент внутри окна остаётся полноценным копируемым Markdown:
-
-- Заголовки, списки и ссылки рендерятся нативно.
-- Код удобно копировать кнопкой GitHub.
-- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+Контент внутри окна остаётся полноценным копируемым Markdown.
 
 ```bash
-readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
 readme-kit compile
 ```
 
-<div><a href="#top"><img src="assets/generated/test-footer-slim-18-accent.svg" align="bottom" width="100%" /></a></div>
+<div><a href="#top"><img src="assets/generated/test-f4-devtools.svg" width="100%" /></a></div>
 
 </td>
 </tr>
@@ -163,7 +141,9 @@ readme-kit compile
 
 ---
 
-### F5 — Slim 14px без разделительной линии (`align="bottom"`)
+## Часть 2 — Вариации наполнения для `F1` (14px, ультра-тонкий нейтральный)
+
+### F1-1 — Split: `MODERN // READY` слева, `▲ TOP` справа
 
 <div><img src="assets/generated/test-top-seam-muted.svg" align="left" width="100%" /></div>
 <table width="100%">
@@ -172,18 +152,13 @@ readme-kit compile
 
 ### CORE // MODERN WINDOW
 
-Контент внутри окна остаётся полноценным копируемым Markdown:
-
-- Заголовки, списки и ссылки рендерятся нативно.
-- Код удобно копировать кнопкой GitHub.
-- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+Контент внутри окна остаётся полноценным копируемым Markdown.
 
 ```bash
-readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
 readme-kit compile
 ```
 
-<div><a href="#top"><img src="assets/generated/test-footer-slim-14-clean.svg" align="bottom" width="100%" /></a></div>
+<div><a href="#top"><img src="assets/generated/test-f1-split.svg" width="100%" /></a></div>
 
 </td>
 </tr>
@@ -191,7 +166,7 @@ readme-kit compile
 
 ---
 
-### F6 — Slim 16px с мини-пилюлей `▲ TOP` справа (`align="bottom"`)
+### F1-2 — Centered: только `↑ BACK TO TOP`
 
 <div><img src="assets/generated/test-top-seam-muted.svg" align="left" width="100%" /></div>
 <table width="100%">
@@ -200,18 +175,82 @@ readme-kit compile
 
 ### CORE // MODERN WINDOW
 
-Контент внутри окна остаётся полноценным копируемым Markdown:
-
-- Заголовки, списки и ссылки рендерятся нативно.
-- Код удобно копировать кнопкой GitHub.
-- SVG-крышки адаптируются к светлой и тёмной теме (`mode="auto"`).
+Контент внутри окна остаётся полноценным копируемым Markdown.
 
 ```bash
-readme-kit init --category repo --type modern --title "MY-MODERN-LIB"
 readme-kit compile
 ```
 
-<div><a href="#top"><img src="assets/generated/test-footer-slim-16-pill.svg" align="bottom" width="100%" /></a></div>
+<div><a href="#top"><img src="assets/generated/test-f1-centered.svg" width="100%" /></a></div>
+
+</td>
+</tr>
+</table>
+
+---
+
+### F1-3 — LED + arrow: `● READY` слева, `↑ TOP` справа
+
+<div><img src="assets/generated/test-top-seam-muted.svg" align="left" width="100%" /></div>
+<table width="100%">
+<tr>
+<td width="2000">
+
+### CORE // MODERN WINDOW
+
+Контент внутри окна остаётся полноценным копируемым Markdown.
+
+```bash
+readme-kit compile
+```
+
+<div><a href="#top"><img src="assets/generated/test-f1-led-arrow.svg" width="100%" /></a></div>
+
+</td>
+</tr>
+</table>
+
+---
+
+### F1-4 — Right-only: `MODERN // READY · ↑ TOP`
+
+<div><img src="assets/generated/test-top-seam-muted.svg" align="left" width="100%" /></div>
+<table width="100%">
+<tr>
+<td width="2000">
+
+### CORE // MODERN WINDOW
+
+Контент внутри окна остаётся полноценным копируемым Markdown.
+
+```bash
+readme-kit compile
+```
+
+<div><a href="#top"><img src="assets/generated/test-f1-right-only.svg" width="100%" /></a></div>
+
+</td>
+</tr>
+</table>
+
+---
+
+### F1-5 — End-marker: `EOF // SECTION` · `· · ·` · `↑ TOP`
+
+<div><img src="assets/generated/test-top-seam-muted.svg" align="left" width="100%" /></div>
+<table width="100%">
+<tr>
+<td width="2000">
+
+### CORE // MODERN WINDOW
+
+Контент внутри окна остаётся полноценным копируемым Markdown.
+
+```bash
+readme-kit compile
+```
+
+<div><a href="#top"><img src="assets/generated/test-f1-end-marker.svg" width="100%" /></a></div>
 
 </td>
 </tr>
