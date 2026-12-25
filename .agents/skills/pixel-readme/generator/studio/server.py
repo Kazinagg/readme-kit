@@ -13,6 +13,7 @@ import urllib.parse
 from http.server import SimpleHTTPRequestHandler, HTTPServer
 from socketserver import ThreadingMixIn
 
+from generator import __version__
 from generator.compiler import MarkdownCompiler
 from generator.studio.handlers import (
     handle_render_request,
@@ -893,7 +894,7 @@ def run_studio_server(template_path="README.template.md", output_path="README.md
     server = ThreadedStudioServer(("127.0.0.1", port), StudioRequestHandler)
     url = f"http://localhost:{port}/"
     print(f"[*] ╔═══════════════════════════════════════════════════════════╗")
-    print(f"[*] ║        READMEKIT // HUD STUDIO LIVE PREVIEW v5.2.0        ║")
+    print(f"[*] ║        READMEKIT // HUD STUDIO LIVE PREVIEW v{__version__}        ║")
     print(f"[*] ╚═══════════════════════════════════════════════════════════╝")
     print(f"[*] ▶ Studio Web UI:     {url}")
     print(f"[*] ▶ Active Template:   {template_path}")

@@ -109,10 +109,10 @@
 ### 1. Мгновенный запуск Студии локально (Zero-Install)
 ```bash
 # Запуск через pipx без предварительного клонирования (рекомендуется):
-pipx run readme-kit studio --open
+pipx run --spec git+https://github.com/Kazinagg/readme-kit.git readme-kit studio --open
 
-# Или классическая установка пакета через pip:
-pip install readme-kit
+# Или установка пакета через pip напрямую из GitHub:
+pip install git+https://github.com/Kazinagg/readme-kit.git
 readme-kit studio --open
 
 # (Также сохранена обратная совместимость вызова через pixel-kit studio --open)
@@ -156,7 +156,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - uses: Kazinagg/readme-kit@v5
+      - uses: Kazinagg/readme-kit@v7
         with:
           fetch-github: 'true'
           bust-cache: 'true'
@@ -200,7 +200,7 @@ jobs:
 | **Multi-Style Engine** | `PIXEL + MODERN + SKETCH` | `● TRI-PARADIGM` | `0.00 ms` |
 | **Theme Engine** | `CSS_VARS_MEDIA_QUERY` | `● AUTO_ADAPTIVE` | `0.00 ms` |
 | **Incremental Cache** | `SHA-256 DIGEST` | `● 98% HIT_RATE` | `0.02 s` |
-| **Live Studio v6.5** | `SSE REALTIME SYNC` | `● 300ms INTERVAL` | `< 50 ms` |
+| **Live Studio v7.2** | `SSE REALTIME SYNC` | `● 300ms INTERVAL` | `< 50 ms` |
 
 ```bash
 # Клонирование и запуск студии кастомизации

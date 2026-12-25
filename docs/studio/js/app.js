@@ -2282,7 +2282,7 @@
         category: "navigation",
         catName: "Navigation",
         desc: "Monumental closing tray with session status, build info, and return-to-top button.",
-        snippet: '<!-- readme-kit:footer status="SYSTEM NOMINAL // ALL TESTS GREEN" nav="BACK TO TOP [^]" sub="BUILD 5.2.0" -->'
+        snippet: '<!-- readme-kit:footer status="SYSTEM NOMINAL // ALL TESTS GREEN" nav="BACK TO TOP [^]" sub="BUILD 7.2.0" -->'
       },
       {
         id: "divider",

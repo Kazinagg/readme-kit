@@ -1114,7 +1114,7 @@
         <div class="cli-strip" style="flex:1;min-width:300px;">
           <div class="cli-command">
             <span class="prompt">$</span>
-            <span id="main-cmd">pipx run readme-kit studio --open</span>
+            <span id="main-cmd">pipx run --spec git+https://github.com/Kazinagg/readme-kit.git readme-kit studio --open</span>
           </div>
           <button class="cli-copy-btn" onclick="copySnippet('main-cmd', this)" data-i18n="cli_copy">Copy</button>
         </div>
@@ -1491,7 +1491,7 @@
           <span class="indicator" data-i18n="spec4_indicator">[04] AI AGENT WORKFLOWS</span>
           <h3 data-i18n="spec4_title">Model Context Protocol (MCP)</h3>
           <p data-i18n="spec4_desc">
-            Pixel Readme Kit ships with an integrated MCP server for Claude Code, Cursor, and Antigravity. AI coding assistants discover, scaffold, and recompile repository documentation autonomously without manual CLI steps.
+            ReadmeKit ships with an integrated MCP server for Claude Code, Cursor, and Antigravity. AI coding assistants discover, scaffold, and recompile repository documentation autonomously without manual CLI steps.
           </p>
         </div>
       </div>
@@ -1514,15 +1514,17 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Compile ReadmeKit
+        uses: Kazinagg/readme-kit@v7
         with:
-          python-version: '3.12'
-      - name: Recompile README with Live Stats
-        run: |
-          python -m generator.cli sync --fetch-github --bust-cache --clean-assets
+          fetch-github: 'true'
+          bust-cache: 'true'
+          clean-assets: 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "chore(readme): sync live github stars & telemetry [skip ci]"</pre>
+          commit_message: "chore(readme): sync live github stars &amp; telemetry [skip ci]"</pre>
     </section>
   </main>
 
@@ -2168,7 +2170,7 @@ jobs:
         desc: 'Monumental closing base plate for the entire repository or developer profile with an active return-to-top navigation link.',
         dim: '850 x 76',
         themes: makeFullThemeMatrix('footer'),
-        directive: '<!-- readme-kit:footer style="{style}" theme="{theme}"{modeAttr} status="SESSION NOMINAL // ALL SYSTEMS GREEN" nav="RETURN TO TOP" sub="README-KIT v5.2.0" -->',
+        directive: '<!-- readme-kit:footer style="{style}" theme="{theme}"{modeAttr} status="SESSION NOMINAL // ALL SYSTEMS GREEN" nav="RETURN TO TOP" sub="README-KIT v7.2.0" -->',
         props: [
           { name: 'status', type: 'string', def: '"SYSTEM_ACTIVE // STANDBY"', desc: 'System status readout' },
           { name: 'nav', type: 'string', def: '"RETURN TO TOP"', desc: 'Clickable jump anchor text' },
@@ -2204,7 +2206,7 @@ jobs:
         desc: 'Calibrated percentage bar with discrete step segments, title diagnosis, and subtext labels.',
         dim: '850 x 70',
         themes: makeFullThemeMatrix('progress'),
-        directive: '<!-- readme-kit:progress style="{style}" theme="{theme}"{modeAttr} value="88" label="V5.2 RELEASE PIPELINE" sub="All styles, full docs matrix & Pyodide Studio ready" -->',
+        directive: '<!-- readme-kit:progress style="{style}" theme="{theme}"{modeAttr} value="100" label="V7.2 TIER 1 & 2 COMPLETE" sub="All 29 blocks, 5 themes & Pyodide Studio ready" -->',
         props: [
           { name: 'value', type: 'number', def: '50', desc: 'Completion percentage (0 to 100)' },
           { name: 'label', type: 'string', def: '"PROGRESS"', desc: 'Primary progress bar header' },
@@ -2227,7 +2229,7 @@ jobs:
         desc: 'Vertical circuit bus connecting milestone deliverables, delivery quarters, and status tags.',
         dim: '850 x 180',
         themes: makeFullThemeMatrix('timeline'),
-        directive: '<!-- readme-kit:timeline style="{style}" theme="{theme}"{modeAttr} -->\n- title="v1.0 GENESIS" date="2024-Q1" status="COMPLETED" desc="Initial pixel geometry"\n- title="v5.2 WEB STUDIO" date="2026-Q4" status="ACTIVE" desc="Pyodide Studio on GitHub Pages"\n<!-- /readme-kit:timeline -->',
+        directive: '<!-- readme-kit:timeline style="{style}" theme="{theme}"{modeAttr} -->\n- title="v1.0 GENESIS" date="2024-Q1" status="COMPLETED" desc="Initial pixel geometry"\n- title="v7.2 TIER 1 & 2" date="2026-Q4" status="ACTIVE" desc="29 blocks + Pyodide Studio on GitHub Pages"\n<!-- /readme-kit:timeline -->',
         props: [
           { name: 'theme', type: 'string', def: '"cyberpunk"', desc: 'Color palette for bus traces and nodes' },
           { name: 'milestones', type: 'lines', def: '""', desc: 'Container lines with title, date, status, desc' }

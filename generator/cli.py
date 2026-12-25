@@ -21,6 +21,7 @@ import argparse
 # Add parent directory to sys.path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from generator import __version__
 from generator.engine import (
     generate_header,
     generate_footer,
@@ -415,7 +416,7 @@ def cmd_init(args):
     category = getattr(args, "category", None)
     title = args.title
     if not ptype:
-        print("\n=== README KIT SCAFFOLDER v5.1 ===")
+        print(f"\n=== README KIT SCAFFOLDER v{__version__} ===")
         print("Select template type:")
         print("--- REPOSITORIES (repo/) ---")
         print("1. repo/library   (Open Source package / SDK / modular component)")
@@ -478,7 +479,7 @@ def cmd_init(args):
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="readme-kit",
-        description="ReadmeKit v5.1.0 — Multi-Style Translucent HUD & Multi-Paradigm Markdown Compiler"
+        description=f"ReadmeKit v{__version__} — Multi-Style Translucent HUD & Multi-Paradigm Markdown Compiler"
     )
 
     subparsers = parser.add_subparsers(dest="command", help="Block type or compiler action")

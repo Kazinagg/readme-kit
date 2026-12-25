@@ -5,10 +5,16 @@ docs/studio/readmekit-core.zip and emits the Pyodide Web Worker + transport laye
 """
 
 import os
+import re
 import shutil
+import sys
 import zipfile
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
+from generator import __version__
 GENERATOR_DIR = os.path.join(REPO_ROOT, "generator")
 STUDIO_STATIC_DIR = os.path.join(GENERATOR_DIR, "studio", "static")
 OUT_STUDIO_DIR = os.path.join(REPO_ROOT, "docs", "studio")
@@ -315,10 +321,13 @@ def build_web_studio() -> dict:
         html = f.read()
 
     html = html.replace('href="/static/css/studio.css"', 'href="./css/studio.css"')
-    html = html.replace(
-        '<title>READMEKIT // REPO & PROFILE STUDIO v5.2.0</title>',
-        '<title>READMEKIT // ONLINE STUDIO v5.2.0 (WASM)</title>\n  <link rel="icon" type="image/svg+xml" href="../favicon.svg">',
+    html, title_subs = re.subn(
+        r'<title>READMEKIT // REPO & PROFILE STUDIO v[^<]+</title>',
+        f'<title>READMEKIT // ONLINE STUDIO v{__version__} (WASM)</title>\n  <link rel="icon" type="image/svg+xml" href="../favicon.svg">',
+        html,
+        count=1,
     )
+    assert title_subs == 1, "Failed to replace Studio <title> with Online Studio title + favicon"
     html = html.replace(
         '<script src="/static/js/transport.js"></script>',
         '<script src="./js/pyodide-transport.js"></script>\n  <script src="./js/transport.js"></script>',
@@ -327,10 +336,13 @@ def build_web_studio() -> dict:
     html = html.replace('src="/static/js/theme_studio.js"', 'src="./js/theme_studio.js"')
 
     # Add Back to Docs button in brand area + WASM boot overlay right after <body>
-    html = html.replace(
-        '<span class="brand-badge">STUDIO v5.2.0</span>',
-        '<span class="brand-badge">WEB STUDIO v5.2.0</span>\n      <a href="../" class="nav-btn" style="margin-left:8px;text-decoration:none;" title="Return to Documentation">&larr; Docs</a>',
+    html, badge_subs = re.subn(
+        r'<span class="brand-badge">STUDIO v[^<]+</span>',
+        f'<span class="brand-badge">WEB STUDIO v{__version__}</span>\n      <a href="../" class="nav-btn" style="margin-left:8px;text-decoration:none;" title="Return to Documentation">&larr; Docs</a>',
+        html,
+        count=1,
     )
+    assert badge_subs == 1, "Failed to replace Studio brand-badge with WEB STUDIO badge + Docs link"
     html = html.replace("<body>", "<body>\n" + BOOT_OVERLAY_HTML, 1)
 
     with open(os.path.join(OUT_STUDIO_DIR, "index.html"), "w", encoding="utf-8") as f:

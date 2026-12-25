@@ -1,5 +1,5 @@
 """
-Native MCP (Model Context Protocol) Server for ReadmeKit v5.1.
+Native MCP (Model Context Protocol) Server for ReadmeKit v7.2.0.
 Provides structured tools for AI assistants (Claude, Cursor, Antigravity, Copilot)
 to compile, render, validate, and scaffold retro-cyberpunk README layouts.
 
@@ -18,6 +18,7 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
+from generator import __version__
 from generator.compiler import MarkdownCompiler, parse_directive_attrs
 from generator.engine import (
     generate_header,
@@ -512,7 +513,7 @@ TOOLS_METADATA = [
             "type": "object",
             "required": ["block_type"],
             "properties": {
-                "block_type": {"type": "string", "enum": ["header", "footer", "callout", "frame", "chip", "divider", "splitter", "metrics", "progress", "techstack", "timeline", "social", "starchart", "profile", "filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard"]},
+                "block_type": {"type": "string", "enum": ["header", "footer", "callout", "frame", "chip", "divider", "splitter", "metrics", "progress", "techstack", "timeline", "social", "starchart", "profile", "filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard", "langs", "github-stats", "heatmap", "mockup", "showcase", "navbar", "badges", "steps"]},
                 "style": {"type": "string", "enum": ["pixel", "modern", "sketch", "cyberpunk", "tactical", "minimal"], "default": "cyberpunk"},
                 "theme": {"type": "string", "description": "Theme name (e.g. slate-dark, tokyo, emerald-clean, notebook-graph)"},
                 "mode": {"type": "string", "enum": ["auto", "dark", "light", "transparent", "gh", "picture"], "default": "auto"},
@@ -593,7 +594,7 @@ def dispatch_tool_call(name: str, arguments: dict) -> dict:
 
 def run_native_stdio_server():
     """Runs zero-dependency standard MCP stdio JSON-RPC loop."""
-    sys.stderr.write("[*] ReadmeKit MCP Server v5.1 running on STDIO...\n")
+    sys.stderr.write(f"[*] ReadmeKit MCP Server v{__version__} running on STDIO...\n")
     sys.stderr.flush()
 
     while True:
@@ -642,7 +643,7 @@ def run_native_stdio_server():
                         },
                         "serverInfo": {
                             "name": "readme-kit",
-                            "version": "5.1.0"
+                            "version": __version__
                         }
                     }
                 }

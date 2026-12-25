@@ -2,4 +2,4 @@
 ReadmeKit Generator Package
 """
 
-__version__ = "5.1.0"
+__version__ = "7.2.0"

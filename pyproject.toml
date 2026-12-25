@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "readme-kit"
-version = "5.2.0"
+version = "7.2.0"
 description = "Universal Customization Engine, Multi-Style Design System & SVG Infographics Studio for GitHub Repositories and Profiles"
 readme = "README.md"
 requires-python = ">=3.10"
