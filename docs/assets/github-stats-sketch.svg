@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 204" width="100%" height="100%">
+  <defs>
+    <style>
+      
+
+    .font-sketch { font-family: 'Virgil', 'Architects Daughter', 'Comic Shanns', 'Kalam', 'Chalkboard SE', 'Comic Sans MS', 'Casual', cursive, sans-serif; }
+    .font-sketch-mono { font-family: 'SF Mono', 'JetBrains Mono', 'Fira Code', Menlo, monospace; }
+    .sketch-hover { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .sketch-hover:hover { opacity: 0.85; transform: scale(1.01); }
+
+    </style>
+    <pattern id="sketch-ghstats-hatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#818CF8" stroke-width="1.3" opacity="0.45" />
+    </pattern>
+    <pattern id="sketch-ghstats-crosshatch" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#34D399" stroke-width="1.2" opacity="0.4" />
+      <line x1="0" y1="0" x2="12" y2="0" stroke="#34D399" stroke-width="1.2" opacity="0.4" />
+    </pattern>
+    <pattern id="sketch-ghstats-hatch-accent" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#34D399" stroke-width="1.3" opacity="0.5" />
+    </pattern>
+    <linearGradient id="sketch-ghstats-tape" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#fef08a" stop-opacity="0.25" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="846" height="200" rx="8" fill="rgba(28, 30, 36, 0.95)" fill-opacity="1.0" />
+    <path d="M -0.17 0.9 Q 424.56 2.27 851.72 3.2" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M -1.9 1.48 Q 424.81 1.24 851.94 1.4" stroke="#94A3B8" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 847.21 -1.32 Q 848.6 103.32 848.52 206.0" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 847.73 -1.92 Q 846.98 103.29 848.78 204.24" stroke="#94A3B8" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 850.06 201.53 Q 423.5 201.21 -1.05 202.42" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 850.61 201.99 Q 425.67 202.1 -0.68 202.7" stroke="#94A3B8" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 1.77 205.24 Q 2.9 103.61 1.07 -1.46" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 2.17 205.55 Q 0.74 103.05 1.61 -1.01" stroke="#94A3B8" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
+  <polygon points="380 0, 470 0, 461 12, 371 12" fill="url(#sketch-ghstats-tape)" stroke="#FBBF24" stroke-width="0.8" opacity="0.8"/>
+  <text x="24" y="32" fill="#818CF8" font-size="13.5" font-weight="700" class="font-sketch">★ GITHUB STATS</text><text x="159.0" y="32" fill="#94A3B8" font-size="11" class="font-sketch">// @Kazinagg</text><rect x="770" y="16" width="58" height="22" rx="4" fill="rgba(38, 41, 50, 0.90)" fill-opacity="1.0" />
+    <path d="M 769.13 17.1 Q 799.67 17.38 829.31 16.29" stroke="#34D399" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 769.36 15.32 Q 797.93 17.24 829.71 16.59" stroke="#34D399" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 828.71 15.69 Q 827.35 27.06 827.26 39.24" stroke="#34D399" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 827.9 14.78 Q 827.98 26.41 827.77 39.65" stroke="#34D399" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 829.93 38.9 Q 798.41 38.13 769.24 36.82" stroke="#34D399" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 830.2 37.16 Q 798.93 37.36 769.45 37.41" stroke="#34D399" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 770.24 40.22 Q 768.65 26.36 769.91 14.88" stroke="#34D399" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 770.55 40.43 Q 770.54 26.97 770.28 15.16" stroke="#34D399" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+  <text x="799.0" y="31" fill="#34D399" font-size="10.5" font-weight="700" text-anchor="middle" class="font-sketch">Rank A</text>
+  <rect x="24.0" y="62" width="187.33333333333334" height="56" rx="6" fill="rgba(38, 41, 50, 0.90)" fill-opacity="1.0" />
+    <path d="M 22.47 62.95 Q 116.02 61.06 212.6 61.75" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 22.74 61.2 Q 118.45 62.21 213.11 62.16" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 211.34 60.48 Q 210.74 90.13 212.49 119.24" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 211.7 60.75 Q 211.26 89.36 210.7 119.75" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 213.18 118.33 Q 118.31 119.35 22.55 119.03" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 213.57 118.62 Q 116.62 119.26 22.8 117.26" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 24.22 120.69 Q 23.42 90.13 24.96 59.04" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 24.53 120.91 Q 23.92 89.35 23.21 59.59" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" /><text x="36.0" y="82" fill="#94A3B8" font-size="10.5" class="font-sketch">Total Stars</text><text x="36.0" y="106" fill="#818CF8" font-size="17.5" font-weight="700" class="font-sketch">276</text><rect x="223.33333333333334" y="62" width="187.33333333333334" height="56" rx="6" fill="rgba(38, 41, 50, 0.90)" fill-opacity="1.0" />
+    <path d="M 221.29 62.44 Q 318.18 60.29 413.83 61.24" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 221.66 62.71 Q 318.4 62.83 412.04 61.75" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 410.17 59.97 Q 409.32 89.36 411.32 121.12" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 410.63 60.34 Q 411.21 89.97 411.55 119.34" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 412.01 117.82 Q 316.87 118.58 221.37 118.51" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 412.5 117.18 Q 316.56 116.99 221.72 118.77" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 223.03 120.18 Q 221.98 89.37 223.78 60.93" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 223.45 120.5 Q 223.87 89.97 224.05 59.18" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" /><text x="235.3" y="82" fill="#94A3B8" font-size="10.5" class="font-sketch">Commits (1Y)</text><text x="235.3" y="106" fill="#F8FAFC" font-size="17.5" font-weight="700" class="font-sketch">1.7k</text><rect x="422.6666666666667" y="62" width="187.33333333333334" height="56" rx="6" fill="rgba(38, 41, 50, 0.90)" fill-opacity="1.0" />
+    <path d="M 420.12 61.92 Q 516.74 63.12 612.65 63.12" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 420.59 62.3 Q 515.46 60.56 612.88 61.34" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 608.98 59.46 Q 609.55 90.26 608.85 119.33" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 610.44 60.82 Q 609.82 89.25 609.44 119.82" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 611.94 118.42 Q 517.1 119.49 421.31 119.12" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 612.31 118.69 Q 515.17 119.15 421.54 117.33" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 422.97 120.78 Q 422.22 90.27 422.61 60.41" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 423.27 119.06 Q 422.49 89.25 422.98 60.69" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" /><text x="434.7" y="82" fill="#94A3B8" font-size="10.5" class="font-sketch">Pull Requests</text><text x="434.7" y="106" fill="#F8FAFC" font-size="17.5" font-weight="700" class="font-sketch">107</text><rect x="24.0" y="130" width="187.33333333333334" height="56" rx="6" fill="rgba(38, 41, 50, 0.90)" fill-opacity="1.0" />
+    <path d="M 22.6 131.07 Q 116.2 129.24 212.73 129.87" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 22.84 129.3 Q 118.3 130.06 213.21 130.26" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 211.46 128.61 Q 210.93 158.31 210.21 187.36" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 211.79 128.84 Q 211.11 157.21 211.69 188.74" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 214.42 185.16 Q 118.49 187.54 22.67 187.15" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 212.64 185.69 Q 116.47 187.11 22.9 185.36" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 24.34 188.82 Q 23.61 158.32 25.09 127.16" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 24.63 187.09 Q 23.78 157.21 23.31 127.69" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" /><text x="36.0" y="150" fill="#94A3B8" font-size="10.5" class="font-sketch">Issues</text><text x="36.0" y="174" fill="#F8FAFC" font-size="17.5" font-weight="700" class="font-sketch">84</text><rect x="223.33333333333334" y="130" width="187.33333333333334" height="56" rx="6" fill="rgba(38, 41, 50, 0.90)" fill-opacity="1.0" />
+    <path d="M 221.41 130.56 Q 318.36 128.48 412.67 130.47" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 221.76 130.81 Q 318.25 130.68 413.03 130.74" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 411.4 126.81 Q 411.17 159.21 410.16 187.96" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 411.62 127.41 Q 409.73 159.37 410.62 188.33" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 413.25 187.05 Q 318.73 184.84 220.21 185.35" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 413.49 185.28 Q 317.96 186.39 220.79 185.84" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 224.27 187.02 Q 223.84 159.22 223.9 129.05" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 222.52 187.57 Q 222.38 159.36 223.12 128.17" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" /><text x="235.3" y="150" fill="#94A3B8" font-size="10.5" class="font-sketch">Public Repos</text><text x="235.3" y="174" fill="#F8FAFC" font-size="17.5" font-weight="700" class="font-sketch">55</text><rect x="422.6666666666667" y="130" width="187.33333333333334" height="56" rx="6" fill="rgba(38, 41, 50, 0.90)" fill-opacity="1.0" />
+    <path d="M 421.36 131.16 Q 515.0 129.38 611.49 129.96" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 421.58 129.37 Q 516.86 129.96 611.95 130.33" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 610.22 128.7 Q 609.73 158.45 608.97 187.45" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 610.54 128.92 Q 609.67 157.1 609.54 187.92" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 612.06 186.54 Q 517.29 187.67 421.43 184.84" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 612.41 186.79 Q 515.02 187.0 419.72 185.43" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 423.1 188.9 Q 422.41 158.45 423.85 127.25" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 423.37 187.16 Q 422.34 157.1 422.05 127.76" stroke="#94A3B8" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" /><text x="434.7" y="150" fill="#94A3B8" font-size="10.5" class="font-sketch">Current Streak</text><text x="434.7" y="174" fill="#F8FAFC" font-size="17.5" font-weight="700" class="font-sketch">70d</text>
+  <rect x="626" y="62" width="200" height="124" rx="8" fill="rgba(38, 41, 50, 0.90)" fill-opacity="1.0" />
+    <path d="M 623.61 62.29 Q 724.23 60.94 827.98 62.25" stroke="#34D399" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 624.01 62.59 Q 726.88 62.31 828.38 62.56" stroke="#34D399" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 826.44 60.72 Q 827.75 122.87 825.04 187.72" stroke="#34D399" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 826.72 58.98 Q 826.94 124.37 825.59 188.18" stroke="#34D399" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 828.31 186.58 Q 726.15 186.86 623.44 186.12" stroke="#34D399" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 828.64 186.82 Q 725.34 184.77 623.87 186.45" stroke="#34D399" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 625.37 188.05 Q 626.07 124.78 626.27 60.55" stroke="#34D399" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 625.86 188.44 Q 625.4 122.84 626.58 60.76" stroke="#34D399" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+  <path d="M 763.5 124.0 Q 757.8 137.05 752.1 150.1 Q 739.05 156.7 726.0 163.3 Q 712.3 157.35000000000002 698.6 151.4 Q 693.2 137.7 687.8 124.0 Q 693.55 110.65 699.3 97.3 Q 712.65 92.1 726.0 86.9 Q 738.95 92.5 751.9 98.1 Q 758.45 111.05 765.0 124.0 Q 763.25 130.5 761.5 137.0" stroke="#818CF8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" fill="rgba(28, 30, 36, 0.95)" />
+  <path d="M 757.4 124.0 Q 752.5999999999999 134.9 747.8 145.8 Q 736.9 151.55 726.0 157.3 Q 714.4 152.25 702.8 147.2 Q 698.3 135.6 693.8 124.0 Q 698.7 112.8 703.6 101.6 Q 714.8 97.25 726.0 92.9 Q 736.8 97.65 747.6 102.4 Q 753.3 113.2 759.0 124.0 Q 757.45 129.5 755.9 135.0" stroke="#34D399" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <text x="726.0" y="131.0" fill="#818CF8" font-size="24" font-weight="700" text-anchor="middle" class="font-sketch">A</text>
+  <text x="726.0" y="146.0" fill="#94A3B8" font-size="10" text-anchor="middle" class="font-sketch">72%</text>
+</svg>

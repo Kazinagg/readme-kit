@@ -12,9 +12,9 @@
   <line x1="1" y1="2" x2="849" y2="2" stroke="#7AA2F7" stroke-width="2"/>
 
   <!-- Label & Percentage Header -->
-  <text x="14" y="19" fill="#7AA2F7" class="font-prog-lbl">■ V5.2 RELEASE PIPELINE</text>
+  <text x="14" y="19" fill="#7AA2F7" class="font-prog-lbl">■ V7.2 TIER 1 &amp; 2 COMPLETE</text>
   <rect x="776" y="7" width="60" height="15" fill="rgba(23, 27, 44, 0.85)" stroke="#7DCFFF" stroke-width="1"/>
-  <text x="806" y="19" fill="#7DCFFF" text-anchor="middle" class="font-prog-val">88%</text>
+  <text x="806" y="19" fill="#7DCFFF" text-anchor="middle" class="font-prog-val">100%</text>
 
   <!-- Track & Segments -->
   <rect x="13" y="27" width="824" height="16" fill="none" stroke="rgba(42, 49, 78, 0.85)" stroke-width="1"/>
@@ -46,14 +46,14 @@
     <rect x="632.0" y="28" width="23.8" height="14" fill="#7AA2F7" fill-opacity="1.0"/>
     <rect x="657.8" y="28" width="23.8" height="14" fill="#7AA2F7" fill-opacity="1.0"/>
     <rect x="683.5" y="28" width="23.8" height="14" fill="#7AA2F7" fill-opacity="1.0"/>
-    <rect x="709.2" y="28" width="23.8" height="14" fill="#7DCFFF" fill-opacity="1.0"/>
-    <rect x="735.0" y="28" width="23.8" height="14" fill="rgba(42, 49, 78, 0.85)" fill-opacity="0.2"/>
-    <rect x="760.8" y="28" width="23.8" height="14" fill="rgba(42, 49, 78, 0.85)" fill-opacity="0.2"/>
-    <rect x="786.5" y="28" width="23.8" height="14" fill="rgba(42, 49, 78, 0.85)" fill-opacity="0.2"/>
-    <rect x="812.2" y="28" width="23.8" height="14" fill="rgba(42, 49, 78, 0.85)" fill-opacity="0.2"/>
+    <rect x="709.2" y="28" width="23.8" height="14" fill="#7AA2F7" fill-opacity="1.0"/>
+    <rect x="735.0" y="28" width="23.8" height="14" fill="#7AA2F7" fill-opacity="1.0"/>
+    <rect x="760.8" y="28" width="23.8" height="14" fill="#7AA2F7" fill-opacity="1.0"/>
+    <rect x="786.5" y="28" width="23.8" height="14" fill="#7AA2F7" fill-opacity="1.0"/>
+    <rect x="812.2" y="28" width="23.8" height="14" fill="#7DCFFF" fill-opacity="1.0"/>
   </g>
 
   <!-- Subtext & Milestone Ticks -->
-  <text x="14" y="56" fill="#7982A9" class="font-prog-sub">All styles, full docs matrix &amp; Pyodide Studio ready</text>
+  <text x="14" y="56" fill="#7982A9" class="font-prog-sub">All 29 blocks, 5 themes &amp; Pyodide Studio ready</text>
   <text x="836" y="56" fill="#7982A9" text-anchor="end" class="font-prog-sub">0% ── 50% ── 100%</text>
 </svg>

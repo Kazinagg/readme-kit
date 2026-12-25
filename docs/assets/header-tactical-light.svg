@@ -39,7 +39,7 @@
 
   <!-- TACTICAL TITLE BAR -->
   <text x="80" y="24" fill="#B45309" font-size="11" font-weight="bold" letter-spacing="1.5" class="font-mono">
-    // TACTICAL.HUD // SEC_CLASS_ALPHA // SYSTEM_READY // V5.2 // ONLINE
+    // TACTICAL.HUD // SEC_CLASS_ALPHA // SYSTEM_READY // V7.2 // ONLINE
   </text>
 
   <!-- 3D PIXEL TITLE -->
@@ -62,7 +62,7 @@
   
   <text x="42" y="192" fill="#B45309" font-size="11" class="font-mono">&gt; ENGINE: <tspan fill="var(--accent)">PYTHON STDLIB</tspan></text>
 
-  <text x="42" y="212" fill="#B45309" font-size="11" class="font-mono">&gt; PIPELINE: <tspan fill="var(--accent)">CAMO IMMUNE</tspan></text>
+  <text x="42" y="212" fill="#B45309" font-size="11" class="font-mono">&gt; BLOCKS: <tspan fill="var(--accent)">29 TYPES</tspan></text>
 
   <text x="42" y="232" fill="#B45309" font-size="11" class="font-mono">&gt; THEMES: <tspan fill="var(--accent)">3 STYLES / 5 THEMES</tspan></text>
 

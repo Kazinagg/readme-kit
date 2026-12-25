@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>READMEKIT // REPO & PROFILE STUDIO v5.2.0</title>
+  <title>READMEKIT // REPO & PROFILE STUDIO v7.2.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
     <div class="brand">
       <span class="glyph"></span>
       <span>READMEKIT</span>
-      <span class="brand-badge">STUDIO v5.2.0</span>
+      <span class="brand-badge">STUDIO v7.2.0</span>
     </div>
 
     <!-- CENTER NAV ACTIONS -->
@@ -60,7 +60,7 @@
         <div class="catalog-title">
           <svg viewBox="0 0 16 16" width="15" height="15" fill="var(--studio-teal)"><path d="M1.5 2.5A.5.5 0 0 1 2 2h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5v-2zM2 1a1.5 1.5 0 0 0-1.5 1.5v2A1.5 1.5 0 0 0 2 6h12a1.5 1.5 0 0 0 1.5-1.5v-2A1.5 1.5 0 0 0 14 1H2zm-.5 7.5A.5.5 0 0 1 2 8h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5v-2zM2 7a1.5 1.5 0 0 0-1.5 1.5v2A1.5 1.5 0 0 0 2 12h12a1.5 1.5 0 0 0 1.5-1.5v-2A1.5 1.5 0 0 0 14 7H2zm-1.5 6.5a.5.5 0 0 1 .5-.5h12a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5v-1z"/></svg>
           <span>CATALOG</span>
-          <span class="char-badge badge-optimal" id="catalog-count-badge">17 BLOCKS</span>
+          <span class="char-badge badge-optimal" id="catalog-count-badge">29 BLOCKS</span>
         </div>
         <button class="nav-btn" onclick="toggleCatalogSidebar()" title="Collapse Catalog" style="padding:2px 6px;">&times;</button>
       </div>
@@ -877,6 +877,63 @@
             <label class="checkbox-row" style="margin-top:14px;">
               <input type="checkbox" id="chk-profile-autofetch" onchange="debounceRender()">
               <span>Auto-fetch profile</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 18. EXTENDED TIER-1 & TIER-2 INSPECTOR -->
+      <div class="inspector-section" id="section-extended" style="display:none;">
+        <div class="section-header">
+          <span id="lbl-ext-section-title">2. BLOCK PARAMETERS</span>
+        </div>
+        <div class="control-group" id="ext-row-title">
+          <label id="lbl-ext-title">Title</label>
+          <input type="text" id="inp-ext-title" placeholder="Section title" oninput="debounceRender()">
+        </div>
+        <div class="control-group" id="ext-row-subtitle">
+          <label id="lbl-ext-subtitle">Subtitle / Caption / URL</label>
+          <input type="text" id="inp-ext-subtitle" placeholder="Optional subtitle or URL" oninput="debounceRender()">
+        </div>
+        <div class="control-group" id="ext-row-items">
+          <label id="lbl-ext-items">Items / Columns / Repos</label>
+          <input type="text" id="inp-ext-items" placeholder="Comma-separated values" oninput="debounceRender()">
+        </div>
+        <div class="control-row" id="ext-row-repo-user">
+          <div class="control-group" id="ext-col-repo">
+            <label>Repository (owner/repo)</label>
+            <input type="text" id="inp-ext-repo" placeholder="Kazinagg/readme-kit" oninput="debounceRender()">
+          </div>
+          <div class="control-group" id="ext-col-username">
+            <label>GitHub Username</label>
+            <input type="text" id="inp-ext-username" placeholder="Kazinagg" oninput="debounceRender()">
+          </div>
+        </div>
+        <div class="control-row" id="ext-row-layout-type">
+          <div class="control-group" id="ext-col-layout">
+            <label id="lbl-ext-layout">Layout / Type</label>
+            <select id="sel-ext-layout" onchange="debounceRender()"></select>
+          </div>
+          <div class="control-group" id="ext-col-num">
+            <label id="lbl-ext-num">Columns / Weeks / Limit</label>
+            <input type="number" id="inp-ext-num" min="1" max="52" value="3" oninput="debounceRender()">
+          </div>
+          <div class="control-group" id="ext-col-unit">
+            <label id="lbl-ext-unit">Unit</label>
+            <input type="text" id="inp-ext-unit" placeholder="s, ms" oninput="debounceRender()">
+          </div>
+        </div>
+        <div class="control-row" id="ext-row-flags">
+          <div class="control-group" id="ext-col-autofetch">
+            <label class="checkbox-row" style="margin-top:4px;">
+              <input type="checkbox" id="chk-ext-autofetch" onchange="debounceRender()">
+              <span>auto_fetch</span>
+            </label>
+          </div>
+          <div class="control-group" id="ext-col-clickable">
+            <label class="checkbox-row" style="margin-top:4px;">
+              <input type="checkbox" id="chk-ext-clickable" onchange="debounceRender()">
+              <span>clickable</span>
             </label>
           </div>
         </div>

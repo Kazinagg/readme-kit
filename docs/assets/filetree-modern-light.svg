@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 198" width="100%" height="100%">
+  <defs>
+    <linearGradient id="modern-filetree-accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+    <linearGradient id="modern-filetree-border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#E2E8F0" stop-opacity="0.3" />
+    </linearGradient>
+    <style>
+      
+
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    .font-mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, monospace; }
+    .btn-hover { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .btn-hover:hover { opacity: 0.85; }
+
+    </style>
+  </defs>
+  <rect x="2" y="2" width="846" height="194" rx="14" fill="#F8FAFC" stroke="url(#modern-filetree-border-grad)" stroke-width="1.2"/>
+  <path d="M 16 2 L 834 2" stroke="url(#modern-filetree-accent-grad)" stroke-width="2" stroke-linecap="round"/>
+  <g transform="translate(20, 18)"><circle cx="8" cy="14" r="3.5" fill="#16A34A"/><text x="18" y="18" fill="#0F172A" font-size="12" font-weight="700" letter-spacing="0.03em" class="font-sans">PROJECT STRUCTURE</text><text x="160" y="18" fill="#64748B" font-size="11" class="font-mono">/ readme-kit/</text></g>
+  <g transform="translate(738.0, 19.0)"><rect x="0" y="0" width="92" height="22" rx="11.0" fill="#F1F5F9" stroke="#0284C7" stroke-width="1"/><text x="46.0" y="14.8" fill="#0284C7" font-size="10.5" font-weight="700" text-anchor="middle" class="font-sans">3 dirs · 2 files</text></g>
+  <line x1="20" y1="54" x2="830" y2="54" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 4" opacity="0.45"/>
+  <rect x="16" y="109" width="818" height="20" rx="6" fill="#F1F5F9"/><rect x="16" y="113" width="3" height="12" rx="1.5" fill="#0284C7"/>
+  <line x1="37" y1="83" x2="37" y2="119.0" stroke="#E2E8F0" stroke-width="1" opacity="0.9"/>
+  <g transform="translate(31, 68.0) scale(0.7)" color="#0284C7"><path d="M2.5 5.5C2.5 4.7 3.2 4 4 4H7.8L9.6 6H16C16.8 6 17.5 6.7 17.5 7.5V15C17.5 15.8 16.8 16.5 16 16.5H4C3.2 16.5 2.5 15.8 2.5 15V5.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="50" y="79.0" fill="#0F172A" font-size="11.5" font-weight="600" class="font-mono">generator/</text><line x1="128.1" y1="75.0" x2="270" y2="75.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1 4" stroke-linecap="round" opacity="0.65"/><text x="280" y="79.0" fill="#64748B" font-size="11" class="font-sans">Core SVG engine</text><g transform="translate(49, 90.0) scale(0.7)" color="#0284C7"><path d="M2.5 5.5C2.5 4.7 3.2 4 4 4H7.8L9.6 6H16C16.8 6 17.5 6.7 17.5 7.5V15C17.5 15.8 16.8 16.5 16 16.5H4C3.2 16.5 2.5 15.8 2.5 15V5.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="68" y="101.0" fill="#0F172A" font-size="11.5" font-weight="600" class="font-mono">components/</text><line x1="153.2" y1="97.0" x2="270" y2="97.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1 4" stroke-linecap="round" opacity="0.65"/><text x="280" y="101.0" fill="#64748B" font-size="11" class="font-sans">29 block renderers</text><g transform="translate(49, 112.0) scale(0.7)" color="#4F46E5"><path d="M5 2.5H11.5L15.5 6.5V17.5H5V2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 2.5V6.5H15.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="68" y="123.0" fill="#0F172A" font-size="11.5" font-weight="600" class="font-mono">compiler.py</text><line x1="153.2" y1="119.0" x2="270" y2="119.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1 4" stroke-linecap="round" opacity="0.65"/><text x="280" y="123.0" fill="#64748B" font-size="11" class="font-sans">Directive compiler</text><g transform="translate(31, 134.0) scale(0.7)" color="#0284C7"><path d="M2.5 5.5C2.5 4.7 3.2 4 4 4H7.8L9.6 6H16C16.8 6 17.5 6.7 17.5 7.5V15C17.5 15.8 16.8 16.5 16 16.5H4C3.2 16.5 2.5 15.8 2.5 15V5.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="50" y="145.0" fill="#0F172A" font-size="11.5" font-weight="600" class="font-mono">tests/</text><line x1="100.1" y1="141.0" x2="270" y2="141.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1 4" stroke-linecap="round" opacity="0.65"/><text x="280" y="145.0" fill="#64748B" font-size="11" class="font-sans">240+ automated tests</text><g transform="translate(31, 156.0) scale(0.7)" color="#64748B"><path d="M5 2.5H11.5L15.5 6.5V17.5H5V2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 2.5V6.5H15.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="50" y="167.0" fill="#0F172A" font-size="11.5" font-weight="400" class="font-mono">README.md</text>
+</svg>

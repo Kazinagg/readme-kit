@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 192" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      :root {
+        --bg-glass: rgba(10, 14, 23, 0.85);
+        --bg-panel: rgba(15, 23, 38, 0.82);
+        --border-chassis: rgba(30, 41, 59, 0.85);
+        --primary: #00C8D7;
+        --accent: #A855F7;
+        --tertiary: #FF0055;
+        --title-front: #00C8D7;
+        --title-mid: #006B74;
+        --title-dark: #002B2F;
+        --text-main: #F8F8F2;
+        --text-dim: #94A3B8;
+        --status: #00D26A;
+        --warning: #F59E0B;
+        --grid-op: 0.08;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-glass: rgba(10, 14, 23, 0.85);
+          --bg-panel: rgba(15, 23, 38, 0.82);
+          --border-chassis: rgba(30, 41, 59, 0.85);
+          --primary: #00C8D7;
+          --accent: #A855F7;
+          --tertiary: #FF0055;
+          --title-front: #00C8D7;
+          --title-mid: #006B74;
+          --title-dark: #002B2F;
+          --text-main: #F8F8F2;
+          --text-dim: #94A3B8;
+          --status: #00D26A;
+          --warning: #F59E0B;
+          --grid-op: 0.08;
+        }
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg-glass: #F6F8FA;
+          --bg-panel: #EAEFF5;
+          --border-chassis: #D0D7DE;
+          --primary: #0969DA;
+          --accent: #8250DF;
+          --tertiary: #CF222E;
+          --title-front: #0969DA;
+          --title-mid: #0550AE;
+          --title-dark: #033D8B;
+          --text-main: #1F2328;
+          --text-dim: #57606A;
+          --status: #1A7F37;
+          --warning: #9A6700;
+          --grid-op: 0.10;
+        }
+      }
+      @media (hover: hover) {
+        .btn-hover:hover, a:hover polygon, a:hover rect {
+          filter: drop-shadow(0 0 6px var(--primary, #00C8D7));
+          cursor: pointer;
+          transition: filter 0.2s ease;
+        }
+      }
+
+
+    .font-px-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+
+    </style>
+  </defs>
+  <rect x="1" y="2" width="848" height="188" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1.5"/>
+  <rect x="1" y="2" width="6" height="6" fill="var(--primary)"/>
+  <rect x="843" y="2" width="6" height="6" fill="var(--accent)"/>
+  <rect x="1" y="184" width="6" height="6" fill="var(--accent)"/>
+  <rect x="843" y="184" width="6" height="6" fill="var(--primary)"/>
+  <text x="18" y="30" fill="var(--title-front)" font-size="12" font-weight="700" letter-spacing="0.5px" class="font-px-mono">■ GITHUB STATS</text><text x="132.2" y="30" fill="var(--text-dim)" font-size="11" class="font-px-mono"> // @Kazinagg</text><rect x="776" y="17" width="56" height="18" fill="var(--bg-glass)" stroke="var(--accent)" stroke-width="1"/><text x="804.0" y="29" fill="var(--accent)" font-size="10" font-weight="700" text-anchor="middle" class="font-px-mono">RANK A</text>
+  <rect x="18.0" y="58" width="196.66666666666666" height="54" fill="var(--bg-panel)" stroke="var(--primary)" stroke-width="1.5"/><line x1="18.0" y1="66" x2="18.0" y2="58" stroke="var(--primary)" stroke-width="2"/><line x1="18.0" y1="58" x2="26.0" y2="58" stroke="var(--primary)" stroke-width="2"/><line x1="206.66666666666666" y1="58" x2="214.66666666666666" y2="58" stroke="var(--primary)" stroke-width="2"/><line x1="214.66666666666666" y1="58" x2="214.66666666666666" y2="66" stroke="var(--primary)" stroke-width="2"/><line x1="18.0" y1="104" x2="18.0" y2="112" stroke="var(--primary)" stroke-width="2"/><line x1="18.0" y1="112" x2="26.0" y2="112" stroke="var(--primary)" stroke-width="2"/><line x1="206.66666666666666" y1="112" x2="214.66666666666666" y2="112" stroke="var(--primary)" stroke-width="2"/><line x1="214.66666666666666" y1="104" x2="214.66666666666666" y2="112" stroke="var(--primary)" stroke-width="2"/><rect x="24.0" y="64" width="2" height="2" fill="var(--accent)"/><text x="30.0" y="78" fill="var(--text-dim)" font-size="9" class="font-px-mono">TOTAL STARS</text><text x="30.0" y="100" fill="var(--primary)" font-size="16" font-weight="700" class="font-px-mono">276</text><rect x="224.66666666666666" y="58" width="196.66666666666666" height="54" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1.2"/><line x1="224.66666666666666" y1="66" x2="224.66666666666666" y2="58" stroke="var(--primary)" stroke-width="2"/><line x1="224.66666666666666" y1="58" x2="232.66666666666666" y2="58" stroke="var(--primary)" stroke-width="2"/><line x1="413.3333333333333" y1="58" x2="421.3333333333333" y2="58" stroke="var(--primary)" stroke-width="2"/><line x1="421.3333333333333" y1="58" x2="421.3333333333333" y2="66" stroke="var(--primary)" stroke-width="2"/><line x1="224.66666666666666" y1="104" x2="224.66666666666666" y2="112" stroke="var(--primary)" stroke-width="2"/><line x1="224.66666666666666" y1="112" x2="232.66666666666666" y2="112" stroke="var(--primary)" stroke-width="2"/><line x1="413.3333333333333" y1="112" x2="421.3333333333333" y2="112" stroke="var(--primary)" stroke-width="2"/><line x1="421.3333333333333" y1="104" x2="421.3333333333333" y2="112" stroke="var(--primary)" stroke-width="2"/><rect x="230.66666666666666" y="64" width="2" height="2" fill="var(--accent)"/><text x="236.7" y="78" fill="var(--text-dim)" font-size="9" class="font-px-mono">COMMITS (1Y)</text><text x="236.7" y="100" fill="var(--text-main)" font-size="16" font-weight="700" class="font-px-mono">1.7k</text><rect x="431.3333333333333" y="58" width="196.66666666666666" height="54" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1.2"/><line x1="431.3333333333333" y1="66" x2="431.3333333333333" y2="58" stroke="var(--primary)" stroke-width="2"/><line x1="431.3333333333333" y1="58" x2="439.3333333333333" y2="58" stroke="var(--primary)" stroke-width="2"/><line x1="620.0" y1="58" x2="628.0" y2="58" stroke="var(--primary)" stroke-width="2"/><line x1="628.0" y1="58" x2="628.0" y2="66" stroke="var(--primary)" stroke-width="2"/><line x1="431.3333333333333" y1="104" x2="431.3333333333333" y2="112" stroke="var(--primary)" stroke-width="2"/><line x1="431.3333333333333" y1="112" x2="439.3333333333333" y2="112" stroke="var(--primary)" stroke-width="2"/><line x1="620.0" y1="112" x2="628.0" y2="112" stroke="var(--primary)" stroke-width="2"/><line x1="628.0" y1="104" x2="628.0" y2="112" stroke="var(--primary)" stroke-width="2"/><rect x="437.3333333333333" y="64" width="2" height="2" fill="var(--accent)"/><text x="443.3" y="78" fill="var(--text-dim)" font-size="9" class="font-px-mono">PULL REQUESTS</text><text x="443.3" y="100" fill="var(--text-main)" font-size="16" font-weight="700" class="font-px-mono">107</text><rect x="18.0" y="122" width="196.66666666666666" height="54" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1.2"/><line x1="18.0" y1="130" x2="18.0" y2="122" stroke="var(--primary)" stroke-width="2"/><line x1="18.0" y1="122" x2="26.0" y2="122" stroke="var(--primary)" stroke-width="2"/><line x1="206.66666666666666" y1="122" x2="214.66666666666666" y2="122" stroke="var(--primary)" stroke-width="2"/><line x1="214.66666666666666" y1="122" x2="214.66666666666666" y2="130" stroke="var(--primary)" stroke-width="2"/><line x1="18.0" y1="168" x2="18.0" y2="176" stroke="var(--primary)" stroke-width="2"/><line x1="18.0" y1="176" x2="26.0" y2="176" stroke="var(--primary)" stroke-width="2"/><line x1="206.66666666666666" y1="176" x2="214.66666666666666" y2="176" stroke="var(--primary)" stroke-width="2"/><line x1="214.66666666666666" y1="168" x2="214.66666666666666" y2="176" stroke="var(--primary)" stroke-width="2"/><rect x="24.0" y="128" width="2" height="2" fill="var(--accent)"/><text x="30.0" y="142" fill="var(--text-dim)" font-size="9" class="font-px-mono">ISSUES</text><text x="30.0" y="164" fill="var(--text-main)" font-size="16" font-weight="700" class="font-px-mono">84</text><rect x="224.66666666666666" y="122" width="196.66666666666666" height="54" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1.2"/><line x1="224.66666666666666" y1="130" x2="224.66666666666666" y2="122" stroke="var(--primary)" stroke-width="2"/><line x1="224.66666666666666" y1="122" x2="232.66666666666666" y2="122" stroke="var(--primary)" stroke-width="2"/><line x1="413.3333333333333" y1="122" x2="421.3333333333333" y2="122" stroke="var(--primary)" stroke-width="2"/><line x1="421.3333333333333" y1="122" x2="421.3333333333333" y2="130" stroke="var(--primary)" stroke-width="2"/><line x1="224.66666666666666" y1="168" x2="224.66666666666666" y2="176" stroke="var(--primary)" stroke-width="2"/><line x1="224.66666666666666" y1="176" x2="232.66666666666666" y2="176" stroke="var(--primary)" stroke-width="2"/><line x1="413.3333333333333" y1="176" x2="421.3333333333333" y2="176" stroke="var(--primary)" stroke-width="2"/><line x1="421.3333333333333" y1="168" x2="421.3333333333333" y2="176" stroke="var(--primary)" stroke-width="2"/><rect x="230.66666666666666" y="128" width="2" height="2" fill="var(--accent)"/><text x="236.7" y="142" fill="var(--text-dim)" font-size="9" class="font-px-mono">PUBLIC REPOS</text><text x="236.7" y="164" fill="var(--text-main)" font-size="16" font-weight="700" class="font-px-mono">55</text><rect x="431.3333333333333" y="122" width="196.66666666666666" height="54" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1.2"/><line x1="431.3333333333333" y1="130" x2="431.3333333333333" y2="122" stroke="var(--primary)" stroke-width="2"/><line x1="431.3333333333333" y1="122" x2="439.3333333333333" y2="122" stroke="var(--primary)" stroke-width="2"/><line x1="620.0" y1="122" x2="628.0" y2="122" stroke="var(--primary)" stroke-width="2"/><line x1="628.0" y1="122" x2="628.0" y2="130" stroke="var(--primary)" stroke-width="2"/><line x1="431.3333333333333" y1="168" x2="431.3333333333333" y2="176" stroke="var(--primary)" stroke-width="2"/><line x1="431.3333333333333" y1="176" x2="439.3333333333333" y2="176" stroke="var(--primary)" stroke-width="2"/><line x1="620.0" y1="176" x2="628.0" y2="176" stroke="var(--primary)" stroke-width="2"/><line x1="628.0" y1="168" x2="628.0" y2="176" stroke="var(--primary)" stroke-width="2"/><rect x="437.3333333333333" y="128" width="2" height="2" fill="var(--accent)"/><text x="443.3" y="142" fill="var(--text-dim)" font-size="9" class="font-px-mono">CURRENT STREAK</text><text x="443.3" y="164" fill="var(--text-main)" font-size="16" font-weight="700" class="font-px-mono">70d</text>
+  <rect x="642" y="58" width="190" height="118" fill="var(--bg-panel)" stroke="var(--primary)" stroke-width="1.5"/><line x1="642" y1="66" x2="642" y2="58" stroke="var(--primary)" stroke-width="2"/><line x1="642" y1="58" x2="650" y2="58" stroke="var(--primary)" stroke-width="2"/><line x1="824" y1="58" x2="832" y2="58" stroke="var(--primary)" stroke-width="2"/><line x1="832" y1="58" x2="832" y2="66" stroke="var(--primary)" stroke-width="2"/><line x1="642" y1="168" x2="642" y2="176" stroke="var(--primary)" stroke-width="2"/><line x1="642" y1="176" x2="650" y2="176" stroke="var(--primary)" stroke-width="2"/><line x1="824" y1="176" x2="832" y2="176" stroke="var(--primary)" stroke-width="2"/><line x1="832" y1="168" x2="832" y2="176" stroke="var(--primary)" stroke-width="2"/><rect x="648" y="64" width="2" height="2" fill="var(--accent)"/>
+  <text x="737.0" y="82" fill="var(--accent)" font-size="9.5" font-weight="700" text-anchor="middle" class="font-px-mono">[DEV RANK]</text>
+  <text x="737.0" y="125.0" fill="var(--primary)" font-size="28" font-weight="700" text-anchor="middle" class="font-px-mono">A</text>
+  <rect x="673.5" y="141.0" width="10" height="8" fill="var(--primary)" stroke="var(--primary)" stroke-width="0.8"/><rect x="686.5" y="141.0" width="10" height="8" fill="var(--primary)" stroke="var(--primary)" stroke-width="0.8"/><rect x="699.5" y="141.0" width="10" height="8" fill="var(--primary)" stroke="var(--primary)" stroke-width="0.8"/><rect x="712.5" y="141.0" width="10" height="8" fill="var(--primary)" stroke="var(--primary)" stroke-width="0.8"/><rect x="725.5" y="141.0" width="10" height="8" fill="var(--primary)" stroke="var(--primary)" stroke-width="0.8"/><rect x="738.5" y="141.0" width="10" height="8" fill="var(--primary)" stroke="var(--primary)" stroke-width="0.8"/><rect x="751.5" y="141.0" width="10" height="8" fill="var(--primary)" stroke="var(--primary)" stroke-width="0.8"/><rect x="764.5" y="141.0" width="10" height="8" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="0.8"/><rect x="777.5" y="141.0" width="10" height="8" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="0.8"/><rect x="790.5" y="141.0" width="10" height="8" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="0.8"/>
+</svg>

@@ -173,8 +173,8 @@ class TestDocsAndWebStudioIntegrity(unittest.TestCase):
     def test_docs_full_asset_matrix_and_zero_orphans(self):
         docs_assets = os.path.join(REPO_ROOT, "docs", "assets")
         files = sorted(f for f in os.listdir(docs_assets) if f.endswith(".svg"))
-        # 21 showcase items x 5 themes x 2 modes = 210 SVGs
-        self.assertEqual(len(files), 210, f"Expected 210 docs SVGs, got {len(files)}")
+        # 34 showcase items x 5 themes x 2 modes = 340 SVGs
+        self.assertEqual(len(files), 340, f"Expected 340 docs SVGs, got {len(files)}")
         for fn in files:
             ET.parse(os.path.join(docs_assets, fn))
 

@@ -4,7 +4,7 @@
 
 <div align="center">
 
-<!-- pixel-kit:header style="sketch" theme="rough-doodle" preset="notebook-graph" primary="#f3f4f6" accent="#facc15" tertiary="#fb923c" title="COMPONENT CATALOG" subtitle="EXHAUSTIVE REPO & PROFILE COMPONENT LIBRARY // MULTI-STYLE" tag="CATALOG_v5.0" out="assets/generated/header-catalog-banner.svg" -->
+<!-- pixel-kit:header style="sketch" theme="rough-doodle" preset="notebook-graph" primary="#f3f4f6" accent="#facc15" tertiary="#fb923c" title="COMPONENT CATALOG" subtitle="EXHAUSTIVE REPO & PROFILE COMPONENT LIBRARY // 29 BLOCKS" tag="CATALOG_v7.2" out="assets/generated/header-catalog-banner.svg" -->
 
 <br/><br/>
 
@@ -48,6 +48,8 @@
 16. [График динамики звёзд и роста (Star Growth Trend Chart v5.0)](#16-график-динамики-звёзд-и-роста-star-growth-trend-chart-v50)
 17. [Карточка разработчика для шапки профиля (Developer Dossier Profile Card v5.0)](#17-карточка-разработчика-для-шапки-профиля-developer-dossier-profile-card-v50)
 18. [Стиль Modern / Clean Vector (Парадигма SaaS & DevTools v6.0)](#18-стиль-modern--clean-vector-парадигма-saas--devtools-v60)
+19. [Блоки Tier 1 — Modern, Pixel & Sketch (v7.0)](#19-блоки-tier-1--modern-pixel--sketch-v70)
+20. [Блоки Tier 2 — Профили и UX (v7.2)](#20-блоки-tier-2--профили-и-ux-v72)
 
 ---
 
@@ -430,9 +432,9 @@ python -m generator.cli compile --input README.template.md --output README.md
 
 ---
 
-## 19. Блоки Tier 1 — Modern (v7.0)
+## 19. Блоки Tier 1 — Modern, Pixel & Sketch (v7.0)
 
-Шесть новых блоков, закрывающих самые частые элементы реальных GitHub README: дерево проекта, сетка фич (bento), схемы архитектуры, бенчмарки, матрицы сравнения и карточки репозиториев.
+Шесть блоков во всех 3 стилях (5 канонических темах), закрывающих самые частые элементы реальных GitHub README: дерево проекта, сетка фич (bento), схемы архитектуры, бенчмарки, матрицы сравнения и карточки репозиториев.
 
 ### 19.1 Feature Bento Grid (`features`)
 <!-- readme-kit:features style="modern" theme="slate-dark" columns="3" title="WHY READMEKIT" subtitle="TIER 1 · BENTO GRID" out="assets/generated/features-modern-demo.svg" -->
@@ -449,7 +451,7 @@ python -m generator.cli compile --input README.template.md --output README.md
 <!-- readme-kit:filetree style="modern" theme="slate-dark" title="PROJECT STRUCTURE" out="assets/generated/filetree-modern-demo.svg" -->
 readme-kit/
 ├── generator/              # Core SVG engine
-│   ├── components/         # Block renderers (22 types)
+│   ├── components/         # Block renderers (29 types)
 │   │   ├── filetree.py     # Directory tree block *
 │   │   ├── features.py     # Bento feature cards
 │   │   └── flow.py         # Pipeline & layers diagram
@@ -505,8 +507,51 @@ readme-kit/
 - repo="astral-sh/uv" desc="An extremely fast Python package and project manager, written in Rust." lang="Rust" stars="45k" forks="1.2k" license="Apache-2.0"
 <!-- /readme-kit:repocard -->
 
+---
+
+## 20. Блоки Tier 2 — Профили и UX (v7.2)
+
+Семь блоков во всех **3 стилях / 5 канонических темах**, закрывающих главные потребности профилей разработчиков и полирующих UX репозиториев: полоса языков, статистика GitHub, тепловая карта, рамки для скриншотов, навигация/i18n, авто-лента бейджей и пошаговый Quick Start.
+
+### 20.1 Language Breakdown Bar (`langs`)
+<!-- readme-kit:langs style="modern" theme="slate-dark" title="LANGUAGES" subtitle="Kazinagg/readme-kit" items="Python:64.2,TypeScript:21.5,CSS:8.8,HTML:5.5" out="assets/generated/langs-modern-demo.svg" -->
+
+<br/>
+
+### 20.2 GitHub Account Stats (`github-stats`)
+<!-- readme-kit:github-stats style="pixel" theme="cyberpunk" username="Kazinagg" title="GITHUB STATS" out="assets/generated/github-stats-pixel-demo.svg" -->
+
+<br/>
+
+### 20.3 Contribution Heatmap (`heatmap`)
+<!-- readme-kit:heatmap style="sketch" theme="rough-doodle" username="Kazinagg" weeks="26" title="CONTRIBUTION HEATMAP" out="assets/generated/heatmap-sketch-demo.svg" -->
+
+<br/>
+
+### 20.4 Screenshot Mockup Frame (`mockup`)
+<!-- readme-kit:mockup style="modern" theme="slate-dark" type="browser" url="https://readme-kit.dev" caption="Live Studio Preview" out="assets/generated/mockup-modern-demo.svg" -->
+
+<br/>
+
+### 20.5 Navigation & i18n Bar (`navbar`)
+<!-- readme-kit:navbar style="modern" theme="slate-dark" clickable="false" items="Overview*:#overview,Install:#install,Docs:https://example.com,FAQ:#faq" out="assets/generated/navbar-modern-demo.svg" -->
+
+<br/>
+
+### 20.6 Auto Badge Strip (`badges`)
+<!-- readme-kit:badges style="pixel" theme="tactical" repo="Kazinagg/readme-kit" items="stars,forks,version,license,docs:ready" out="assets/generated/badges-tactical-demo.svg" -->
+
+<br/>
+
+### 20.7 Quick Start Stepper (`steps`)
+<!-- readme-kit:steps style="modern" theme="slate-dark" layout="horizontal" title="QUICK START" out="assets/generated/steps-modern-demo.svg" -->
+- num="01" title="Install" cmd="pip install readme-kit" desc="Zero-dependency package"
+- num="02" title="Init" cmd="readme-kit init --type modern" desc="Scaffold template"
+- num="03" title="Compile" cmd="readme-kit compile README.template.md" desc="Generate SVGs"
+<!-- /readme-kit:steps -->
+
 <br/><br/>
 
-<!-- pixel-kit:footer style="cyberpunk" status="CATALOG_END // v6.0_ONLINE" nav="▲ НАВЕРХ" out="assets/generated/footer-bottom-nav.svg" -->
+<!-- pixel-kit:footer style="cyberpunk" status="CATALOG_END // v7.2_ONLINE" nav="▲ НАВЕРХ" out="assets/generated/footer-bottom-nav.svg" -->
 
 

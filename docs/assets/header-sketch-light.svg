@@ -51,7 +51,7 @@
     <path d="M 703.47 42.94 Q 703.81 27.52 703.83 11.3" stroke="#059669" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
     <path d="M 703.93 43.31 Q 703.61 26.04 704.22 11.6" stroke="#059669" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
     <path d="M 717.7,22.7 L 720.3,30.6 L 714.5,25.4 L 722.5,26.1 L 715.2,29.9 L 717.9,23.3" stroke="#D97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#D97706" />
-    <text x="770" y="31" fill="#111827" font-size="11" font-weight="600" text-anchor="middle" class="font-sketch">V5.2 // ONLINE</text>
+    <text x="770" y="31" fill="#111827" font-size="11" font-weight="600" text-anchor="middle" class="font-sketch">V7.2 // ONLINE</text>
   </g>
 
   <!-- Title & Underline -->
@@ -73,7 +73,7 @@
     <path d="M 41.38 155.76 Q 47.99 156.42 52.86 155.31" stroke="#059669" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
     <path d="M 51.61 155.93 Q 49.14 156.73 48.61 159.14" stroke="#059669" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
     <path d="M 51.58 155.89 Q 50.9 153.67 47.79 153.5" stroke="#059669" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
-  <text x="60" y="160" fill="#4B5563" font-size="11" class="font-sketch">PIPELINE: <tspan fill="var(--accent)" font-weight="600">CAMO IMMUNE</tspan></text>
+  <text x="60" y="160" fill="#4B5563" font-size="11" class="font-sketch">BLOCKS: <tspan fill="var(--accent)" font-weight="600">29 TYPES</tspan></text>
   <path d="M 42.26 178.73 Q 47.31 179.02 51.7 178.17" stroke="#059669" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
     <path d="M 42.57 178.95 Q 46.22 176.65 52.12 178.5" stroke="#059669" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
     <path d="M 52.6 177.31 Q 50.62 180.2 48.0 180.52" stroke="#059669" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />

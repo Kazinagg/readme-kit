@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 262" width="100%" height="100%">
+  <defs>
+    <style>
+      
+
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    .font-mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, monospace; }
+    .btn-hover { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .btn-hover:hover { opacity: 0.85; }
+
+    </style>
+    <linearGradient id="mockup-mod-accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#818CF8" />
+    </linearGradient>
+    <linearGradient id="mockup-mod-border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="rgba(51, 65, 85, 0.85)" stop-opacity="0.3" />
+    </linearGradient>
+  </defs>
+  <path d="M 1 13 Q 1 1 13 1 L 837 1 Q 849 1 849 13 L 849 42 L 1 42 Z" fill="rgba(30, 41, 59, 0.85)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/><circle cx="22" cy="21.0" r="5" fill="#FF5F56"/><circle cx="38" cy="21.0" r="5" fill="#FFBD2E"/><circle cx="54" cy="21.0" r="5" fill="#27C93F"/><rect x="187.0" y="9" width="476" height="24" rx="12" fill="rgba(15, 23, 42, 0.90)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="0.9"/><text x="425.0" y="24.8" fill="#94A3B8" font-size="11" text-anchor="middle" class="font-mono">https://readme-kit.dev</text><line x1="1" y1="41.5" x2="849" y2="41.5" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/><rect x="1" y="42" width="848" height="186" fill="rgba(15, 23, 42, 0.90)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/><rect x="18" y="60" width="170" height="150" rx="8" fill="rgba(30, 41, 59, 0.85)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="0.9"/><rect x="34" y="78" width="92" height="10" rx="8" fill="#38BDF8" fill-opacity="0.8"/><rect x="34" y="102" width="120" height="8" rx="8" fill="rgba(51, 65, 85, 0.85)"/><rect x="34" y="120" width="106" height="8" rx="8" fill="rgba(51, 65, 85, 0.85)" fill-opacity="0.7"/><rect x="34" y="138" width="114" height="8" rx="8" fill="rgba(51, 65, 85, 0.85)" fill-opacity="0.5"/><rect x="204" y="60" width="622" height="68" rx="8" fill="rgba(30, 41, 59, 0.85)" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1"/><rect x="222" y="78" width="260.0" height="12" rx="8" fill="#38BDF8"/><rect x="222" y="100" width="360.0" height="8" rx="8" fill="#94A3B8" fill-opacity="0.5"/><rect x="204" y="142" width="303.0" height="68" rx="8" fill="rgba(30, 41, 59, 0.85)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="0.9"/><rect x="523.0" y="142" width="303.0" height="68" rx="8" fill="rgba(30, 41, 59, 0.85)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="0.9"/><rect x="222" y="160" width="64" height="10" rx="8" fill="#818CF8"/><rect x="541.0" y="160" width="64" height="10" rx="8" fill="#38BDF8"/><g transform="translate(0, 228)"><path d="M 1 0 L 849 0 L 849 22 Q 849 33 838 33 L 12 33 Q 1 33 1 22 Z" fill="rgba(30, 41, 59, 0.85)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/><text x="425.0" y="20.8" fill="#94A3B8" font-size="11" text-anchor="middle" class="font-sans">Live Studio Preview</text></g>
+</svg>

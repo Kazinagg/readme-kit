@@ -45,7 +45,7 @@
     <rect x="0" y="0" width="70" height="24" fill="#EAEFF5" stroke="#8250DF" stroke-width="1"/>
     <text x="35" y="16" fill="#8250DF" font-size="10.5" font-weight="bold" text-anchor="middle" class="font-mono">LVL_99</text>
     <rect x="78" y="0" width="160" height="24" fill="#EAEFF5" stroke="#1A7F37" stroke-width="1"/>
-    <circle cx="90" y="12" r="3" fill="#1A7F37"/>
+    <circle cx="90" cy="12" r="3" fill="#1A7F37"/>
     <text x="164" y="16" fill="#1A7F37" font-size="10" font-weight="bold" text-anchor="middle" class="font-mono">AVAILABLE // VERIFIED</text>
   </g>
 

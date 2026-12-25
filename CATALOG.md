@@ -4,7 +4,7 @@
 
 <div align="center">
 
-<img src="assets/generated/header-catalog-banner.svg?v=aeb52dc8" width="100%" alt="COMPONENT CATALOG" />
+<img src="assets/generated/header-catalog-banner.svg?v=35ff8cec" width="100%" alt="COMPONENT CATALOG" />
 
 <br/><br/>
 
@@ -48,6 +48,8 @@
 16. [График динамики звёзд и роста (Star Growth Trend Chart v5.0)](#16-график-динамики-звёзд-и-роста-star-growth-trend-chart-v50)
 17. [Карточка разработчика для шапки профиля (Developer Dossier Profile Card v5.0)](#17-карточка-разработчика-для-шапки-профиля-developer-dossier-profile-card-v50)
 18. [Стиль Modern / Clean Vector (Парадигма SaaS & DevTools v6.0)](#18-стиль-modern--clean-vector-парадигма-saas--devtools-v60)
+19. [Блоки Tier 1 — Modern, Pixel & Sketch (v7.0)](#19-блоки-tier-1--modern-pixel--sketch-v70)
+20. [Блоки Tier 2 — Профили и UX (v7.2)](#20-блоки-tier-2--профили-и-ux-v72)
 
 ---
 
@@ -487,9 +489,9 @@ python -m generator.cli compile --input README.template.md --output README.md
 
 ---
 
-## 19. Блоки Tier 1 — Modern (v7.0)
+## 19. Блоки Tier 1 — Modern, Pixel & Sketch (v7.0)
 
-Шесть новых блоков, закрывающих самые частые элементы реальных GitHub README: дерево проекта, сетка фич (bento), схемы архитектуры, бенчмарки, матрицы сравнения и карточки репозиториев.
+Шесть блоков во всех 3 стилях (5 канонических темах), закрывающих самые частые элементы реальных GitHub README: дерево проекта, сетка фич (bento), схемы архитектуры, бенчмарки, матрицы сравнения и карточки репозиториев.
 
 ### 19.1 Feature Bento Grid (`features`)
 <img src="assets/generated/features-modern-demo.svg?v=9f650b5e" width="100%" alt="WHY READMEKIT" />
@@ -497,7 +499,7 @@ python -m generator.cli compile --input README.template.md --output README.md
 <br/>
 
 ### 19.2 Project Directory Tree (`filetree`)
-<img src="assets/generated/filetree-modern-demo.svg?v=b36a607d" width="100%" alt="PROJECT STRUCTURE" />
+<img src="assets/generated/filetree-modern-demo.svg?v=0c4df762" width="100%" alt="PROJECT STRUCTURE" />
 
 <br/>
 
@@ -523,8 +525,47 @@ python -m generator.cli compile --input README.template.md --output README.md
 ### 19.6 Repository Showcase Cards (`repocard`)
 <img src="assets/generated/repocard-modern-demo.svg?v=4aa8eeeb" width="100%" alt="Repositories" />
 
+---
+
+## 20. Блоки Tier 2 — Профили и UX (v7.2)
+
+Семь блоков во всех **3 стилях / 5 канонических темах**, закрывающих главные потребности профилей разработчиков и полирующих UX репозиториев: полоса языков, статистика GitHub, тепловая карта, рамки для скриншотов, навигация/i18n, авто-лента бейджей и пошаговый Quick Start.
+
+### 20.1 Language Breakdown Bar (`langs`)
+<img src="assets/generated/langs-modern-demo.svg?v=1ed84483" width="100%" alt="LANGUAGES" />
+
+<br/>
+
+### 20.2 GitHub Account Stats (`github-stats`)
+<img src="assets/generated/github-stats-pixel-demo.svg?v=55fa93ef" width="100%" alt="GITHUB STATS" />
+
+<br/>
+
+### 20.3 Contribution Heatmap (`heatmap`)
+<img src="assets/generated/heatmap-sketch-demo.svg?v=c18efe69" width="100%" alt="CONTRIBUTION HEATMAP" />
+
+<br/>
+
+### 20.4 Screenshot Mockup Frame (`mockup`)
+<img src="assets/generated/mockup-modern-demo.svg?v=86bb5c13" width="100%" alt="Live Studio Preview" />
+
+<br/>
+
+### 20.5 Navigation & i18n Bar (`navbar`)
+<img src="assets/generated/navbar-modern-demo.svg?v=b58633b2" width="100%" alt="Navigation" />
+
+<br/>
+
+### 20.6 Auto Badge Strip (`badges`)
+<img src="assets/generated/badges-tactical-demo.svg?v=55eaa486" width="100%" alt="Badges" />
+
+<br/>
+
+### 20.7 Quick Start Stepper (`steps`)
+<img src="assets/generated/steps-modern-demo.svg?v=3d5b78f2" width="100%" alt="QUICK START" />
+
 <br/><br/>
 
-<a href="#top"><img src="assets/generated/footer-bottom-nav.svg?v=ff8f87b3" width="100%" alt="▲ НАВЕРХ" /></a>
+<a href="#top"><img src="assets/generated/footer-bottom-nav.svg?v=14dd1a5c" width="100%" alt="▲ НАВЕРХ" /></a>
 
 

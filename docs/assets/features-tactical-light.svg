@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 268" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+
+    .font-px-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+
+    </style>
+  </defs>
+  <text x="4" y="22" fill="#B45309" font-size="12" font-weight="700" letter-spacing="0.5px" class="font-px-mono">▶ WHY READMEKIT</text><text x="125.5" y="22" fill="#6B7280" font-size="11" class="font-px-mono"> // BENTO GRID</text>
+  <g id="px-feature-0">
+    <polygon points="9.0,38 276.0,38 276.0,138 269.0,145 2.0,145 2.0,45" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1.2"/><polygon points="265.0,41 273.0,41 273.0,49" fill="#C2410C"/><line x1="12.0" y1="144" x2="266.0" y2="144" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <rect x="16.0" y="52" width="30" height="30" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/><g transform="translate(21.0, 57)" color="#B45309"><path d="M11 2L4 11.5H9.5L8.5 18L16 8.5H10.5L11 2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <rect x="218.0" y="52" width="46" height="17" fill="#FFFBEB" stroke="#B45309" stroke-width="1"/><text x="241.0" y="64" fill="#B45309" font-size="9.5" font-weight="700" text-anchor="middle" class="font-px-mono">FAST</text>
+    <text x="16.0" y="102" fill="#B45309" font-size="12" font-weight="700" class="font-px-mono">INCREMENTAL BUILDS</text>
+    <text x="16.0" y="122" fill="#6B7280" font-size="10.5" class="font-px-mono">SHA-256 cache skips unchanged SVGs.</text>
+  </g>
+  <g id="px-feature-1">
+    <polygon points="295.0,38 562.0,38 562.0,138 555.0,145 288.0,145 288.0,45" fill="#FEF3C7" stroke="#B45309" stroke-width="1.5"/><polygon points="551.0,41 559.0,41 559.0,49" fill="#B45309"/><line x1="298.0" y1="144" x2="552.0" y2="144" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <rect x="302.0" y="52" width="30" height="30" fill="#FFFBEB" stroke="#B45309" stroke-width="1"/><g transform="translate(307.0, 57)" color="#B45309"><path d="M10 2.5L16 5V9.5C16 13.3 13.4 16.3 10 17.5C6.6 16.3 4 13.3 4 9.5V5L10 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.3 10L9.2 11.9L12.8 8.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    
+    <text x="302.0" y="102" fill="#B45309" font-size="12" font-weight="700" class="font-px-mono">ZERO DEPENDENCIES</text>
+    <text x="302.0" y="122" fill="#6B7280" font-size="10.5" class="font-px-mono">Pure Python stdlib runtime.</text>
+  </g>
+  <g id="px-feature-2">
+    <polygon points="581.0,38 848.0,38 848.0,138 841.0,145 574.0,145 574.0,45" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1.2"/><polygon points="837.0,41 845.0,41 845.0,49" fill="#C2410C"/><line x1="584.0" y1="144" x2="838.0" y2="144" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <rect x="588.0" y="52" width="30" height="30" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/><g transform="translate(593.0, 57)" color="#B45309"><path d="M10 3L17.5 7L10 11L2.5 7L10 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 10.5L10 14.5L17.5 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 13.8L10 17.8L17.5 13.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/></g>
+    
+    <text x="588.0" y="102" fill="#B45309" font-size="12" font-weight="700" class="font-px-mono">3 STYLES X 5 THEMES</text>
+    <text x="588.0" y="122" fill="#6B7280" font-size="10.5" class="font-px-mono">Pixel, Modern &amp; Sketch native.</text>
+  </g>
+  <g id="px-feature-3">
+    <polygon points="9.0,157 562.0,157 562.0,257 555.0,264 2.0,264 2.0,164" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1.2"/><polygon points="551.0,160 559.0,160 559.0,168" fill="#C2410C"/><line x1="12.0" y1="263" x2="552.0" y2="263" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <rect x="16.0" y="171" width="30" height="30" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/><g transform="translate(21.0, 176)" color="#B45309"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 10H17.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 2.5C12.2 4.8 12.2 15.2 10 17.5C7.8 15.2 7.8 4.8 10 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <rect x="504.0" y="171" width="46" height="17" fill="#FFFBEB" stroke="#B45309" stroke-width="1"/><text x="527.0" y="183" fill="#B45309" font-size="9.5" font-weight="700" text-anchor="middle" class="font-px-mono">AUTO</text>
+    <text x="16.0" y="221" fill="#B45309" font-size="12" font-weight="700" class="font-px-mono">AUTO DARK / LIGHT</text>
+    <text x="16.0" y="241" fill="#6B7280" font-size="10.5" class="font-px-mono">Single SVG with embedded media queries.</text>
+  </g>
+  <g id="px-feature-4">
+    <polygon points="581.0,157 848.0,157 848.0,257 841.0,264 574.0,264 574.0,164" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1.2"/><polygon points="837.0,160 845.0,160 845.0,168" fill="#C2410C"/><line x1="584.0" y1="263" x2="838.0" y2="263" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <rect x="588.0" y="171" width="30" height="30" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/><g transform="translate(593.0, 176)" color="#B45309"><path d="M10 2.5C13 4.5 14.2 7.8 13.6 12H6.4C5.8 7.8 7 4.5 10 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="7.8" r="1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.4 12L4 14.5L6.8 15M13.6 12L16 14.5L13.2 15M8.6 14.5L10 17.5L11.4 14.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    
+    <text x="588.0" y="221" fill="#B45309" font-size="12" font-weight="700" class="font-px-mono">CLI, STUDIO &amp; MCP</text>
+    <text x="588.0" y="241" fill="#6B7280" font-size="10.5" class="font-px-mono">Ship anywhere with zero config.</text>
+  </g>
+</svg>

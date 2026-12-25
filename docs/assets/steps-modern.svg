@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 214" width="100%" height="100%">
+  <defs>
+    <style>
+      
+
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    .font-mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, monospace; }
+    .btn-hover { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .btn-hover:hover { opacity: 0.85; }
+
+    </style>
+    <linearGradient id="modern-steps-accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#818CF8" />
+    </linearGradient>
+    <linearGradient id="modern-steps-border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="rgba(51, 65, 85, 0.85)" stop-opacity="0.3" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="846" height="210" rx="14" fill="rgba(15, 23, 42, 0.90)" stroke="url(#modern-steps-border-grad)" stroke-width="1.2"/>
+  <path d="M 16 2 L 834 2" stroke="url(#modern-steps-accent-grad)" stroke-width="2" stroke-linecap="round"/>
+  <g transform="translate(20, 18)"><circle cx="8" cy="14" r="3.5" fill="#10B981"/><text x="18" y="18" fill="#F8FAFC" font-size="12" font-weight="700" letter-spacing="0.03em" class="font-sans">QUICK START</text></g>
+  <g transform="translate(773.0, 19.0)"><rect x="0" y="0" width="57" height="22" rx="11.0" fill="rgba(30, 41, 59, 0.85)" stroke="#38BDF8" stroke-width="1"/><text x="28.5" y="14.8" fill="#38BDF8" font-size="10.5" font-weight="700" text-anchor="middle" class="font-sans">3 steps</text></g>
+  <rect x="22.0" y="60" width="252.7" height="132" rx="10" fill="rgba(30, 41, 59, 0.85)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/><circle cx="48.0" cy="86" r="14" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1.2"/><text x="48.0" y="90" fill="#38BDF8" font-size="11" font-weight="700" text-anchor="middle" class="font-mono">01</text><text x="70.0" y="90" fill="#F8FAFC" font-size="13" font-weight="700" class="font-sans">Install</text><text x="36.0" y="116" fill="#94A3B8" font-size="10.5" class="font-sans">Zero-dependency Python package</text><rect x="34.0" y="154" width="228.7" height="26" rx="6" fill="rgba(15, 23, 42, 0.90)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="0.9"/><text x="43.0" y="171" fill="#818CF8" font-size="10" class="font-mono">$ pip install readme-kit</text><line x1="277.7" y1="126.0" x2="293.7" y2="126.0" stroke="#38BDF8" stroke-width="1.5"/><polygon points="293.7,122.0 298.7,126.0 293.7,130.0" fill="#38BDF8"/><rect x="298.7" y="60" width="252.7" height="132" rx="10" fill="rgba(30, 41, 59, 0.85)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/><circle cx="324.7" cy="86" r="14" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1.2"/><text x="324.7" y="90" fill="#38BDF8" font-size="11" font-weight="700" text-anchor="middle" class="font-mono">02</text><text x="346.7" y="90" fill="#F8FAFC" font-size="13" font-weight="700" class="font-sans">Init</text><text x="312.7" y="116" fill="#94A3B8" font-size="10.5" class="font-sans">Scaffold README.template.md</text><rect x="310.7" y="154" width="228.7" height="26" rx="6" fill="rgba(15, 23, 42, 0.90)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="0.9"/><text x="319.7" y="171" fill="#818CF8" font-size="10" class="font-mono">$ readme-kit init --type modern</text><line x1="554.3" y1="126.0" x2="570.3" y2="126.0" stroke="#38BDF8" stroke-width="1.5"/><polygon points="570.3,122.0 575.3,126.0 570.3,130.0" fill="#38BDF8"/><rect x="575.3" y="60" width="252.7" height="132" rx="10" fill="rgba(30, 41, 59, 0.85)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="1"/><circle cx="601.3" cy="86" r="14" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1.2"/><text x="601.3" y="90" fill="#38BDF8" font-size="11" font-weight="700" text-anchor="middle" class="font-mono">03</text><text x="623.3" y="90" fill="#F8FAFC" font-size="13" font-weight="700" class="font-sans">Compile</text><text x="589.3" y="116" fill="#94A3B8" font-size="10.5" class="font-sans">Generate adaptive SVGs</text><rect x="587.3" y="154" width="228.7" height="26" rx="6" fill="rgba(15, 23, 42, 0.90)" stroke="rgba(51, 65, 85, 0.85)" stroke-width="0.9"/><text x="596.3" y="171" fill="#818CF8" font-size="10" class="font-mono">$ readme-kit compile README.tem...</text>
+</svg>

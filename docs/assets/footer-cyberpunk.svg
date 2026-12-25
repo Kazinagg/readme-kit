@@ -30,7 +30,7 @@
   <text x="124" y="40" fill="#00C8D7" font-size="12" font-weight="bold" class="font-mono">SESSION NOMINAL // ALL SYSTEMS...</text>
 
   <!-- Secondary Diagnostics Sub-line -->
-  <text x="24" y="61" fill="#94A3B8" font-size="11" class="font-mono">README-KIT v5.2.0</text>
+  <text x="24" y="61" fill="#94A3B8" font-size="11" class="font-mono">README-KIT v7.2.0</text>
 
   <!-- Center PCB Pulse / Mini Matrix -->
   <g transform="translate(390, 30)">

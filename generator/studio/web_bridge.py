@@ -70,7 +70,7 @@ class _MemoryResponseHandler:
         }
 
 
-DEFAULT_PLAYGROUND_TEMPLATE = """<!-- readme-kit:header style="modern" theme="modern-clean" title="MY-AWESOME-PROJECT" subtitle="Deterministic SVG Instrumentation & Zero-Dep Toolkit" tag="[V5.2]" spec1="RUNTIME: PYTHON STDLIB" spec2="THEMES: MODERN / PIXEL / SKETCH" spec3="CACHE: CAMO IMMUNE" -->
+DEFAULT_PLAYGROUND_TEMPLATE = """<!-- readme-kit:header style="modern" theme="modern-clean" title="MY-AWESOME-PROJECT" subtitle="Deterministic SVG Instrumentation & Zero-Dep Toolkit" tag="[V7.2]" spec1="BLOCKS: 29 TYPES" spec2="THEMES: MODERN / PIXEL / SKETCH" spec3="CACHE: CAMO IMMUNE" -->
 
 <!-- readme-kit:metrics style="modern" theme="modern-clean" items="BUILD: PASSING | LATENCY: <40ms | DEPS: ZERO | MODES: DARK + LIGHT" -->
 
@@ -92,7 +92,7 @@ Welcome to **ReadmeKit Online Studio** running 100% locally in your browser via 
 - title="PHASE 3: SHIP" date="2026-Q3" status="PLANNED" desc="Publish README with GitHub Actions auto-sync"
 <!-- /readme-kit:timeline -->
 
-<!-- readme-kit:footer style="modern" theme="modern-clean" status="SESSION NOMINAL // WEB ASSEMBLY ENGINE" nav="RETURN TO TOP" sub="BUILT WITH READMEKIT v5.2.0" -->
+<!-- readme-kit:footer style="modern" theme="modern-clean" status="SESSION NOMINAL // WEB ASSEMBLY ENGINE" nav="RETURN TO TOP" sub="BUILT WITH READMEKIT v7.2.0" -->
 """
 
 

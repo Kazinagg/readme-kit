@@ -79,7 +79,7 @@
   <text x="372" y="29" fill="#57606A" font-size="11" class="font-mono">MODE: CYBERPUNK_HUD</text>
 
   <!-- Tag right-anchored to never collide with window controls -->
-  <text x="755" y="29" fill="#9A6700" font-size="11" font-weight="bold" text-anchor="end" class="font-mono">V5.2 // ONLINE</text>
+  <text x="755" y="29" fill="#9A6700" font-size="11" font-weight="bold" text-anchor="end" class="font-mono">V7.2 // ONLINE</text>
 
   <!-- Window controls [ _ ] [ □ ] [ × ] -->
   <rect x="765" y="19" width="16" height="12" fill="#D0D7DE"/>
@@ -119,8 +119,8 @@
     <text x="200" y="182" fill="var(--accent)" font-size="11" font-weight="bold" class="font-mono">PYTHON STDLIB</text>
 
     <text x="42" y="202" fill="#1A7F37" font-size="12" font-weight="bold" class="font-mono">&gt;</text>
-    <text x="60" y="202" fill="#1F2328" font-size="11" class="font-mono">PIPELINE:</text>
-    <text x="200" y="202" fill="var(--accent)" font-size="11" font-weight="bold" class="font-mono">CAMO IMMUNE</text>
+    <text x="60" y="202" fill="#1F2328" font-size="11" class="font-mono">BLOCKS:</text>
+    <text x="200" y="202" fill="var(--accent)" font-size="11" font-weight="bold" class="font-mono">29 TYPES</text>
 
     <text x="42" y="222" fill="#1A7F37" font-size="12" font-weight="bold" class="font-mono">&gt;</text>
     <text x="60" y="222" fill="#1F2328" font-size="11" class="font-mono">THEMES:</text>

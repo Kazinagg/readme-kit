@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 290" width="100%" height="100%">
+  <defs>
+    <style>
+      
+
+    .font-sketch { font-family: 'Virgil', 'Architects Daughter', 'Comic Shanns', 'Kalam', 'Chalkboard SE', 'Comic Sans MS', 'Casual', cursive, sans-serif; }
+    .font-sketch-mono { font-family: 'SF Mono', 'JetBrains Mono', 'Fira Code', Menlo, monospace; }
+    .sketch-hover { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .sketch-hover:hover { opacity: 0.85; transform: scale(1.01); }
+
+    </style>
+    <pattern id="featuresSketch-hatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#4F46E5" stroke-width="1.3" opacity="0.45" />
+    </pattern>
+    <pattern id="featuresSketch-crosshatch" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#059669" stroke-width="1.2" opacity="0.4" />
+      <line x1="0" y1="0" x2="12" y2="0" stroke="#059669" stroke-width="1.2" opacity="0.4" />
+    </pattern>
+    <pattern id="featuresSketch-hatch-accent" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#059669" stroke-width="1.3" opacity="0.5" />
+    </pattern>
+    <linearGradient id="featuresSketch-tape" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#fef08a" stop-opacity="0.25" />
+    </linearGradient>
+  </defs>
+  <text x="8" y="26" fill="#4F46E5" font-size="13.5" font-weight="700" class="font-sketch">★ WHY READMEKIT</text><text x="158.4" y="26" fill="#4B5563" font-size="11" class="font-sketch">// BENTO GRID</text>
+  <g id="sk-feature-0">
+    <rect x="3.0" y="44" width="272.0" height="112" rx="6" fill="#FDFDFD" fill-opacity="1.0" />
+    <path d="M -0.07 43.91 Q 137.91 43.63 278.57 43.14" stroke="#1F2937" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 0.41 44.29 Q 139.33 43.76 276.79 43.67" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 274.23 41.21 Q 276.46 98.57 274.86 158.84" stroke="#1F2937" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 274.75 41.63 Q 276.17 100.6 274.22 158.1" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 277.09 156.06 Q 139.05 156.76 1.64 155.22" stroke="#1F2937" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 277.53 156.41 Q 138.42 154.85 -0.15 155.73" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 3.97 157.55 Q 3.95 101.66 2.85 41.82" stroke="#1F2937" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 2.22 158.1 Q 1.7 101.01 3.24 42.12" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    
+    <rect x="19.0" y="59" width="32" height="32" rx="5" fill="#F4F4F5" fill-opacity="1.0" />
+    <path d="M 17.52 59.2 Q 36.13 57.25 51.14 58.41" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 17.94 59.52 Q 36.43 59.86 51.71 58.89" stroke="#1F2937" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 50.94 58.22 Q 49.24 73.95 50.66 92.34" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 51.31 58.49 Q 51.87 75.3 51.09 92.67" stroke="#1F2937" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 53.08 89.95 Q 33.26 89.98 18.96 90.24" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 51.34 90.52 Q 35.85 91.28 17.17 90.75" stroke="#1F2937" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 19.56 93.23 Q 20.01 76.72 19.34 58.61" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 19.81 91.47 Q 17.65 75.96 19.63 56.89" stroke="#1F2937" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <g transform="translate(25.0, 65)" color="#4F46E5"><path d="M11 2L4 11.5H9.5L8.5 18L16 8.5H10.5L11 2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <rect x="213.0" y="60" width="48" height="20" rx="4" fill="#F4F4F5" fill-opacity="1.0" />
+    <path d="M 212.37 60.85 Q 236.55 60.26 262.98 59.05" stroke="#4F46E5" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 212.66 59.12 Q 236.82 59.25 261.22 59.6" stroke="#4F46E5" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 260.64 59.12 Q 260.13 69.85 262.15 80.22" stroke="#4F46E5" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 261.07 59.46 Q 261.16 69.59 260.36 80.74" stroke="#4F46E5" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 261.99 79.18 Q 236.5 78.28 210.89 79.36" stroke="#4F46E5" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 261.33 79.71 Q 238.41 80.84 211.47 79.85" stroke="#4F46E5" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 212.33 80.81 Q 212.76 68.55 214.02 58.09" stroke="#4F46E5" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 212.83 81.21 Q 214.19 70.62 212.25 58.63" stroke="#4F46E5" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" /><text x="237.0" y="74" fill="#4F46E5" font-size="10" font-weight="700" text-anchor="middle" class="font-sketch">FAST</text>
+    <text x="19.0" y="112" fill="#111827" font-size="13" font-weight="700" class="font-sketch">Incremental Builds</text>
+    <text x="19.0" y="132" fill="#4B5563" font-size="11.5" class="font-sketch">SHA-256 cache skips unchanged SVGs.</text>
+    
+  </g>
+  <g id="sk-feature-1">
+    <rect x="289.0" y="44" width="272.0" height="112" rx="6" fill="#FDFDFD" fill-opacity="1.0" />
+    <path d="M 285.89 43.87 Q 423.85 43.56 564.53 43.1" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 286.37 44.25 Q 425.38 43.81 563.65 44.53" stroke="#4F46E5" stroke-width="1.27" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 561.31 42.28 Q 560.47 100.18 561.93 157.51" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 561.61 40.57 Q 560.88 99.31 560.19 158.07" stroke="#4F46E5" stroke-width="1.27" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 563.05 156.02 Q 426.66 154.77 286.32 156.29" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 563.5 156.38 Q 426.01 156.44 286.71 156.59" stroke="#4F46E5" stroke-width="1.27" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 288.64 158.62 Q 287.96 99.67 288.81 41.78" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 289.07 158.96 Q 289.29 99.72 289.2 42.08" stroke="#4F46E5" stroke-width="1.27" stroke-linecap="round" fill="none" opacity="0.75" />
+    <polygon points="403.0 39, 447.0 39, 443.0 51, 399.0 51" fill="url(#featuresSketch-tape)" stroke="#D97706" stroke-width="0.7" opacity="0.85"/>
+    <rect x="305.0" y="59" width="32" height="32" rx="5" fill="#F4F4F5" fill-opacity="1.0" />
+    <path d="M 304.04 59.71 Q 319.3 58.01 337.65 58.93" stroke="#059669" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 304.35 59.93 Q 321.82 59.25 338.12 59.3" stroke="#059669" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 337.45 58.73 Q 336.01 74.72 337.17 92.85" stroke="#059669" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 337.72 56.98 Q 337.26 74.69 336.47 92.05" stroke="#059669" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 338.3 91.58 Q 321.7 92.41 303.07 90.75" stroke="#059669" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 338.64 91.82 Q 319.9 92.21 304.47 90.13" stroke="#059669" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 304.78 92.46 Q 304.85 75.56 305.85 56.72" stroke="#059669" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 305.19 92.77 Q 304.58 74.01 304.12 57.3" stroke="#059669" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <g transform="translate(311.0, 65)" color="#4F46E5"><path d="M10 2.5L16 5V9.5C16 13.3 13.4 16.3 10 17.5C6.6 16.3 4 13.3 4 9.5V5L10 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.3 10L9.2 11.9L12.8 8.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    
+    <text x="305.0" y="112" fill="#4F46E5" font-size="13" font-weight="700" class="font-sketch">Zero Dependencies</text>
+    <text x="305.0" y="132" fill="#4B5563" font-size="11.5" class="font-sketch">Pure Python stdlib runtime.</text>
+    <path d="M 545.2,134.8 L 548.8,144.0 L 539.3,138.6 L 550.1,137.8 L 541.9,144.7 L 545.5,134.0" stroke="#D97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#D97706" />
+  </g>
+  <g id="sk-feature-2">
+    <rect x="575.0" y="44" width="272.0" height="112" rx="6" fill="#FDFDFD" fill-opacity="1.0" />
+    <path d="M 572.97 44.94 Q 711.46 45.17 849.2 44.18" stroke="#1F2937" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 573.23 43.19 Q 710.09 45.4 849.62 44.5" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 847.27 42.24 Q 846.41 100.12 847.9 157.47" stroke="#1F2937" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 847.57 42.45 Q 846.93 99.36 846.16 158.04" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 849.01 155.98 Q 712.6 154.71 572.27 156.25" stroke="#1F2937" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 849.47 156.35 Q 712.06 156.49 572.68 156.56" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 574.6 158.58 Q 573.9 99.61 575.88 40.45" stroke="#1F2937" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 575.04 158.92 Q 575.34 99.77 574.14 41.02" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    
+    <rect x="591.0" y="59" width="32" height="32" rx="5" fill="#F4F4F5" fill-opacity="1.0" />
+    <path d="M 589.26 58.94 Q 607.74 60.45 625.28 58.15" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 589.73 59.31 Q 605.87 60.18 623.5 58.68" stroke="#1F2937" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 622.68 57.95 Q 624.44 73.55 622.4 92.07" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 623.1 58.28 Q 624.19 75.62 622.88 92.46" stroke="#1F2937" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 624.81 92.09 Q 608.47 89.58 590.7 89.97" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 625.05 90.31 Q 608.17 91.6 588.96 90.54" stroke="#1F2937" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 591.3 92.97 Q 591.61 76.32 591.07 58.35" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 591.6 91.26 Q 589.97 76.28 591.42 58.6" stroke="#1F2937" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <g transform="translate(597.0, 65)" color="#4F46E5"><path d="M10 3L17.5 7L10 11L2.5 7L10 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 10.5L10 14.5L17.5 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 13.8L10 17.8L17.5 13.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/></g>
+    
+    <text x="591.0" y="112" fill="#111827" font-size="13" font-weight="700" class="font-sketch">3 Styles x 5 Themes</text>
+    <text x="591.0" y="132" fill="#4B5563" font-size="11.5" class="font-sketch">Pixel, Modern &amp; Sketch native.</text>
+    
+  </g>
+  <g id="sk-feature-3">
+    <rect x="3.0" y="170" width="558.0" height="112" rx="6" fill="#FDFDFD" fill-opacity="1.0" />
+    <path d="M -0.38 169.6 Q 283.23 168.34 564.46 169.03" stroke="#1F2937" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 0.16 170.04 Q 283.36 170.79 562.7 169.58" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 560.12 167.1 Q 562.29 224.41 560.75 284.72" stroke="#1F2937" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 560.66 167.54 Q 562.31 226.74 561.16 285.04" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 564.26 280.84 Q 280.77 281.48 0.04 282.02" stroke="#1F2937" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 562.55 281.43 Q 282.45 281.88 0.49 282.37" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 2.37 284.35 Q 1.55 225.27 3.65 168.62" stroke="#1F2937" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 2.86 284.74 Q 3.62 226.05 3.88 166.84" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    
+    <rect x="19.0" y="185" width="32" height="32" rx="5" fill="#F4F4F5" fill-opacity="1.0" />
+    <path d="M 18.87 184.14 Q 34.55 185.26 52.48 185.76" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 17.09 184.67 Q 34.82 184.25 52.78 184.04" stroke="#1F2937" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 49.88 183.16 Q 49.32 200.03 50.72 218.39" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 50.46 183.64 Q 51.8 201.23 51.13 218.71" stroke="#1F2937" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 53.13 216.01 Q 33.35 216.06 16.61 216.29" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 51.38 216.56 Q 35.78 217.21 17.21 216.79" stroke="#1F2937" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 19.61 219.29 Q 20.09 199.2 19.39 184.67" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 19.85 217.51 Q 17.59 201.9 19.67 182.93" stroke="#1F2937" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <g transform="translate(25.0, 191)" color="#4F46E5"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 10H17.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 2.5C12.2 4.8 12.2 15.2 10 17.5C7.8 15.2 7.8 4.8 10 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <rect x="499.0" y="186" width="48" height="20" rx="4" fill="#F4F4F5" fill-opacity="1.0" />
+    <path d="M 497.06 185.54 Q 524.18 184.3 547.67 186.14" stroke="#4F46E5" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 497.61 185.99 Q 524.39 186.82 548.09 186.47" stroke="#4F46E5" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 547.73 183.81 Q 547.77 197.48 546.84 207.31" stroke="#4F46E5" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 547.95 184.41 Q 545.85 197.15 547.23 207.61" stroke="#4F46E5" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 549.08 205.16 Q 524.13 204.25 497.98 206.45" stroke="#4F46E5" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 547.31 205.69 Q 524.43 206.86 498.34 206.72" stroke="#4F46E5" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 498.31 206.79 Q 500.4 194.51 498.71 185.18" stroke="#4F46E5" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 498.81 207.19 Q 500.22 196.65 499.12 185.5" stroke="#4F46E5" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" /><text x="523.0" y="200" fill="#4F46E5" font-size="10" font-weight="700" text-anchor="middle" class="font-sketch">AUTO</text>
+    <text x="19.0" y="238" fill="#111827" font-size="13" font-weight="700" class="font-sketch">Auto Dark / Light</text>
+    <text x="19.0" y="258" fill="#4B5563" font-size="11.5" class="font-sketch">Single SVG with embedded media queries.</text>
+    
+  </g>
+  <g id="sk-feature-4">
+    <rect x="575.0" y="170" width="272.0" height="112" rx="6" fill="#FDFDFD" fill-opacity="1.0" />
+    <path d="M 571.78 169.76 Q 709.68 169.4 850.41 168.99" stroke="#1F2937" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 572.28 170.17 Q 711.51 169.94 848.67 169.55" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 846.08 167.06 Q 848.23 224.34 846.71 284.68" stroke="#1F2937" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 846.63 167.51 Q 848.36 226.79 847.13 285.01" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 850.22 283.2 Q 710.82 282.53 573.49 281.06" stroke="#1F2937" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 850.44 281.4 Q 710.61 281.04 571.73 281.61" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 575.82 283.39 Q 575.72 227.43 574.69 167.67" stroke="#1F2937" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 574.1 283.98 Q 573.88 227.19 575.11 167.99" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    
+    <rect x="591.0" y="185" width="32" height="32" rx="5" fill="#F4F4F5" fill-opacity="1.0" />
+    <path d="M 589.18 184.85 Q 607.61 186.32 625.19 184.07" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 589.66 185.24 Q 605.97 186.28 623.43 184.61" stroke="#1F2937" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 622.59 183.87 Q 624.32 199.43 622.31 217.99" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 623.03 184.21 Q 624.29 201.72 622.81 218.39" stroke="#1F2937" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 624.73 218.0 Q 608.34 215.46 590.61 215.89" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 624.98 216.24 Q 608.27 217.7 588.89 216.47" stroke="#1F2937" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 591.21 218.89 Q 591.49 202.2 590.99 184.26" stroke="#1F2937" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 591.53 219.11 Q 590.07 202.38 591.35 184.53" stroke="#1F2937" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <g transform="translate(597.0, 191)" color="#4F46E5"><path d="M10 2.5C13 4.5 14.2 7.8 13.6 12H6.4C5.8 7.8 7 4.5 10 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="7.8" r="1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.4 12L4 14.5L6.8 15M13.6 12L16 14.5L13.2 15M8.6 14.5L10 17.5L11.4 14.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    
+    <text x="591.0" y="238" fill="#111827" font-size="13" font-weight="700" class="font-sketch">CLI, Studio &amp; MCP</text>
+    <text x="591.0" y="258" fill="#4B5563" font-size="11.5" class="font-sketch">Ship anywhere with zero config.</text>
+    
+  </g>
+</svg>

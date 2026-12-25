@@ -8,9 +8,9 @@
 
 <br/><br/>
 
-<a href="https://kazinagg.github.io/readme-kit/"><img src="assets/custom/btn-demo.svg" alt="LIVE DEMO" /></a>&nbsp;<a href="https://kazinagg.github.io/readme-kit/studio/"><img src="assets/custom/btn-studio.svg" alt="ONLINE STUDIO" /></a>&nbsp;<a href="CATALOG.md"><img src="assets/custom/btn-catalog.svg" alt="CATALOG · 22 BLOCKS" /></a>&nbsp;<a href="EXAMPLES.md"><img src="assets/custom/btn-examples.svg" alt="EXAMPLES &amp; SPEC" /></a>
+<a href="https://kazinagg.github.io/readme-kit/"><img src="assets/custom/btn-demo.svg" alt="LIVE DEMO" /></a>&nbsp;<a href="https://kazinagg.github.io/readme-kit/studio/"><img src="assets/custom/btn-studio.svg" alt="ONLINE STUDIO" /></a>&nbsp;<a href="CATALOG.md"><img src="assets/custom/btn-catalog.svg" alt="CATALOG · 29 BLOCKS" /></a>&nbsp;<a href="EXAMPLES.md"><img src="assets/custom/btn-examples.svg" alt="EXAMPLES &amp; SPEC" /></a>
 <br/>
-<a href="#top"><img src="assets/custom/btn-version.svg" alt="v7.0 MULTI-STYLE" /></a>&nbsp;<a href="https://github.com/Kazinagg/readme-kit/stargazers"><img src="assets/custom/btn-stars.svg" alt="GITHUB STARS" /></a>&nbsp;<a href="https://github.com/Kazinagg/readme-kit/network/members"><img src="assets/custom/btn-forks.svg" alt="FORKS" /></a>&nbsp;<a href="LICENSE"><img src="assets/custom/btn-license.svg" alt="LICENSE: MIT" /></a>
+<a href="#top"><img src="assets/custom/btn-version.svg" alt="v7.2 MULTI-STYLE" /></a>&nbsp;<a href="https://github.com/Kazinagg/readme-kit/stargazers"><img src="assets/custom/btn-stars.svg" alt="GITHUB STARS" /></a>&nbsp;<a href="https://github.com/Kazinagg/readme-kit/network/members"><img src="assets/custom/btn-forks.svg" alt="FORKS" /></a>&nbsp;<a href="LICENSE"><img src="assets/custom/btn-license.svg" alt="LICENSE: MIT" /></a>
 
 <br/><br/>
 
@@ -22,7 +22,7 @@
 
 ## 01 // Телеметрия системы (System Telemetry)
 
-<img src="assets/custom/readme-telemetry.svg" width="100%" alt="System Telemetry — 3 Styles, 22 Blocks, 227 Pass, 0 Ext Deps" />
+<img src="assets/custom/readme-telemetry.svg" width="100%" alt="System Telemetry — 3 Styles, 29 Blocks, 240 Pass, 0 Ext Deps" />
 
 <br/>
 
@@ -48,7 +48,7 @@
 
 <br/>
 
-## 03 // Флагманские компоненты v5.2 (Showcase)
+## 03 // Флагманские компоненты v7.2 (Showcase)
 
 ### 1. Modern Vector Style — Карточка профиля разработчика
 > 🔵 **Стиль Modern (`style="modern" theme="slate-dark"`):** Четкие 1px векторные контуры, сглаженные скругления, бейджи специализации и кривые Безье.
@@ -60,7 +60,7 @@
 ### 2. Hand-Drawn Sketch Style — График динамики звёзд
 > ✏️ **Стиль Sketch (`style="sketch" theme="excali-dark"`):** Живой рукописный штрих (Rough Jitter), двойные контуры, карандашная штриховка и шрифт заметок.
 
-<img src="assets/generated/starchart-readme-demo.svg?v=3d18d678" width="100%" alt="OPEN SOURCE STARS TRAJECTORY" />
+<img src="assets/generated/starchart-readme-demo.svg?v=6c3eeec7" width="100%" alt="OPEN SOURCE STARS TRAJECTORY" />
 
 <br/>
 
@@ -97,7 +97,7 @@
 
 ## 06 // Дорожная карта развития (Roadmap)
 
-<img src="assets/generated/timeline-readme.svg?v=e1ae05f0" width="100%" alt="Timeline" />
+<img src="assets/generated/timeline-readme.svg?v=d6b0f856" width="100%" alt="Timeline" />
 
 <br/>
 
@@ -256,8 +256,21 @@ python -m generator.cli footer --help    # Закрывающие пластин
 python -m generator.cli callout --help   # Инлайн-алерты и плашки
 python -m generator.cli frame --help     # Рамки окон (top/bottom)
 python -m generator.cli chip --help      # Чипы и пилюли
-python -m generator.cli divider --help   # Разделители глав
-python -m generator.cli splitter --help  # Сплиттеры подмодулей
+python -m generator.cli divider --help       # Разделители глав
+python -m generator.cli splitter --help      # Сплиттеры подмодулей
+python -m generator.cli filetree --help      # Дерево проекта (Tier 1)
+python -m generator.cli features --help      # Сетка фич / Bento (Tier 1)
+python -m generator.cli flow --help          # Архитектура и пайплайны (Tier 1)
+python -m generator.cli benchmark --help     # Бар-чарт бенчмарков (Tier 1)
+python -m generator.cli comparison --help    # Матрица сравнения (Tier 1)
+python -m generator.cli repocard --help      # Карточки репозиториев (Tier 1)
+python -m generator.cli langs --help         # Полоса распределения языков (Tier 2)
+python -m generator.cli github-stats --help  # Статистика аккаунта GitHub (Tier 2)
+python -m generator.cli heatmap --help       # Тепловая карта активности (Tier 2)
+python -m generator.cli mockup --help        # Рамки скриншотов / Before-After (Tier 2)
+python -m generator.cli navbar --help        # Навигация и i18n бар (Tier 2)
+python -m generator.cli badges --help        # Групповая лента бейджей (Tier 2)
+python -m generator.cli steps --help         # Пошаговый Quick Start (Tier 2)
 ```
 
 </td>

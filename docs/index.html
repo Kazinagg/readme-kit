@@ -1043,12 +1043,12 @@
       <div class="brand-mark">
         <span class="glyph"></span>
         <span>READMEKIT</span>
-        <span class="version-pill">v5.2.0</span>
+        <span class="version-pill">v7.2.0</span>
       </div>
       <div class="site-nav-group">
         <nav class="nav-actions">
           <a href="#simulator" data-i18n="nav_simulator">Simulator</a>
-          <a href="#catalog" data-i18n="nav_catalog">Catalog (21)</a>
+          <a href="#catalog" data-i18n="nav_catalog">Catalog (34)</a>
           <a href="studio/" style="color:var(--signal-teal);font-weight:700;" data-i18n="nav_studio">Online Studio</a>
           <a href="#architecture" data-i18n="nav_architecture">Architecture</a>
           <a href="#actions" data-i18n="nav_actions">Actions</a>
@@ -1195,8 +1195,8 @@
     <section id="catalog">
       <div class="workbench-header">
         <span class="tagline" data-i18n="catalog_tagline">[02] COMPREHENSIVE COMPONENT CATALOG</span>
-        <h2 data-i18n="catalog_title">Directive Inspector & Builder (21 Elements)</h2>
-        <p data-i18n="catalog_desc">Explore all 21 showcase components across all 3 styles and 5 canonical themes. Inspect dark/light modes, generate live directives, or open directly in Online Studio.</p>
+        <h2 data-i18n="catalog_title">Directive Inspector & Builder (34 Elements)</h2>
+        <p data-i18n="catalog_desc">Explore all 34 showcase components (29 block types, including Tier 1 & Tier 2) across all 3 styles and 5 canonical themes. Inspect dark/light modes, generate live directives, or open directly in Online Studio.</p>
       </div>
 
       <div class="workbench-layout">
@@ -1295,19 +1295,75 @@
             <span class="spec-tag">Inline</span>
           </button>
 
+          <div class="nav-category-title" data-i18n="cat_tier1">LAYOUT &amp; CHARTS (TIER 1)</div>
+          <button class="comp-item-btn" onclick="selectComponent('filetree')">
+            <span data-i18n="comp_filetree">Project File Tree</span>
+            <span class="spec-tag">850xAuto</span>
+          </button>
+          <button class="comp-item-btn" onclick="selectComponent('features')">
+            <span data-i18n="comp_features">Feature Bento Grid</span>
+            <span class="spec-tag">850xAuto</span>
+          </button>
+          <button class="comp-item-btn" onclick="selectComponent('flow')">
+            <span data-i18n="comp_flow">Architecture Flow</span>
+            <span class="spec-tag">850xAuto</span>
+          </button>
+          <button class="comp-item-btn" onclick="selectComponent('benchmark')">
+            <span data-i18n="comp_benchmark">Benchmark Chart</span>
+            <span class="spec-tag">850xAuto</span>
+          </button>
+          <button class="comp-item-btn" onclick="selectComponent('comparison')">
+            <span data-i18n="comp_comparison">Comparison Matrix</span>
+            <span class="spec-tag">850xAuto</span>
+          </button>
+          <button class="comp-item-btn" onclick="selectComponent('repocard')">
+            <span data-i18n="comp_repocard">Repo Showcase Cards</span>
+            <span class="spec-tag">850xAuto</span>
+          </button>
+
+          <div class="nav-category-title" data-i18n="cat_tier2">PROFILES &amp; UX (TIER 2)</div>
+          <button class="comp-item-btn" onclick="selectComponent('langs')">
+            <span data-i18n="comp_langs">Language Breakdown</span>
+            <span class="spec-tag">850xAuto</span>
+          </button>
+          <button class="comp-item-btn" onclick="selectComponent('github-stats')">
+            <span data-i18n="comp_github_stats">GitHub Stats Card</span>
+            <span class="spec-tag">850x196</span>
+          </button>
+          <button class="comp-item-btn" onclick="selectComponent('heatmap')">
+            <span data-i18n="comp_heatmap">Contribution Heatmap</span>
+            <span class="spec-tag">850xAuto</span>
+          </button>
+          <button class="comp-item-btn" onclick="selectComponent('mockup')">
+            <span data-i18n="comp_mockup">Screenshot Mockup</span>
+            <span class="spec-tag">850x262</span>
+          </button>
+          <button class="comp-item-btn" onclick="selectComponent('navbar')">
+            <span data-i18n="comp_navbar">Navigation / i18n Bar</span>
+            <span class="spec-tag">850x54</span>
+          </button>
+          <button class="comp-item-btn" onclick="selectComponent('badges')">
+            <span data-i18n="comp_badges">Auto Badge Strip</span>
+            <span class="spec-tag">850x42</span>
+          </button>
+          <button class="comp-item-btn" onclick="selectComponent('steps')">
+            <span data-i18n="comp_steps">Quick Start Steps</span>
+            <span class="spec-tag">850xAuto</span>
+          </button>
+
           <div class="nav-status-plate">
             <div class="nav-status-title" data-i18n="nav_status_paradigms">GEOMETRIC PARADIGMS</div>
             <div class="nav-status-row">
               <span class="nav-status-name"><span class="nav-status-bullet ready">●</span> Pixel</span>
-              <span class="nav-status-badge ready" data-i18n="nav_status_active">v5.2 ACTIVE (21/21)</span>
+              <span class="nav-status-badge ready" data-i18n="nav_status_active">v7.2 ACTIVE (34/34)</span>
             </div>
             <div class="nav-status-row">
               <span class="nav-status-name"><span class="nav-status-bullet ready">●</span> Modern</span>
-              <span class="nav-status-badge ready" data-i18n="nav_status_modern_active">v5.2 ACTIVE (21/21)</span>
+              <span class="nav-status-badge ready" data-i18n="nav_status_modern_active">v7.2 ACTIVE (34/34)</span>
             </div>
             <div class="nav-status-row">
               <span class="nav-status-name"><span class="nav-status-bullet ready">●</span> Sketch</span>
-              <span class="nav-status-badge ready" data-i18n="nav_status_sketch_active">v5.2 ACTIVE (21/21)</span>
+              <span class="nav-status-badge ready" data-i18n="nav_status_sketch_active">v7.2 ACTIVE (34/34)</span>
             </div>
           </div>
         </div>
@@ -1474,7 +1530,7 @@ jobs:
   <footer class="colophon">
     <div class="shell colophon-inner">
       <div>
-        <span data-i18n="colophon_left">READMEKIT v5.2.0 // DETERMINISTIC GITHUB INSTRUMENTATION</span>
+        <span data-i18n="colophon_left">READMEKIT v7.2.0 // DETERMINISTIC GITHUB INSTRUMENTATION</span>
       </div>
       <div>
         <span data-i18n="colophon_right">Authored by Kazinagg // MIT Licensed // Python 3.10+</span>
@@ -1539,7 +1595,7 @@ jobs:
     const I18N = {
       en: {
         nav_simulator: "Simulator",
-        nav_catalog: "Catalog (21)",
+        nav_catalog: "Catalog (34)",
         nav_studio: "Online Studio",
         nav_architecture: "Architecture",
         nav_actions: "Actions",
@@ -1555,7 +1611,7 @@ jobs:
         metric_deps: "EXTERNAL DEPS",
         metric_deps_val: "0 (Pure Stdlib)",
         metric_tests: "TEST SUITE",
-        metric_tests_val: "200+ tests (100% pass)",
+        metric_tests_val: "240+ tests (100% pass)",
         metric_camo: "CAMO PROXY CACHE",
         metric_camo_val: "Immune (?v=<hash>)",
         cli_copy: "Copy",
@@ -1578,21 +1634,23 @@ jobs:
         theme_tactical_short: "Tactical",
         theme_tokyo_short: "Tokyo",
         nav_status_paradigms: "GEOMETRIC PARADIGMS",
-        nav_status_active: "v5.2 ACTIVE (21/21)",
-        nav_status_modern_active: "v5.2 ACTIVE (21/21)",
-        nav_status_sketch_active: "v5.2 ACTIVE (21/21)",
-        nav_status_planned: "ROADMAP v5.2+",
+        nav_status_active: "v7.2 ACTIVE (34/34)",
+        nav_status_modern_active: "v7.2 ACTIVE (34/34)",
+        nav_status_sketch_active: "v7.2 ACTIVE (34/34)",
+        nav_status_planned: "ROADMAP v7.3+",
         sim_mode_lbl: "GITHUB MODE:",
         sim_col_note: "850px Standard Column",
 
         catalog_tagline: "[02] COMPREHENSIVE COMPONENT CATALOG",
-        catalog_title: "Directive Inspector & Builder (21 Elements)",
-        catalog_desc: "Explore all 21 showcase components across all 3 styles and 5 canonical themes. Inspect dark/light modes, generate live directives, or open directly in Online Studio.",
+        catalog_title: "Directive Inspector & Builder (34 Elements)",
+        catalog_desc: "Explore all 34 showcase components (29 block types, including Tier 1 & Tier 2) across all 3 styles and 5 canonical themes. Inspect dark/light modes, generate live directives, or open directly in Online Studio.",
         cat_banners: "BANNERS & IDENTITY",
         cat_structure: "STRUCTURE & VIEWPORTS",
         cat_data: "DATA & INFOGRAPHICS",
         cat_notices: "NOTICES & QUOTES",
         cat_dividers: "DIVIDERS & BADGES",
+        cat_tier1: "LAYOUT & CHARTS (TIER 1)",
+        cat_tier2: "PROFILES & UX (TIER 2)",
 
         comp_header: "Master Header",
         comp_header_compact: "Compact Header",
@@ -1615,6 +1673,19 @@ jobs:
         comp_divider: "Chapter Divider",
         comp_splitter: "Sub-Block Splitter",
         comp_chip: "Holographic Chip",
+        comp_filetree: "Project File Tree",
+        comp_features: "Feature Bento Grid",
+        comp_flow: "Architecture Flow",
+        comp_benchmark: "Benchmark Chart",
+        comp_comparison: "Comparison Matrix",
+        comp_repocard: "Repo Showcase Cards",
+        comp_langs: "Language Breakdown",
+        comp_github_stats: "GitHub Stats Card",
+        comp_heatmap: "Contribution Heatmap",
+        comp_mockup: "Screenshot Mockup",
+        comp_navbar: "Navigation / i18n Bar",
+        comp_badges: "Auto Badge Strip",
+        comp_steps: "Quick Start Steps",
 
         viewer_theme_lbl: "PREVIEW THEME:",
         directive_lbl: "MARKDOWN DIRECTIVE (LIVE GENERATED):",
@@ -1648,12 +1719,12 @@ jobs:
         actions_title: "Automated Scheduled Sync (GitHub Actions)",
         actions_desc: "Keep star growth trajectories, issue counters, and contributor telemetry fresh on a daily cron without external webhooks:",
 
-        colophon_left: "READMEKIT v5.2.0 // DETERMINISTIC GITHUB INSTRUMENTATION",
+        colophon_left: "READMEKIT v7.2.0 // DETERMINISTIC GITHUB INSTRUMENTATION",
         colophon_right: "Authored by Kazinagg // MIT Licensed // Python 3.10+"
       },
       ru: {
         nav_simulator: "Симулятор",
-        nav_catalog: "Каталог (21)",
+        nav_catalog: "Каталог (34)",
         nav_studio: "Онлайн-студия",
         nav_architecture: "Архитектура",
         nav_actions: "CI/CD Actions",
@@ -1669,7 +1740,7 @@ jobs:
         metric_deps: "ВНЕШНИЕ ЗАВИСИМОСТИ",
         metric_deps_val: "0 (Чистый Stdlib)",
         metric_tests: "НАБОР ТЕСТОВ",
-        metric_tests_val: "200+ тестов (100% успех)",
+        metric_tests_val: "240+ тестов (100% успех)",
         metric_camo: "КЭШ CAMO PROXY",
         metric_camo_val: "Иммунитет (?v=<хеш>)",
         cli_copy: "Копировать",
@@ -1692,21 +1763,23 @@ jobs:
         theme_tactical_short: "Тактический",
         theme_tokyo_short: "Токио",
         nav_status_paradigms: "ГЕОМЕТРИЧЕСКИЕ СТИЛИ",
-        nav_status_active: "v5.2 АКТИВЕН (21/21)",
-        nav_status_modern_active: "v5.2 АКТИВЕН (21/21)",
-        nav_status_sketch_active: "v5.2 АКТИВЕН (21/21)",
-        nav_status_planned: "В ПЛАНАХ v5.2+",
+        nav_status_active: "v7.2 АКТИВЕН (34/34)",
+        nav_status_modern_active: "v7.2 АКТИВЕН (34/34)",
+        nav_status_sketch_active: "v7.2 АКТИВЕН (34/34)",
+        nav_status_planned: "В ПЛАНАХ v7.3+",
         sim_mode_lbl: "РЕЖИМ GITHUB:",
         sim_col_note: "Стандартная колонка 850px",
 
         catalog_tagline: "[02] ПОЛНЫЙ КАТАЛОГ КОМПОНЕНТОВ",
-        catalog_title: "Инспектор и конструктор директив (21 элемент)",
-        catalog_desc: "Изучите все 21 демонстрационный элемент во всех 3 стилях и 5 канонических темах. Переключайте Dark/Light, копируйте актуальные директивы или открывайте блок прямо в Онлайн-студии.",
+        catalog_title: "Инспектор и конструктор директив (34 элемента)",
+        catalog_desc: "Изучите все 34 демонстрационных элемента (29 типов блоков, включая Tier 1 и Tier 2) во всех 3 стилях и 5 канонических темах. Переключайте Dark/Light, копируйте актуальные директивы или открывайте блок прямо в Онлайн-студии.",
         cat_banners: "БАННЕРЫ И ИДЕНТИКА",
         cat_structure: "СТРУКТУРА И ОКНА",
         cat_data: "ДАННЫЕ И ИНФОГРАФИКА",
         cat_notices: "УВЕДОМЛЕНИЯ И ЦИТАТЫ",
         cat_dividers: "РАЗДЕЛИТЕЛИ И БЕЙДЖИ",
+        cat_tier1: "СЕТКИ И ГРАФИКИ (TIER 1)",
+        cat_tier2: "ПРОФИЛИ И UX (TIER 2)",
 
         comp_header: "Главный баннер",
         comp_header_compact: "Компактный баннер",
@@ -1729,6 +1802,19 @@ jobs:
         comp_divider: "Разделитель глав",
         comp_splitter: "Микро-разделитель",
         comp_chip: "Голографический чип",
+        comp_filetree: "Дерево проекта",
+        comp_features: "Сетка фич (Bento)",
+        comp_flow: "Схема архитектуры",
+        comp_benchmark: "Бар-чарт бенчмарков",
+        comp_comparison: "Матрица сравнения",
+        comp_repocard: "Карточки репозиториев",
+        comp_langs: "Распределение языков",
+        comp_github_stats: "Статистика GitHub",
+        comp_heatmap: "Тепловая карта",
+        comp_mockup: "Рамка скриншота",
+        comp_navbar: "Навигация / i18n",
+        comp_badges: "Лента бейджей",
+        comp_steps: "Быстрый старт (шаги)",
 
         viewer_theme_lbl: "ТЕМА ПРЕДПРОСМОТРА:",
         directive_lbl: "ДИРЕКТИВА ДЛЯ MARKDOWN (АВТОСБОРКА):",
@@ -1762,7 +1848,7 @@ jobs:
         actions_title: "Автоматическая синхронизация (GitHub Actions)",
         actions_desc: "Поддерживайте свежесть звезд, счетчиков задач и телеметрии участников по ежедневному расписанию без внешних вебхуков:",
 
-        colophon_left: "READMEKIT v5.2.0 // ДЕТЕРМИНИРОВАННАЯ SVG-ИНСТРУМЕНТАЦИЯ GITHUB",
+        colophon_left: "READMEKIT v7.2.0 // ДЕТЕРМИНИРОВАННАЯ SVG-ИНСТРУМЕНТАЦИЯ GITHUB",
         colophon_right: "Создатель: Kazinagg // Лицензия MIT // Python 3.10+"
       }
     };
@@ -2235,6 +2321,161 @@ jobs:
           { name: 'github', type: 'string', def: '""', desc: 'Live GitHub metric: stars, forks, issues, license, version' },
           { name: 'repo', type: 'string', def: '""', desc: 'Target repository path' }
         ]
+      },
+      filetree: {
+        title: 'Project Directory Tree',
+        desc: 'Directory tree with aligned comments, highlight rows, and optional sandboxed local auto-scan.',
+        dim: '850 x Auto',
+        themes: makeFullThemeMatrix('filetree'),
+        directive: '<!-- readme-kit:filetree style="{style}" theme="{theme}"{modeAttr} title="PROJECT STRUCTURE" -->\nreadme-kit/\n├── generator/        # Core SVG engine\n│   ├── components/   # 29 block renderers\n│   └── compiler.py   # Directive compiler *\n└── README.md\n<!-- /readme-kit:filetree -->',
+        props: [
+          { name: 'path', type: 'string', def: '""', desc: 'Local directory to auto-scan (sandboxed)' },
+          { name: 'depth', type: 'number', def: '2', desc: 'Scan recursion depth' },
+          { name: 'highlight', type: 'string', def: '""', desc: 'Comma-separated highlighted paths' }
+        ]
+      },
+      features: {
+        title: 'Feature Bento Grid',
+        desc: 'Responsive 1-4 column feature showcase cards with icons, badges, highlights, and span=2 packing.',
+        dim: '850 x Auto',
+        themes: makeFullThemeMatrix('features'),
+        directive: '<!-- readme-kit:features style="{style}" theme="{theme}"{modeAttr} columns="3" title="WHY READMEKIT" -->\n- icon="zap" title="Fast" desc="Incremental SHA-256 rebuilds." badge="FAST"\n- icon="shield" title="Zero Deps" desc="Pure Python stdlib runtime." highlight="true"\n<!-- /readme-kit:features -->',
+        props: [
+          { name: 'columns', type: 'number', def: '3', desc: 'Grid columns (1 to 4)' },
+          { name: 'title', type: 'string', def: '""', desc: 'Optional section title' },
+          { name: 'subtitle', type: 'string', def: '""', desc: 'Optional section subtitle' }
+        ]
+      },
+      flow: {
+        title: 'Architecture & Flow Diagram',
+        desc: 'Pipeline stages with Z-wrap and connectors, or stacked horizontal architecture layers.',
+        dim: '850 x Auto',
+        themes: makeFullThemeMatrix('flow'),
+        directive: '<!-- readme-kit:flow style="{style}" theme="{theme}"{modeAttr} layout="pipeline" title="BUILD PIPELINE" -->\n- label="Template" sub="README.template.md" icon="file"\n- label="Compiler" sub="directives" icon="code" edge="parse"\n- label="SVG Engine" sub="style × theme" icon="layers" highlight="true"\n<!-- /readme-kit:flow -->',
+        props: [
+          { name: 'layout', type: 'string', def: '"pipeline"', desc: 'Diagram layout: pipeline or layers' },
+          { name: 'animate', type: 'boolean', def: '"true"', desc: 'Enable dashed flow connector animation' }
+        ]
+      },
+      benchmark: {
+        title: 'Benchmark Bar Chart',
+        desc: 'Horizontal comparison bars with dashed grid, sorting, and automatic speedup badge.',
+        dim: '850 x Auto',
+        themes: makeFullThemeMatrix('benchmark'),
+        directive: '<!-- readme-kit:benchmark style="{style}" theme="{theme}"{modeAttr} title="BUILD TIME" unit="s" lower_is_better="true" -->\n- label="ReadmeKit" value="0.04" highlight="true"\n- label="Manual SVG" value="0.65"\n- label="Headless" value="2.10"\n<!-- /readme-kit:benchmark -->',
+        props: [
+          { name: 'unit', type: 'string', def: '""', desc: 'Metric suffix (s, ms, req/s)' },
+          { name: 'lower_is_better', type: 'boolean', def: '"true"', desc: 'Highlight minimum value as winner' },
+          { name: 'sort', type: 'string', def: '"none"', desc: 'Sort order: none, asc, or desc' }
+        ]
+      },
+      comparison: {
+        title: 'Comparison Matrix',
+        desc: 'Feature comparison table with * highlighted column and yes/no/partial status icons.',
+        dim: '850 x Auto',
+        themes: makeFullThemeMatrix('comparison'),
+        directive: '<!-- readme-kit:comparison style="{style}" theme="{theme}"{modeAttr} title="HOW WE COMPARE" columns="ReadmeKit*,shields.io,Manual" -->\n- feature="Theme-aware SVG" values="yes,partial,no"\n- feature="Zero external service" values="yes,no,yes"\n<!-- /readme-kit:comparison -->',
+        props: [
+          { name: 'columns', type: 'string', def: '""', desc: 'CSV column names (suffix * highlights column)' },
+          { name: 'title', type: 'string', def: '"COMPARISON"', desc: 'Matrix header title' }
+        ]
+      },
+      repocard: {
+        title: 'Repo Showcase Cards',
+        desc: 'Pinned GitHub repository cards with language dot, stars, forks, license badge, and optional auto_fetch.',
+        dim: '850 x Auto',
+        themes: makeFullThemeMatrix('repocard'),
+        directive: '<!-- readme-kit:repocard style="{style}" theme="{theme}"{modeAttr} columns="2" repos="Kazinagg/readme-kit,astral-sh/uv" clickable="true" -->',
+        props: [
+          { name: 'repos', type: 'string', def: '""', desc: 'CSV owner/repo list' },
+          { name: 'columns', type: 'number', def: '2', desc: 'Grid columns (1 to 3)' },
+          { name: 'clickable', type: 'boolean', def: '"false"', desc: 'Emit separate linked SVG cards' }
+        ]
+      },
+      langs: {
+        title: 'Language Breakdown Bar',
+        desc: 'Segmented language bar with legend from GitHub API, sandboxed local scan, or manual ratios.',
+        dim: '850 x Auto',
+        themes: makeFullThemeMatrix('langs'),
+        directive: '<!-- readme-kit:langs style="{style}" theme="{theme}"{modeAttr} title="LANGUAGES" items="Python:64.2,TypeScript:21.5,CSS:8.8,HTML:5.5" -->',
+        props: [
+          { name: 'items', type: 'string', def: '""', desc: 'CSV Lang:percent pairs' },
+          { name: 'repo', type: 'string', def: '""', desc: 'GitHub repo for auto_fetch="true"' },
+          { name: 'path', type: 'string', def: '""', desc: 'Local folder to scan (sandboxed)' },
+          { name: 'limit', type: 'number', def: '6', desc: 'Max languages before rolling into Other' }
+        ]
+      },
+      'github-stats': {
+        title: 'GitHub Account Stats',
+        desc: 'Static SVG replacement for github-readme-stats with 6 KPI metrics, rank ring, and offline fallback.',
+        dim: '850 x 196',
+        themes: makeFullThemeMatrix('github-stats'),
+        directive: '<!-- readme-kit:github-stats style="{style}" theme="{theme}"{modeAttr} username="Kazinagg" auto_fetch="true" title="GITHUB STATS" -->',
+        props: [
+          { name: 'username', type: 'string', def: '"Kazinagg"', desc: 'GitHub login' },
+          { name: 'auto_fetch', type: 'boolean', def: '"false"', desc: 'Fetch REST/GraphQL stats if token available' },
+          { name: 'rank', type: 'string', def: '""', desc: 'Optional manual rank override (S+, A+)' }
+        ]
+      },
+      heatmap: {
+        title: 'Contribution Heatmap',
+        desc: 'Activity calendar matrix (12-52 weeks × 7 days) with month/day labels and Less→More legend.',
+        dim: '850 x Auto',
+        themes: makeFullThemeMatrix('heatmap'),
+        directive: '<!-- readme-kit:heatmap style="{style}" theme="{theme}"{modeAttr} username="Kazinagg" weeks="26" title="CONTRIBUTION HEATMAP" -->',
+        props: [
+          { name: 'username', type: 'string', def: '"Kazinagg"', desc: 'GitHub login' },
+          { name: 'weeks', type: 'number', def: '26', desc: 'Weeks displayed (clamped 12 to 52)' },
+          { name: 'auto_fetch', type: 'boolean', def: '"false"', desc: 'Fetch live GraphQL/events calendar' }
+        ]
+      },
+      mockup: {
+        title: 'Screenshot Mockup Frame',
+        desc: 'Browser, terminal, Polaroid, or Before/After frame wrapper compatible with GitHub Camo.',
+        dim: '850 x 262',
+        themes: makeFullThemeMatrix('mockup'),
+        directive: '<!-- readme-kit:mockup style="{style}" theme="{theme}"{modeAttr} type="browser" url="https://readme-kit.dev" image="docs/demo.png" caption="Live Studio Preview" -->',
+        props: [
+          { name: 'type', type: 'string', def: '"browser"', desc: 'Frame mode: browser, terminal, or before-after' },
+          { name: 'url', type: 'string', def: '"https://app.example.com"', desc: 'Address bar URL' },
+          { name: 'image', type: 'string', def: '""', desc: 'Image path wrapped in HTML table' },
+          { name: 'caption', type: 'string', def: '""', desc: 'Bottom caption bar text' }
+        ]
+      },
+      navbar: {
+        title: 'Navigation / i18n Bar',
+        desc: 'Clickable quick-links anchor bar or i18n language switcher (* marks active item).',
+        dim: '850 x 54',
+        themes: makeFullThemeMatrix('navbar'),
+        directive: '<!-- readme-kit:navbar style="{style}" theme="{theme}"{modeAttr} items="Overview*:#overview,Install:#install,Docs:https://example.com,FAQ:#faq" -->',
+        props: [
+          { name: 'items', type: 'string', def: '""', desc: 'CSV Label*:href entries' },
+          { name: 'type', type: 'string', def: '"links"', desc: 'Mode: links or i18n' },
+          { name: 'clickable', type: 'boolean', def: '"true"', desc: 'Emit separate linked SVGs per item' }
+        ]
+      },
+      badges: {
+        title: 'Auto Badge Strip',
+        desc: 'Aligned strip of GitHub stats and custom label:value:url badges with optional clickable output.',
+        dim: '850 x 42',
+        themes: makeFullThemeMatrix('badges'),
+        directive: '<!-- readme-kit:badges style="{style}" theme="{theme}"{modeAttr} repo="Kazinagg/readme-kit" items="stars,forks,version,license,docs:ready" clickable="true" -->',
+        props: [
+          { name: 'repo', type: 'string', def: '"Kazinagg/readme-kit"', desc: 'GitHub repo for built-in stats' },
+          { name: 'items', type: 'string', def: '""', desc: 'CSV stats or custom label:value:url' },
+          { name: 'clickable', type: 'boolean', def: '"false"', desc: 'Emit separate linked chip SVGs' }
+        ]
+      },
+      steps: {
+        title: 'Quick Start Stepper',
+        desc: 'Numbered horizontal (up to 4) or vertical setup steps with recessed command strips.',
+        dim: '850 x Auto',
+        themes: makeFullThemeMatrix('steps'),
+        directive: '<!-- readme-kit:steps style="{style}" theme="{theme}"{modeAttr} layout="horizontal" title="QUICK START" -->\n- num="01" title="Install" cmd="pip install readme-kit"\n- num="02" title="Init" cmd="readme-kit init --type modern"\n- num="03" title="Compile" cmd="readme-kit compile README.template.md"\n<!-- /readme-kit:steps -->',
+        props: [
+          { name: 'layout', type: 'string', def: '"horizontal"', desc: 'Layout: horizontal (<=4) or vertical' },
+          { name: 'title', type: 'string', def: '"QUICK START"', desc: 'Header title' }
+        ]
       }
     };
 
@@ -2421,7 +2662,20 @@ jobs:
             github: 'Live GitHub metric: stars, forks, issues, license',
             repo: 'Target repository path'
           }
-        }
+        },
+        filetree: { title: 'Project Directory Tree', desc: 'Directory tree with aligned comments, highlight rows, and sandboxed local auto-scan.' },
+        features: { title: 'Feature Bento Grid', desc: 'Responsive 1-4 column feature showcase cards with icons, badges, highlights, and span=2 packing.' },
+        flow: { title: 'Architecture & Flow Diagram', desc: 'Pipeline stages with Z-wrap and connectors, or stacked horizontal architecture layers.' },
+        benchmark: { title: 'Benchmark Bar Chart', desc: 'Horizontal comparison bars with dashed grid, sorting, and automatic speedup badge.' },
+        comparison: { title: 'Comparison Matrix', desc: 'Feature comparison table with * highlighted column and yes/no/partial status icons.' },
+        repocard: { title: 'Repo Showcase Cards', desc: 'Pinned GitHub repository cards with language dot, stars, forks, license badge, and optional auto_fetch.' },
+        langs: { title: 'Language Breakdown Bar', desc: 'Segmented language bar with legend from GitHub API, sandboxed local scan, or manual ratios.' },
+        'github-stats': { title: 'GitHub Account Stats', desc: 'Static SVG replacement for github-readme-stats with 6 KPI metrics, rank ring, and offline fallback.' },
+        heatmap: { title: 'Contribution Heatmap', desc: 'Activity calendar matrix (12-52 weeks × 7 days) with month/day labels and Less→More legend.' },
+        mockup: { title: 'Screenshot Mockup Frame', desc: 'Browser, terminal, Polaroid, or Before/After frame wrapper compatible with GitHub Camo.' },
+        navbar: { title: 'Navigation / i18n Bar', desc: 'Clickable quick-links anchor bar or i18n language switcher (* marks active item).' },
+        badges: { title: 'Auto Badge Strip', desc: 'Aligned strip of GitHub stats and custom label:value:url badges with optional clickable output.' },
+        steps: { title: 'Quick Start Stepper', desc: 'Numbered horizontal (up to 4) or vertical setup steps with recessed command strips.' }
       },
       ru: {
         header: {
@@ -2605,7 +2859,20 @@ jobs:
             github: 'Метрика GitHub: stars, forks, issues, license',
             repo: 'Целевой репозиторий GitHub'
           }
-        }
+        },
+        filetree: { title: 'Дерево проекта', desc: 'Иерархическое дерево файлов с выровненными комментариями, подсветкой и безопасным локальным сканированием.' },
+        features: { title: 'Сетка фич (Bento)', desc: 'Адаптивная сетка карточек (1–4 колонки) с иконками, бейджами, подсветкой и объединением span=2.' },
+        flow: { title: 'Схема архитектуры и пайплайн', desc: 'Горизонтальный пайплайн с Z-переносом или многоуровневые архитектурные слои.' },
+        benchmark: { title: 'Бар-чарт бенчмарков', desc: 'Горизонтальные полосы сравнения с сеткой, сортировкой и автоматическим бейджем ускорения.' },
+        comparison: { title: 'Матрица сравнения', desc: 'Таблица сравнения возможностей с выделенной колонкой (*) и иконками yes/no/partial.' },
+        repocard: { title: 'Карточки репозиториев', desc: 'Карточки избранных проектов GitHub с языком, звёздами, форками, лицензией и auto_fetch.' },
+        langs: { title: 'Распределение языков', desc: 'Сегментированная полоса языков с легендой (GitHub API, локальный скан или ручной ввод).' },
+        'github-stats': { title: 'Статистика GitHub', desc: 'Статическая SVG-карточка аккаунта с 6 метриками, кольцом ранга и офлайн-фолбэком.' },
+        heatmap: { title: 'Тепловая карта активности', desc: 'Календарная матрица 12–52 недель × 7 дней с подписями месяцев/дней и легендой Less→More.' },
+        mockup: { title: 'Рамка для скриншотов', desc: 'Обёртка Browser, Terminal, Polaroid или Before/After, совместимая с GitHub Camo.' },
+        navbar: { title: 'Навигация / i18n бар', desc: 'Кликабельная строка якорных ссылок или переключатель языков (* — активный пункт).' },
+        badges: { title: 'Авто-лента бейджей', desc: 'Выровненная группа GitHub-метрик и кастомных label:value:url бейджей.' },
+        steps: { title: 'Пошаговый Quick Start', desc: 'Нумерованные шаги установки (горизонтальный до 4 или вертикальный режим) с командами.' }
       }
     };
 

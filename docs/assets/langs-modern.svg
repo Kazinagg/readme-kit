@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 166" width="100%" height="100%">
+  <defs>
+    <style>
+      
+
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    .font-mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, monospace; }
+    .btn-hover { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .btn-hover:hover { opacity: 0.85; }
+
+    </style>
+    <linearGradient id="modern-langs-accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#818CF8" />
+    </linearGradient>
+    <linearGradient id="modern-langs-border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="rgba(51, 65, 85, 0.85)" stop-opacity="0.3" />
+    </linearGradient>
+    <clipPath id="modern-langs-bar-clip">
+      <rect x="0" y="0" width="802" height="12" rx="6"/>
+    </clipPath>
+  </defs>
+  <rect x="2" y="2" width="846" height="162" rx="14" fill="rgba(15, 23, 42, 0.90)" stroke="url(#modern-langs-border-grad)" stroke-width="1.2"/>
+  <path d="M 16 2 L 834 2" stroke="url(#modern-langs-accent-grad)" stroke-width="2" stroke-linecap="round"/>
+  <g transform="translate(20, 18)"><circle cx="8" cy="14" r="3.5" fill="#10B981"/><text x="18" y="18" fill="#F8FAFC" font-size="12" font-weight="700" letter-spacing="0.03em" class="font-sans">LANGUAGES</text><text x="101" y="18" fill="#94A3B8" font-size="11" class="font-mono">/ Kazinagg/readme-kit</text></g>
+  <g transform="translate(774.0, 19.0)"><rect x="0" y="0" width="56" height="22" rx="11.0" fill="rgba(30, 41, 59, 0.85)" stroke="#38BDF8" stroke-width="1"/><text x="28.0" y="14.8" fill="#38BDF8" font-size="10.5" font-weight="700" text-anchor="middle" class="font-sans">4 langs</text></g>
+  <g transform="translate(24, 60)" clip-path="url(#modern-langs-bar-clip)">
+    <rect x="0" y="0" width="802" height="12" fill="rgba(30, 41, 59, 0.85)"/>
+    <rect x="0.00" y="0" width="514.88" height="12" fill="#3572A5"/><rect x="514.88" y="0" width="172.43" height="12" fill="#3178C6"/><line x1="514.88" y1="0" x2="514.88" y2="12" stroke="rgba(15, 23, 42, 0.90)" stroke-width="1.5"/><rect x="687.31" y="0" width="70.58" height="12" fill="#563D7C"/><line x1="687.31" y1="0" x2="687.31" y2="12" stroke="rgba(15, 23, 42, 0.90)" stroke-width="1.5"/><rect x="757.89" y="0" width="44.11" height="12" fill="#E34C26"/><line x1="757.89" y1="0" x2="757.89" y2="12" stroke="rgba(15, 23, 42, 0.90)" stroke-width="1.5"/>
+  </g>
+  <rect x="24" y="60" width="802" height="12" rx="6" fill="none" stroke="rgba(51, 65, 85, 0.85)" stroke-width="0.8" stroke-opacity="0.5"/>
+  <g transform="translate(24.0, 96.0)"><circle cx="6" cy="8" r="4.5" fill="#3572A5"/><text x="18" y="12" fill="#F8FAFC" font-size="11.5" font-weight="600" class="font-sans">Python</text><text x="59.4" y="12" fill="#94A3B8" font-size="11" class="font-mono">64.2%</text></g><g transform="translate(291.3, 96.0)"><circle cx="6" cy="8" r="4.5" fill="#3178C6"/><text x="18" y="12" fill="#F8FAFC" font-size="11.5" font-weight="600" class="font-sans">TypeScript</text><text x="80.3" y="12" fill="#94A3B8" font-size="11" class="font-mono">21.5%</text></g><g transform="translate(558.7, 96.0)"><circle cx="6" cy="8" r="4.5" fill="#563D7C"/><text x="18" y="12" fill="#F8FAFC" font-size="11.5" font-weight="600" class="font-sans">CSS</text><text x="45.4" y="12" fill="#94A3B8" font-size="11" class="font-mono">8.8%</text></g><g transform="translate(24.0, 122.0)"><circle cx="6" cy="8" r="4.5" fill="#E34C26"/><text x="18" y="12" fill="#F8FAFC" font-size="11.5" font-weight="600" class="font-sans">HTML</text><text x="55.5" y="12" fill="#94A3B8" font-size="11" class="font-mono">5.5%</text></g>
+</svg>

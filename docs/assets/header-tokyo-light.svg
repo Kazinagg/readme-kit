@@ -52,7 +52,7 @@
   
   <text x="42" y="128" fill="#2E56B6" font-size="10" class="font-mono">// ENGINE: <tspan fill="var(--accent)">PYTHON STDLIB</tspan></text>
 
-  <text x="42" y="146" fill="#2E56B6" font-size="10" class="font-mono">// PIPELINE: <tspan fill="var(--accent)">CAMO IMMUNE</tspan></text>
+  <text x="42" y="146" fill="#2E56B6" font-size="10" class="font-mono">// BLOCKS: <tspan fill="var(--accent)">29 TYPES</tspan></text>
 
   <text x="42" y="164" fill="#2E56B6" font-size="10" class="font-mono">// THEMES: <tspan fill="var(--accent)">3 STYLES / 5 THEMES</tspan></text>
 

@@ -1298,9 +1298,129 @@
       // Generic container body
       document.getElementById("inp-body").value = blk.body || "";
 
+      // Extended Tier-1 & Tier-2 inspector
+      populateExtendedInspector(blk.type, attrs);
+
       highlightBlockInPreview(blk.id);
       updateContextualVisibility();
       renderCurrentBlock();
+    }
+
+    const EXTENDED_TYPES = [
+      "filetree", "features", "bento", "flow", "architecture", "benchmark",
+      "comparison", "repocard", "langs", "github-stats", "github_stats",
+      "heatmap", "mockup", "showcase", "navbar", "badges", "steps"
+    ];
+
+    const EXTENDED_FIELD_CONFIG = {
+      filetree: { section: "2. PROJECT FILE TREE", title: "Title", titleAttr: "title", subtitle: "Scan Path (optional)", subtitleAttr: "path", items: "Highlight (CSV)", itemsAttr: "highlight", num: "Depth", numAttr: "depth", numDef: "2" },
+      features: { section: "2. FEATURE BENTO GRID", title: "Title", titleAttr: "title", subtitle: "Subtitle", subtitleAttr: "subtitle", num: "Columns", numAttr: "columns", numDef: "3" },
+      bento: { section: "2. FEATURE BENTO GRID", title: "Title", titleAttr: "title", subtitle: "Subtitle", subtitleAttr: "subtitle", num: "Columns", numAttr: "columns", numDef: "3" },
+      flow: { section: "2. ARCHITECTURE / FLOW", title: "Title", titleAttr: "title", subtitle: "Subtitle", subtitleAttr: "subtitle", layout: ["pipeline", "layers"], layoutAttr: "layout", layoutLabel: "Layout" },
+      architecture: { section: "2. ARCHITECTURE / FLOW", title: "Title", titleAttr: "title", subtitle: "Subtitle", subtitleAttr: "subtitle", layout: ["pipeline", "layers"], layoutAttr: "layout", layoutLabel: "Layout" },
+      benchmark: { section: "2. BENCHMARK BAR CHART", title: "Title", titleAttr: "title", subtitle: "Caption", subtitleAttr: "caption", unit: "Unit", unitAttr: "unit" },
+      comparison: { section: "2. COMPARISON MATRIX", title: "Title", titleAttr: "title", subtitle: "Subtitle", subtitleAttr: "subtitle", items: "Columns (CSV, * highlights)", itemsAttr: "columns" },
+      repocard: { section: "2. REPO SHOWCASE CARDS", items: "Repos (CSV owner/repo)", itemsAttr: "repos", num: "Columns", numAttr: "columns", numDef: "2", autofetch: true, clickable: true },
+      langs: { section: "2. LANGUAGE BREAKDOWN BAR", title: "Title", titleAttr: "title", subtitle: "Subtitle", subtitleAttr: "subtitle", items: "Items (Python:64,TS:22,...)", itemsAttr: "items", repo: true, num: "Limit", numAttr: "limit", numDef: "6", autofetch: true },
+      "github-stats": { section: "2. GITHUB ACCOUNT STATS", title: "Title", titleAttr: "title", subtitle: "Rank Override (optional)", subtitleAttr: "rank", username: true, autofetch: true },
+      github_stats: { section: "2. GITHUB ACCOUNT STATS", title: "Title", titleAttr: "title", subtitle: "Rank Override (optional)", subtitleAttr: "rank", username: true, autofetch: true },
+      heatmap: { section: "2. CONTRIBUTION HEATMAP", title: "Title", titleAttr: "title", username: true, num: "Weeks (12-52)", numAttr: "weeks", numDef: "26", autofetch: true },
+      mockup: { section: "2. SCREENSHOT MOCKUP FRAME", title: "Window Title", titleAttr: "title", subtitle: "URL / Caption", subtitleAttr: "url", items: "Caption", itemsAttr: "caption", layout: ["browser", "terminal", "before-after"], layoutAttr: "type", layoutLabel: "Mockup Type" },
+      showcase: { section: "2. SCREENSHOT MOCKUP FRAME", title: "Window Title", titleAttr: "title", subtitle: "URL / Caption", subtitleAttr: "url", items: "Caption", itemsAttr: "caption", layout: ["browser", "terminal", "before-after"], layoutAttr: "type", layoutLabel: "Mockup Type" },
+      navbar: { section: "2. NAVIGATION / I18N BAR", items: "Items (Label*:href,...)", itemsAttr: "items", layout: ["links", "i18n"], layoutAttr: "type", layoutLabel: "Mode", clickable: true },
+      badges: { section: "2. AUTO BADGE STRIP", items: "Items (stars,forks,k:v:url)", itemsAttr: "items", repo: true, autofetch: true, clickable: true },
+      steps: { section: "2. QUICK START STEPPER", title: "Title", titleAttr: "title", subtitle: "Subtitle", subtitleAttr: "subtitle", layout: ["horizontal", "vertical"], layoutAttr: "layout", layoutLabel: "Layout" }
+    };
+
+    function configureExtendedInspectorUI(btype) {
+      const cfg = EXTENDED_FIELD_CONFIG[btype];
+      const sec = document.getElementById("section-extended");
+      if (!sec) return;
+      if (!cfg) {
+        sec.style.display = "none";
+        return;
+      }
+      sec.style.display = "flex";
+      const setDisp = (id, show) => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = show ? "" : "none";
+      };
+      document.getElementById("lbl-ext-section-title").innerText = cfg.section;
+      setDisp("ext-row-title", !!cfg.title);
+      if (cfg.title) document.getElementById("lbl-ext-title").innerText = cfg.title;
+      setDisp("ext-row-subtitle", !!cfg.subtitle);
+      if (cfg.subtitle) document.getElementById("lbl-ext-subtitle").innerText = cfg.subtitle;
+      setDisp("ext-row-items", !!cfg.items);
+      if (cfg.items) document.getElementById("lbl-ext-items").innerText = cfg.items;
+      setDisp("ext-row-repo-user", !!(cfg.repo || cfg.username));
+      setDisp("ext-col-repo", !!cfg.repo);
+      setDisp("ext-col-username", !!cfg.username);
+      setDisp("ext-row-layout-type", !!(cfg.layout || cfg.num || cfg.unit));
+      setDisp("ext-col-layout", !!cfg.layout);
+      if (cfg.layout) {
+        document.getElementById("lbl-ext-layout").innerText = cfg.layoutLabel || "Layout";
+        const sel = document.getElementById("sel-ext-layout");
+        sel.innerHTML = cfg.layout.map(v => `<option value="${v}">${v}</option>`).join("");
+      }
+      setDisp("ext-col-num", !!cfg.num);
+      if (cfg.num) document.getElementById("lbl-ext-num").innerText = cfg.num;
+      setDisp("ext-col-unit", !!cfg.unit);
+      if (cfg.unit) document.getElementById("lbl-ext-unit").innerText = cfg.unit;
+      setDisp("ext-row-flags", !!(cfg.autofetch || cfg.clickable));
+      setDisp("ext-col-autofetch", !!cfg.autofetch);
+      setDisp("ext-col-clickable", !!cfg.clickable);
+    }
+
+    function populateExtendedInspector(btype, attrs) {
+      const cfg = EXTENDED_FIELD_CONFIG[btype];
+      if (!cfg) return;
+      configureExtendedInspectorUI(btype);
+      document.getElementById("inp-ext-title").value = (cfg.titleAttr && attrs[cfg.titleAttr]) || "";
+      document.getElementById("inp-ext-subtitle").value = (cfg.subtitleAttr && attrs[cfg.subtitleAttr]) || "";
+      document.getElementById("inp-ext-items").value = (cfg.itemsAttr && attrs[cfg.itemsAttr]) || "";
+      document.getElementById("inp-ext-repo").value = attrs.repo || "";
+      document.getElementById("inp-ext-username").value = attrs.username || attrs.user || "";
+      if (cfg.layout && cfg.layoutAttr) {
+        const val = attrs[cfg.layoutAttr] || cfg.layout[0];
+        document.getElementById("sel-ext-layout").value = cfg.layout.includes(val) ? val : cfg.layout[0];
+      }
+      if (cfg.num && cfg.numAttr) {
+        document.getElementById("inp-ext-num").value = attrs[cfg.numAttr] || cfg.numDef || "3";
+      }
+      if (cfg.unit && cfg.unitAttr) {
+        document.getElementById("inp-ext-unit").value = attrs[cfg.unitAttr] || "";
+      }
+      document.getElementById("chk-ext-autofetch").checked = (attrs.auto_fetch === "true" || attrs.auto_fetch === "1");
+      document.getElementById("chk-ext-clickable").checked = (attrs.clickable === "true" || attrs.clickable === "1" || (btype === "navbar" && attrs.clickable !== "false"));
+    }
+
+    function collectExtendedAttrs(btype) {
+      const cfg = EXTENDED_FIELD_CONFIG[btype];
+      const out = {};
+      if (!cfg) return out;
+      const t = document.getElementById("inp-ext-title").value.trim();
+      const s = document.getElementById("inp-ext-subtitle").value.trim();
+      const it = document.getElementById("inp-ext-items").value.trim();
+      const r = document.getElementById("inp-ext-repo").value.trim();
+      const u = document.getElementById("inp-ext-username").value.trim();
+      const lay = document.getElementById("sel-ext-layout").value;
+      const num = document.getElementById("inp-ext-num").value.trim();
+      const unit = document.getElementById("inp-ext-unit").value.trim();
+      if (cfg.titleAttr && t) out[cfg.titleAttr] = t;
+      if (cfg.subtitleAttr && s) out[cfg.subtitleAttr] = s;
+      if (cfg.itemsAttr && it) out[cfg.itemsAttr] = it;
+      if (cfg.repo && r) out.repo = r;
+      if (cfg.username && u) out.username = u;
+      if (cfg.layoutAttr && lay) out[cfg.layoutAttr] = lay;
+      if (cfg.numAttr && num) out[cfg.numAttr] = num;
+      if (cfg.unitAttr && unit) out[cfg.unitAttr] = unit;
+      if (cfg.autofetch && document.getElementById("chk-ext-autofetch").checked) out.auto_fetch = "true";
+      if (cfg.clickable) {
+        const ck = document.getElementById("chk-ext-clickable").checked;
+        if (ck && btype !== "navbar") out.clickable = "true";
+        if (!ck && btype === "navbar") out.clickable = "false";
+      }
+      return out;
     }
 
     function onTypeChange(resetValues = true) {
@@ -1335,8 +1455,10 @@
         sections[type].style.display = "flex";
       }
 
+      configureExtendedInspectorUI(type);
+
       // Container markdown body section
-      if (type === "window" || type === "terminal" || type === "quote") {
+      if (["window", "terminal", "quote", "filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard", "steps", "mockup", "showcase"].includes(type)) {
         sections.body.style.display = "flex";
       }
 
@@ -1548,12 +1670,23 @@
         if (badge) opening += ` badge="${badge}"`;
         if (username) opening += ` username="${username}"`;
         if (autoFetch) opening += ` auto_fetch="true"`;
+      } else if (EXTENDED_TYPES.includes(btype)) {
+        const skipKeys = new Set(["style", "theme", "preset", "mode", "primary", "accent", "tertiary", "out"]);
+        const merged = Object.assign({}, origAttrs, collectExtendedAttrs(btype));
+        for (const [k, v] of Object.entries(merged)) {
+          if (!skipKeys.has(k) && v !== undefined && v !== "") {
+            opening += ` ${k}="${v}"`;
+          }
+        }
       }
 
       if (origAttrs.out) opening += ` out="${origAttrs.out}"`;
       opening += ` -->`;
 
-      const isContainerType = (btype === "window" || btype === "terminal" || btype === "quote" || btype === "timeline" || (btype === "metrics" && innerBody));
+      const isContainerType = (
+        btype === "window" || btype === "terminal" || btype === "quote" || btype === "timeline" || btype === "steps" ||
+        ((btype === "metrics" || ["filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard", "mockup", "showcase"].includes(btype)) && innerBody)
+      );
       if (isContainerType) {
         return `${opening}\n${innerBody}\n<!-- /pixel-kit:${btype} -->`;
       }
@@ -1835,6 +1968,14 @@
         params.set("status", document.getElementById("inp-profile-status").value.trim() || "AVAILABLE FOR HIRE");
         params.set("location", document.getElementById("inp-profile-location").value.trim() || "REMOTE // UTC+3");
         params.set("badge", document.getElementById("inp-profile-badge").value.trim() || "LEVEL_99");
+      } else if (EXTENDED_TYPES.includes(btype)) {
+        const bodyEl = document.getElementById("inp-body");
+        if (bodyEl && bodyEl.value.trim()) params.set("body", bodyEl.value);
+        const origAttrs = (currentEditingBlockOriginal && currentEditingBlockOriginal.attrs) ? currentEditingBlockOriginal.attrs : {};
+        const merged = Object.assign({}, origAttrs, collectExtendedAttrs(btype));
+        for (const [k, v] of Object.entries(merged)) {
+          if (v !== undefined && v !== "") params.set(k, v);
+        }
       }
 
       try {
@@ -2222,6 +2363,110 @@
         catName: "Profiles & Social",
         desc: "1280x640 OpenGraph social media preview banner with repo branding.",
         snippet: '<!-- readme-kit:social title="READMEKIT" subtitle="Universal Customization System for GitHub" repo="Kazinagg/readme-kit" tags="PYTHON,SVG,CYBERPUNK" -->'
+      },
+      {
+        id: "filetree",
+        name: "Project File Tree",
+        category: "containers",
+        catName: "Containers",
+        desc: "Modern directory tree with icons, aligned comments, highlight rows, or local auto-scan.",
+        snippet: '<!-- readme-kit:filetree style="modern" title="PROJECT STRUCTURE" -->\nreadme-kit/\n├── generator/        # Core SVG engine\n│   ├── components/   # Block renderers\n│   └── compiler.py   # Directive compiler *\n├── tests/            # Automated suites\n└── README.md\n<!-- /readme-kit:filetree -->'
+      },
+      {
+        id: "features",
+        name: "Feature Bento Grid",
+        category: "metrics",
+        catName: "Metrics & Status",
+        desc: "Modern 1–4 column bento cards with icons, badges, and span='2' wide cards.",
+        snippet: '<!-- readme-kit:features style="modern" columns="3" title="WHY READMEKIT" -->\n- icon="zap" title="Incremental Builds" desc="SHA-256 cache, 10–40 ms rebuilds" badge="FAST"\n- icon="shield" title="Zero Dependencies" desc="Pure Python stdlib runtime"\n- icon="layers" title="3 Styles × 5 Themes" desc="Pixel, Modern, and Sketch" highlight="true"\n<!-- /readme-kit:features -->'
+      },
+      {
+        id: "flow",
+        name: "Architecture / Flow",
+        category: "metrics",
+        catName: "Metrics & Status",
+        desc: "Modern pipeline or layered architecture diagram with animated connectors.",
+        snippet: '<!-- readme-kit:flow style="modern" layout="pipeline" title="BUILD PIPELINE" -->\n- label="Template" sub="README.template.md" icon="file"\n- label="Compiler" sub="directives → kwargs" icon="code" edge="parse"\n- label="SVG Engine" sub="style × theme" icon="layers" highlight="true"\n- label="README.md" sub="assets/generated" icon="check"\n<!-- /readme-kit:flow -->'
+      },
+      {
+        id: "benchmark",
+        name: "Benchmark Bar Chart",
+        category: "metrics",
+        catName: "Metrics & Status",
+        desc: "Modern horizontal comparison bars with dashed grid and automatic speedup badge.",
+        snippet: '<!-- readme-kit:benchmark style="modern" title="BUILD TIME (COLD)" unit="s" lower_is_better="true" -->\n- label="ReadmeKit" value="0.06" highlight="true"\n- label="Manual SVG" value="0.99"\n- label="Headless" value="1.90"\n- label="CI Full" value="4.63"\n<!-- /readme-kit:benchmark -->'
+      },
+      {
+        id: "comparison",
+        name: "Comparison Matrix",
+        category: "metrics",
+        catName: "Metrics & Status",
+        desc: "Modern feature comparison table with highlighted column and status icons.",
+        snippet: '<!-- readme-kit:comparison style="modern" title="HOW WE COMPARE" columns="ReadmeKit*,shields.io,readme-stats,Manual" -->\n- feature="Theme-aware SVG" values="yes,partial,yes,no"\n- feature="Zero external service" values="yes,no,no,yes"\n- feature="Cost" values="Free,Free,Free,Free"\n<!-- /readme-kit:comparison -->'
+      },
+      {
+        id: "repocard",
+        name: "Repo Showcase Cards",
+        category: "social",
+        catName: "Profiles & Social",
+        desc: "GitHub pinned repository cards with language dots, stars, forks, and optional auto-fetch.",
+        snippet: '<!-- readme-kit:repocard style="modern" columns="2" -->\n- repo="Kazinagg/readme-kit" desc="Modular SVG design system for GitHub READMEs." lang="Python" stars="1.6k" forks="142" license="MIT"\n- repo="astral-sh/uv" desc="An extremely fast Python package manager in Rust." lang="Rust" stars="45k" forks="1.2k" license="Apache-2.0"\n<!-- /readme-kit:repocard -->'
+      },
+      {
+        id: "langs",
+        name: "Language Breakdown Bar",
+        category: "metrics",
+        catName: "Metrics & Status",
+        desc: "Segmented repository language bar with legend from GitHub API, local scan, or manual ratios.",
+        snippet: '<!-- readme-kit:langs title="LANGUAGES" items="Python:64.2,TypeScript:21.5,CSS:8.8,HTML:5.5" -->'
+      },
+      {
+        id: "github-stats",
+        name: "GitHub Account Stats",
+        category: "social",
+        catName: "Profiles & Social",
+        desc: "Static SVG replacement for github-readme-stats with rank ring and offline fallback.",
+        snippet: '<!-- readme-kit:github-stats username="Kazinagg" title="GITHUB STATS" auto_fetch="true" -->'
+      },
+      {
+        id: "heatmap",
+        name: "Contribution Heatmap",
+        category: "social",
+        catName: "Profiles & Social",
+        desc: "Weeks × 7 activity grid with month/day labels and Less→More legend.",
+        snippet: '<!-- readme-kit:heatmap username="Kazinagg" title="CONTRIBUTION HEATMAP" weeks="26" -->'
+      },
+      {
+        id: "mockup",
+        name: "Screenshot Mockup Frame",
+        category: "containers",
+        catName: "Containers",
+        desc: "Browser, terminal, Polaroid, or Before/After frame around screenshots or demos.",
+        snippet: '<!-- readme-kit:mockup type="browser" url="https://app.example.com" image="docs/demo.png" caption="Live Studio Preview" -->'
+      },
+      {
+        id: "navbar",
+        name: "Navigation / i18n Bar",
+        category: "badges",
+        catName: "Navigation & Badges",
+        desc: "Clickable quick-links anchor bar or i18n language switcher (* marks active).",
+        snippet: '<!-- readme-kit:navbar items="Overview:#overview,Install:#install,Docs:https://example.com,FAQ:#faq" -->'
+      },
+      {
+        id: "badges",
+        name: "Auto Badge Strip",
+        category: "badges",
+        catName: "Navigation & Badges",
+        desc: "Aligned strip of GitHub stats and custom badges with optional clickable output.",
+        snippet: '<!-- readme-kit:badges repo="Kazinagg/readme-kit" items="stars,forks,version,license" clickable="true" -->'
+      },
+      {
+        id: "steps",
+        name: "Quick Start Stepper",
+        category: "containers",
+        catName: "Containers",
+        desc: "Numbered horizontal or vertical setup steps with recessed command strips.",
+        snippet: '<!-- readme-kit:steps layout="horizontal" title="QUICK START" -->\n- num="01" title="Install" cmd="pip install readme-kit"\n- num="02" title="Init" cmd="readme-kit init --type modern"\n- num="03" title="Compile" cmd="readme-kit compile README.template.md"\n<!-- /readme-kit:steps -->'
       }
     ];
 

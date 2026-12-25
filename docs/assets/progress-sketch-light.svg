@@ -37,7 +37,7 @@
     <path d="M 1.65 77.03 Q 1.45 36.88 2.08 -0.54" stroke="#1F2937" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
 
   <!-- Label & Percentage Tag -->
-  <text x="18" y="24" fill="#111827" font-size="12" font-weight="600" class="font-sketch">V5.2 RELEASE PIPELINE</text>
+  <text x="18" y="24" fill="#111827" font-size="12" font-weight="600" class="font-sketch">V7.2 TIER 1 &amp; 2 COMPLETE</text>
   <g>
     <rect x="774" y="10" width="58" height="20" rx="4" fill="#F4F4F5" fill-opacity="1.0" />
     <path d="M 772.06 9.13 Q 804.52 8.63 835.51 10.99" stroke="#059669" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
@@ -48,7 +48,7 @@
     <path d="M 834.98 30.36 Q 804.17 30.6 771.02 30.4" stroke="#059669" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
     <path d="M 773.57 33.05 Q 775.06 21.77 772.99 6.47" stroke="#059669" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
     <path d="M 774.02 33.4 Q 772.61 20.92 773.55 6.93" stroke="#059669" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
-    <text x="803" y="24" fill="#4F46E5" font-size="11" font-weight="700" text-anchor="middle" class="font-sketch">88%</text>
+    <text x="803" y="24" fill="#4F46E5" font-size="11" font-weight="700" text-anchor="middle" class="font-sketch">100%</text>
   </g>
 
   <!-- Track & Hatch-Filled Bar -->
@@ -61,10 +61,10 @@
     <path d="M 834.24 45.62 Q 424.51 44.94 15.17 46.55" stroke="#1F2937" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
     <path d="M 17.76 47.95 Q 17.2 39.91 19.13 30.2" stroke="#1F2937" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
     <path d="M 17.14 48.52 Q 16.76 41.07 17.34 30.72" stroke="#1F2937" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
-  <rect x="18" y="34" width="716.3" height="12" rx="3" fill="url(#progSketch-hatch)"/>
-  <path d="M 733.83 33.71 Q 734.19 40.17 734.45 46.32" stroke="#4F46E5" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
+  <rect x="18" y="34" width="814.0" height="12" rx="3" fill="url(#progSketch-hatch)"/>
+  <path d="M 832.14 34.34 Q 831.31 39.61 831.75 45.95" stroke="#4F46E5" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
 
   <!-- Subtext & Legend -->
-  <text x="18" y="62" fill="#4B5563" font-size="11" class="font-sketch">✏️ All styles, full docs matrix &amp; Pyodide Studio ready</text>
+  <text x="18" y="62" fill="#4B5563" font-size="11" class="font-sketch">✏️ All 29 blocks, 5 themes &amp; Pyodide Studio ready</text>
   <text x="832" y="62" fill="#4B5563" font-size="11" text-anchor="end" class="font-sketch">[0% — 100% draft]</text>
 </svg>

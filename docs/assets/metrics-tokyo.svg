@@ -14,10 +14,10 @@
     <line x1="1" y1="3" x2="204" y2="3" stroke="#7AA2F7" stroke-width="2"/>
     <rect x="198" y="9" width="2" height="2" fill="#7AA2F7"/>
 
-    <text x="15" y="25" fill="#7982A9" class="font-mono-lbl">STARS</text>
+    <text x="15" y="25" fill="#7982A9" class="font-mono-lbl">BLOCKS</text>
     
-    <text x="15" y="57" fill="#7AA2F7" font-size="26" class="font-mono-val">1,980</text>
-    <text x="15" y="79" fill="#9ECE6A" class="font-mono-sub">▲ +45/wk</text>
+    <text x="15" y="57" fill="#7AA2F7" font-size="26" class="font-mono-val">29</text>
+    <text x="15" y="79" fill="#9ECE6A" class="font-mono-sub">▲ Tier 1+2</text>
     
     <path d="M 150 81 L 160 75 L 170 83 L 180 71 L 190 77" fill="none" stroke="#7AA2F7" stroke-width="1.2" stroke-opacity="0.4"/>
     <circle cx="190" cy="77" r="2" fill="#7DCFFF"/>
@@ -47,7 +47,7 @@
     <text x="445" y="25" fill="#7982A9" class="font-mono-lbl">TESTS</text>
     
     <text x="445" y="57" fill="#7AA2F7" font-size="26" class="font-mono-val">100%</text>
-    <text x="445" y="79" fill="#9ECE6A" class="font-mono-sub">▲ 197+ pass</text>
+    <text x="445" y="79" fill="#9ECE6A" class="font-mono-sub">▲ 240+ pass</text>
     
     <path d="M 580 81 L 590 75 L 600 83 L 610 71 L 620 77" fill="none" stroke="#7AA2F7" stroke-width="1.2" stroke-opacity="0.4"/>
     <circle cx="620" cy="77" r="2" fill="#7DCFFF"/>

@@ -161,7 +161,7 @@
     <text x="109" y="186" fill="#94A3B8" font-size="10.5" font-weight="600" text-anchor="middle" class="font-sketch">2026-Q4</text>
 
     <!-- Title -->
-    <text x="153" y="187" fill="#818CF8" font-size="12.5" font-weight="700" class="font-sketch">v5.2 WEB STUDIO</text>
+    <text x="153" y="187" fill="#818CF8" font-size="12.5" font-weight="700" class="font-sketch">v7.2 TIER 1 &amp; 2</text>
 
     <!-- Status Pill -->
     <rect x="732" y="173" width="90" height="18" rx="4.0" fill="rgba(28, 30, 36, 0.95)" fill-opacity="1.0" />
@@ -176,6 +176,6 @@
     <text x="777" y="186" fill="#34D399" font-size="10" font-weight="700" text-anchor="middle" class="font-sketch">IN PROGRESS</text>
 
     <!-- Description -->
-    <text x="78" y="208" fill="#94A3B8" font-size="11.5" class="font-sketch">Pyodide WebAssembly Studio on GitHub Pages</text>
+    <text x="78" y="208" fill="#94A3B8" font-size="11.5" class="font-sketch">29 blocks across 5 themes + WASM Studio</text>
   </g>
 </svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 284" width="100%" height="100%">
+  <defs>
+    <linearGradient id="modern-features-accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+    <linearGradient id="modern-features-border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#E2E8F0" stop-opacity="0.3" />
+    </linearGradient>
+    <style>
+      
+
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    .font-mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, monospace; }
+    .btn-hover { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .btn-hover:hover { opacity: 0.85; }
+
+    </style>
+  </defs>
+  <g transform="translate(6, 8)"><circle cx="8" cy="14" r="3.5" fill="#16A34A"/><text x="18" y="18" fill="#0F172A" font-size="12" font-weight="700" letter-spacing="0.03em" class="font-sans">WHY READMEKIT</text><text x="134" y="18" fill="#64748B" font-size="11" class="font-mono">/ BENTO GRID</text></g>
+  <g id="feature-card-0">
+    <rect x="2.0" y="46" width="272.7" height="110" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+    
+    <rect x="20.0" y="62" width="32" height="32" rx="8" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.9"/><g transform="translate(26.0, 68)" color="#0284C7"><path d="M11 2L4 11.5H9.5L8.5 18L16 8.5H10.5L11 2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g transform="translate(213.7, 66.0)"><rect x="0" y="0" width="45" height="20" rx="10.0" fill="#F1F5F9" stroke="#0284C7" stroke-width="1"/><text x="22.5" y="13.4" fill="#0284C7" font-size="9.5" font-weight="700" text-anchor="middle" class="font-sans">FAST</text></g>
+    <text x="20.0" y="114" fill="#0F172A" font-size="13" font-weight="700" class="font-sans">Incremental Builds</text>
+    <text x="20.0" y="134" fill="#64748B" font-size="11" class="font-sans">SHA-256 cache skips unchanged SVGs.</text>
+  </g>
+  <g id="feature-card-1">
+    <rect x="288.7" y="46" width="272.7" height="110" rx="12" fill="#F8FAFC" stroke="url(#modern-features-border-grad)" stroke-width="1.4"/>
+    <path d="M 302.7 46 L 547.3 46" stroke="url(#modern-features-accent-grad)" stroke-width="2" stroke-linecap="round"/>
+    <rect x="306.7" y="62" width="32" height="32" rx="8" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.9"/><g transform="translate(312.7, 68)" color="#0284C7"><path d="M10 2.5L16 5V9.5C16 13.3 13.4 16.3 10 17.5C6.6 16.3 4 13.3 4 9.5V5L10 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.3 10L9.2 11.9L12.8 8.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    
+    <text x="306.7" y="114" fill="#0F172A" font-size="13" font-weight="700" class="font-sans">Zero Dependencies</text>
+    <text x="306.7" y="134" fill="#64748B" font-size="11" class="font-sans">Pure Python stdlib runtime.</text>
+  </g>
+  <g id="feature-card-2">
+    <rect x="575.3" y="46" width="272.7" height="110" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+    
+    <rect x="593.3" y="62" width="32" height="32" rx="8" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.9"/><g transform="translate(599.3, 68)" color="#0284C7"><path d="M10 3L17.5 7L10 11L2.5 7L10 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 10.5L10 14.5L17.5 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 13.8L10 17.8L17.5 13.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/></g>
+    
+    <text x="593.3" y="114" fill="#0F172A" font-size="13" font-weight="700" class="font-sans">3 Styles x 5 Themes</text>
+    <text x="593.3" y="134" fill="#64748B" font-size="11" class="font-sans">Pixel, Modern &amp; Sketch native.</text>
+  </g>
+  <g id="feature-card-3">
+    <rect x="2.0" y="170" width="559.3" height="110" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+    
+    <rect x="20.0" y="186" width="32" height="32" rx="8" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.9"/><g transform="translate(26.0, 192)" color="#0284C7"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 10H17.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 2.5C12.2 4.8 12.2 15.2 10 17.5C7.8 15.2 7.8 4.8 10 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g transform="translate(500.3, 190.0)"><rect x="0" y="0" width="45" height="20" rx="10.0" fill="#F1F5F9" stroke="#0284C7" stroke-width="1"/><text x="22.5" y="13.4" fill="#0284C7" font-size="9.5" font-weight="700" text-anchor="middle" class="font-sans">AUTO</text></g>
+    <text x="20.0" y="238" fill="#0F172A" font-size="13" font-weight="700" class="font-sans">Auto Dark / Light</text>
+    <text x="20.0" y="258" fill="#64748B" font-size="11" class="font-sans">Single SVG with embedded media queries.</text>
+  </g>
+  <g id="feature-card-4">
+    <rect x="575.3" y="170" width="272.7" height="110" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+    
+    <rect x="593.3" y="186" width="32" height="32" rx="8" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.9"/><g transform="translate(599.3, 192)" color="#0284C7"><path d="M10 2.5C13 4.5 14.2 7.8 13.6 12H6.4C5.8 7.8 7 4.5 10 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="7.8" r="1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.4 12L4 14.5L6.8 15M13.6 12L16 14.5L13.2 15M8.6 14.5L10 17.5L11.4 14.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    
+    <text x="593.3" y="238" fill="#0F172A" font-size="13" font-weight="700" class="font-sans">CLI, Studio &amp; MCP</text>
+    <text x="593.3" y="258" fill="#64748B" font-size="11" class="font-sans">Ship anywhere with zero config.</text>
+  </g>
+</svg>

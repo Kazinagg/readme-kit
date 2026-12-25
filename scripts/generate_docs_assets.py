@@ -1,8 +1,8 @@
 """
 Deterministic full-matrix SVG asset generator for docs/index.html.
-Generates ALL 21 catalog showcase items (covering all 17 block types)
+Generates ALL 34 catalog showcase items (covering all 29 block types)
 x 5 canonical themes (cyberpunk, tactical, tokyo, modern, sketch)
-x 2 display modes (dark, light) = 210 validated SVGs, and removes stale orphans.
+x 2 display modes (dark, light) = 340 validated SVGs, and removes stale orphans.
 """
 
 import os
@@ -27,6 +27,19 @@ from generator.components import (
     generate_social,
     generate_starchart,
     generate_profile_card,
+    generate_filetree,
+    generate_features,
+    generate_flow,
+    generate_benchmark,
+    generate_comparison,
+    generate_repocard,
+    generate_langs,
+    generate_github_stats,
+    generate_heatmap,
+    generate_mockup,
+    generate_navbar,
+    generate_badges,
+    generate_steps,
     validate_svg,
 )
 
@@ -49,16 +62,16 @@ THEME_TITLES = {
 }
 
 METRICS_CARDS = [
-    {"label": "STARS", "value": "1,980", "delta": "+45/wk", "trend": "up"},
+    {"label": "BLOCKS", "value": "29", "delta": "Tier 1+2", "trend": "up"},
     {"label": "RENDER", "value": "38ms", "delta": "Stdlib", "trend": "neutral"},
-    {"label": "TESTS", "value": "100%", "delta": "197+ pass", "trend": "up"},
+    {"label": "TESTS", "value": "100%", "delta": "240+ pass", "trend": "up"},
     {"label": "CAMO", "value": "IMMUNE", "delta": "Hashed", "trend": "up"},
 ]
 
 TIMELINE_ITEMS = [
     {"title": "v1.0 GENESIS", "date": "2024-Q1", "status": "COMPLETED", "desc": "Initial pixel geometry & 3D font engine"},
     {"title": "v5.0 ORTHOGONAL", "date": "2026-Q1", "status": "COMPLETED", "desc": "Decoupled Style / Theme / Preset layers"},
-    {"title": "v5.2 WEB STUDIO", "date": "2026-Q4", "status": "ACTIVE", "desc": "Pyodide WebAssembly Studio on GitHub Pages"},
+    {"title": "v7.2 TIER 1 & 2", "date": "2026-Q4", "status": "ACTIVE", "desc": "29 blocks across 5 themes + WASM Studio"},
 ]
 
 
@@ -68,9 +81,9 @@ def build_generators():
             style=s, theme=t, mode=m,
             title=THEME_TITLES[tk][0],
             subtitle=THEME_TITLES[tk][1],
-            tag="V5.2 // ONLINE",
+            tag="V7.2 // ONLINE",
             spec1="ENGINE: PYTHON STDLIB",
-            spec2="PIPELINE: CAMO IMMUNE",
+            spec2="BLOCKS: 29 TYPES",
             spec3="THEMES: 3 STYLES / 5 THEMES",
         ),
         "header_compact": lambda s, t, m, tk: generate_header(
@@ -118,7 +131,7 @@ def build_generators():
             style=s, theme=t, mode=m,
             status="SESSION NOMINAL // ALL SYSTEMS GREEN",
             nav_text="RETURN TO TOP",
-            sub_text="README-KIT v5.2.0",
+            sub_text="README-KIT v7.2.0",
         ),
         "metrics": lambda s, t, m, tk: generate_metrics(
             cards=METRICS_CARDS,
@@ -133,9 +146,9 @@ def build_generators():
             delta="+142% past 6m",
         ),
         "progress": lambda s, t, m, tk: generate_progress(
-            value=88,
-            label="V5.2 RELEASE PIPELINE",
-            sub="All styles, full docs matrix & Pyodide Studio ready",
+            value=100,
+            label="V7.2 TIER 1 & 2 COMPLETE",
+            sub="All 29 blocks, 5 themes & Pyodide Studio ready",
             style=s, theme=t, mode=m,
         ),
         "techstack": lambda s, t, m, tk: generate_techstack(
@@ -190,6 +203,65 @@ def build_generators():
             chip_type="decay",
             text="1,980 STARS",
             decay_dir="right",
+        ),
+        # Tier-1 Blocks
+        "filetree": lambda s, t, m, tk: generate_filetree(
+            text="readme-kit/\n├── generator/        # Core SVG engine\n│   ├── components/   # 29 block renderers\n│   └── compiler.py   # Directive compiler *\n├── tests/            # 240+ automated tests\n└── README.md",
+            title="PROJECT STRUCTURE", style=s, theme=t, mode=m,
+        ),
+        "features": lambda s, t, m, tk: generate_features(
+            items=[
+                {"icon": "zap", "title": "Incremental Builds", "desc": "SHA-256 cache skips unchanged SVGs.", "badge": "FAST"},
+                {"icon": "shield", "title": "Zero Dependencies", "desc": "Pure Python stdlib runtime.", "highlight": True},
+                {"icon": "layers", "title": "3 Styles x 5 Themes", "desc": "Pixel, Modern & Sketch native."},
+                {"icon": "globe", "title": "Auto Dark / Light", "desc": "Single SVG with embedded media queries.", "span": 2, "badge": "AUTO"},
+                {"icon": "rocket", "title": "CLI, Studio & MCP", "desc": "Ship anywhere with zero config."},
+            ],
+            columns=3, title="WHY READMEKIT", subtitle="BENTO GRID", style=s, theme=t, mode=m,
+        ),
+        "flow": lambda s, t, m, tk: generate_flow(
+            layout="pipeline", title="BUILD PIPELINE", style=s, theme=t, mode=m,
+        ),
+        "benchmark": lambda s, t, m, tk: generate_benchmark(
+            items=[
+                {"label": "ReadmeKit", "value": 0.04, "highlight": True},
+                {"label": "Manual SVG", "value": 0.65},
+                {"label": "Headless Render", "value": 2.10},
+                {"label": "CI Rebuild", "value": 4.80},
+            ],
+            title="BUILD TIME (COLD)", unit="s", lower_is_better=True, caption="Local benchmark", style=s, theme=t, mode=m,
+        ),
+        "comparison": lambda s, t, m, tk: generate_comparison(
+            title="HOW WE COMPARE", style=s, theme=t, mode=m,
+        ),
+        "repocard": lambda s, t, m, tk: generate_repocard(
+            columns=2, style=s, theme=t, mode=m,
+        ),
+        # Tier-2 Blocks
+        "langs": lambda s, t, m, tk: generate_langs(
+            items="Python:64.2,TypeScript:21.5,CSS:8.8,HTML:5.5",
+            title="LANGUAGES", subtitle="Kazinagg/readme-kit", style=s, theme=t, mode=m,
+        ),
+        "github-stats": lambda s, t, m, tk: generate_github_stats(
+            username="Kazinagg", title="GITHUB STATS", style=s, theme=t, mode=m,
+        ),
+        "heatmap": lambda s, t, m, tk: generate_heatmap(
+            username="Kazinagg", title="CONTRIBUTION HEATMAP", weeks=26, style=s, theme=t, mode=m,
+        ),
+        "mockup": lambda s, t, m, tk: generate_mockup(
+            mockup_type="browser", url="https://readme-kit.dev", caption="Live Studio Preview",
+            part="full", style=s, theme=t, mode=m,
+        ),
+        "navbar": lambda s, t, m, tk: generate_navbar(
+            items="Overview*:#overview,Install:#install,Docs:https://example.com,FAQ:#faq",
+            style=s, theme=t, mode=m,
+        ),
+        "badges": lambda s, t, m, tk: generate_badges(
+            repo="Kazinagg/readme-kit", items="stars,forks,version,license,docs:ready",
+            style=s, theme=t, mode=m,
+        ),
+        "steps": lambda s, t, m, tk: generate_steps(
+            layout="horizontal", title="QUICK START", style=s, theme=t, mode=m,
         ),
     }
 

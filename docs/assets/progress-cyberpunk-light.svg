@@ -15,9 +15,9 @@
   <rect x="843" y="61" width="6" height="6" fill="#0969DA"/>
 
   <!-- Label & Percentage Header -->
-  <text x="14" y="19" fill="#0969DA" class="font-prog-lbl">■ V5.2 RELEASE PIPELINE</text>
+  <text x="14" y="19" fill="#0969DA" class="font-prog-lbl">■ V7.2 TIER 1 &amp; 2 COMPLETE</text>
   <rect x="776" y="7" width="60" height="15" fill="#EAEFF5" stroke="#8250DF" stroke-width="1"/>
-  <text x="806" y="19" fill="#8250DF" text-anchor="middle" class="font-prog-val">88%</text>
+  <text x="806" y="19" fill="#8250DF" text-anchor="middle" class="font-prog-val">100%</text>
 
   <!-- Track & Segments -->
   <rect x="13" y="27" width="824" height="16" fill="none" stroke="#D0D7DE" stroke-width="1"/>
@@ -49,14 +49,14 @@
     <rect x="632.0" y="28" width="23.8" height="14" fill="#0969DA" fill-opacity="1.0"/>
     <rect x="657.8" y="28" width="23.8" height="14" fill="#0969DA" fill-opacity="1.0"/>
     <rect x="683.5" y="28" width="23.8" height="14" fill="#0969DA" fill-opacity="1.0"/>
-    <rect x="709.2" y="28" width="23.8" height="14" fill="#8250DF" fill-opacity="1.0"/>
-    <rect x="735.0" y="28" width="23.8" height="14" fill="#D0D7DE" fill-opacity="0.2"/>
-    <rect x="760.8" y="28" width="23.8" height="14" fill="#D0D7DE" fill-opacity="0.2"/>
-    <rect x="786.5" y="28" width="23.8" height="14" fill="#D0D7DE" fill-opacity="0.2"/>
-    <rect x="812.2" y="28" width="23.8" height="14" fill="#D0D7DE" fill-opacity="0.2"/>
+    <rect x="709.2" y="28" width="23.8" height="14" fill="#0969DA" fill-opacity="1.0"/>
+    <rect x="735.0" y="28" width="23.8" height="14" fill="#0969DA" fill-opacity="1.0"/>
+    <rect x="760.8" y="28" width="23.8" height="14" fill="#0969DA" fill-opacity="1.0"/>
+    <rect x="786.5" y="28" width="23.8" height="14" fill="#0969DA" fill-opacity="1.0"/>
+    <rect x="812.2" y="28" width="23.8" height="14" fill="#8250DF" fill-opacity="1.0"/>
   </g>
 
   <!-- Subtext & Milestone Ticks -->
-  <text x="14" y="56" fill="#57606A" class="font-prog-sub">All styles, full docs matrix &amp; Pyodide Studio ready</text>
+  <text x="14" y="56" fill="#57606A" class="font-prog-sub">All 29 blocks, 5 themes &amp; Pyodide Studio ready</text>
   <text x="836" y="56" fill="#57606A" text-anchor="end" class="font-prog-sub">0% ── 50% ── 100%</text>
 </svg>

@@ -1298,9 +1298,129 @@
       // Generic container body
       document.getElementById("inp-body").value = blk.body || "";
 
+      // Extended Tier-1 & Tier-2 inspector
+      populateExtendedInspector(blk.type, attrs);
+
       highlightBlockInPreview(blk.id);
       updateContextualVisibility();
       renderCurrentBlock();
+    }
+
+    const EXTENDED_TYPES = [
+      "filetree", "features", "bento", "flow", "architecture", "benchmark",
+      "comparison", "repocard", "langs", "github-stats", "github_stats",
+      "heatmap", "mockup", "showcase", "navbar", "badges", "steps"
+    ];
+
+    const EXTENDED_FIELD_CONFIG = {
+      filetree: { section: "2. PROJECT FILE TREE", title: "Title", titleAttr: "title", subtitle: "Scan Path (optional)", subtitleAttr: "path", items: "Highlight (CSV)", itemsAttr: "highlight", num: "Depth", numAttr: "depth", numDef: "2" },
+      features: { section: "2. FEATURE BENTO GRID", title: "Title", titleAttr: "title", subtitle: "Subtitle", subtitleAttr: "subtitle", num: "Columns", numAttr: "columns", numDef: "3" },
+      bento: { section: "2. FEATURE BENTO GRID", title: "Title", titleAttr: "title", subtitle: "Subtitle", subtitleAttr: "subtitle", num: "Columns", numAttr: "columns", numDef: "3" },
+      flow: { section: "2. ARCHITECTURE / FLOW", title: "Title", titleAttr: "title", subtitle: "Subtitle", subtitleAttr: "subtitle", layout: ["pipeline", "layers"], layoutAttr: "layout", layoutLabel: "Layout" },
+      architecture: { section: "2. ARCHITECTURE / FLOW", title: "Title", titleAttr: "title", subtitle: "Subtitle", subtitleAttr: "subtitle", layout: ["pipeline", "layers"], layoutAttr: "layout", layoutLabel: "Layout" },
+      benchmark: { section: "2. BENCHMARK BAR CHART", title: "Title", titleAttr: "title", subtitle: "Caption", subtitleAttr: "caption", unit: "Unit", unitAttr: "unit" },
+      comparison: { section: "2. COMPARISON MATRIX", title: "Title", titleAttr: "title", subtitle: "Subtitle", subtitleAttr: "subtitle", items: "Columns (CSV, * highlights)", itemsAttr: "columns" },
+      repocard: { section: "2. REPO SHOWCASE CARDS", items: "Repos (CSV owner/repo)", itemsAttr: "repos", num: "Columns", numAttr: "columns", numDef: "2", autofetch: true, clickable: true },
+      langs: { section: "2. LANGUAGE BREAKDOWN BAR", title: "Title", titleAttr: "title", subtitle: "Subtitle", subtitleAttr: "subtitle", items: "Items (Python:64,TS:22,...)", itemsAttr: "items", repo: true, num: "Limit", numAttr: "limit", numDef: "6", autofetch: true },
+      "github-stats": { section: "2. GITHUB ACCOUNT STATS", title: "Title", titleAttr: "title", subtitle: "Rank Override (optional)", subtitleAttr: "rank", username: true, autofetch: true },
+      github_stats: { section: "2. GITHUB ACCOUNT STATS", title: "Title", titleAttr: "title", subtitle: "Rank Override (optional)", subtitleAttr: "rank", username: true, autofetch: true },
+      heatmap: { section: "2. CONTRIBUTION HEATMAP", title: "Title", titleAttr: "title", username: true, num: "Weeks (12-52)", numAttr: "weeks", numDef: "26", autofetch: true },
+      mockup: { section: "2. SCREENSHOT MOCKUP FRAME", title: "Window Title", titleAttr: "title", subtitle: "URL / Caption", subtitleAttr: "url", items: "Caption", itemsAttr: "caption", layout: ["browser", "terminal", "before-after"], layoutAttr: "type", layoutLabel: "Mockup Type" },
+      showcase: { section: "2. SCREENSHOT MOCKUP FRAME", title: "Window Title", titleAttr: "title", subtitle: "URL / Caption", subtitleAttr: "url", items: "Caption", itemsAttr: "caption", layout: ["browser", "terminal", "before-after"], layoutAttr: "type", layoutLabel: "Mockup Type" },
+      navbar: { section: "2. NAVIGATION / I18N BAR", items: "Items (Label*:href,...)", itemsAttr: "items", layout: ["links", "i18n"], layoutAttr: "type", layoutLabel: "Mode", clickable: true },
+      badges: { section: "2. AUTO BADGE STRIP", items: "Items (stars,forks,k:v:url)", itemsAttr: "items", repo: true, autofetch: true, clickable: true },
+      steps: { section: "2. QUICK START STEPPER", title: "Title", titleAttr: "title", subtitle: "Subtitle", subtitleAttr: "subtitle", layout: ["horizontal", "vertical"], layoutAttr: "layout", layoutLabel: "Layout" }
+    };
+
+    function configureExtendedInspectorUI(btype) {
+      const cfg = EXTENDED_FIELD_CONFIG[btype];
+      const sec = document.getElementById("section-extended");
+      if (!sec) return;
+      if (!cfg) {
+        sec.style.display = "none";
+        return;
+      }
+      sec.style.display = "flex";
+      const setDisp = (id, show) => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = show ? "" : "none";
+      };
+      document.getElementById("lbl-ext-section-title").innerText = cfg.section;
+      setDisp("ext-row-title", !!cfg.title);
+      if (cfg.title) document.getElementById("lbl-ext-title").innerText = cfg.title;
+      setDisp("ext-row-subtitle", !!cfg.subtitle);
+      if (cfg.subtitle) document.getElementById("lbl-ext-subtitle").innerText = cfg.subtitle;
+      setDisp("ext-row-items", !!cfg.items);
+      if (cfg.items) document.getElementById("lbl-ext-items").innerText = cfg.items;
+      setDisp("ext-row-repo-user", !!(cfg.repo || cfg.username));
+      setDisp("ext-col-repo", !!cfg.repo);
+      setDisp("ext-col-username", !!cfg.username);
+      setDisp("ext-row-layout-type", !!(cfg.layout || cfg.num || cfg.unit));
+      setDisp("ext-col-layout", !!cfg.layout);
+      if (cfg.layout) {
+        document.getElementById("lbl-ext-layout").innerText = cfg.layoutLabel || "Layout";
+        const sel = document.getElementById("sel-ext-layout");
+        sel.innerHTML = cfg.layout.map(v => `<option value="${v}">${v}</option>`).join("");
+      }
+      setDisp("ext-col-num", !!cfg.num);
+      if (cfg.num) document.getElementById("lbl-ext-num").innerText = cfg.num;
+      setDisp("ext-col-unit", !!cfg.unit);
+      if (cfg.unit) document.getElementById("lbl-ext-unit").innerText = cfg.unit;
+      setDisp("ext-row-flags", !!(cfg.autofetch || cfg.clickable));
+      setDisp("ext-col-autofetch", !!cfg.autofetch);
+      setDisp("ext-col-clickable", !!cfg.clickable);
+    }
+
+    function populateExtendedInspector(btype, attrs) {
+      const cfg = EXTENDED_FIELD_CONFIG[btype];
+      if (!cfg) return;
+      configureExtendedInspectorUI(btype);
+      document.getElementById("inp-ext-title").value = (cfg.titleAttr && attrs[cfg.titleAttr]) || "";
+      document.getElementById("inp-ext-subtitle").value = (cfg.subtitleAttr && attrs[cfg.subtitleAttr]) || "";
+      document.getElementById("inp-ext-items").value = (cfg.itemsAttr && attrs[cfg.itemsAttr]) || "";
+      document.getElementById("inp-ext-repo").value = attrs.repo || "";
+      document.getElementById("inp-ext-username").value = attrs.username || attrs.user || "";
+      if (cfg.layout && cfg.layoutAttr) {
+        const val = attrs[cfg.layoutAttr] || cfg.layout[0];
+        document.getElementById("sel-ext-layout").value = cfg.layout.includes(val) ? val : cfg.layout[0];
+      }
+      if (cfg.num && cfg.numAttr) {
+        document.getElementById("inp-ext-num").value = attrs[cfg.numAttr] || cfg.numDef || "3";
+      }
+      if (cfg.unit && cfg.unitAttr) {
+        document.getElementById("inp-ext-unit").value = attrs[cfg.unitAttr] || "";
+      }
+      document.getElementById("chk-ext-autofetch").checked = (attrs.auto_fetch === "true" || attrs.auto_fetch === "1");
+      document.getElementById("chk-ext-clickable").checked = (attrs.clickable === "true" || attrs.clickable === "1" || (btype === "navbar" && attrs.clickable !== "false"));
+    }
+
+    function collectExtendedAttrs(btype) {
+      const cfg = EXTENDED_FIELD_CONFIG[btype];
+      const out = {};
+      if (!cfg) return out;
+      const t = document.getElementById("inp-ext-title").value.trim();
+      const s = document.getElementById("inp-ext-subtitle").value.trim();
+      const it = document.getElementById("inp-ext-items").value.trim();
+      const r = document.getElementById("inp-ext-repo").value.trim();
+      const u = document.getElementById("inp-ext-username").value.trim();
+      const lay = document.getElementById("sel-ext-layout").value;
+      const num = document.getElementById("inp-ext-num").value.trim();
+      const unit = document.getElementById("inp-ext-unit").value.trim();
+      if (cfg.titleAttr && t) out[cfg.titleAttr] = t;
+      if (cfg.subtitleAttr && s) out[cfg.subtitleAttr] = s;
+      if (cfg.itemsAttr && it) out[cfg.itemsAttr] = it;
+      if (cfg.repo && r) out.repo = r;
+      if (cfg.username && u) out.username = u;
+      if (cfg.layoutAttr && lay) out[cfg.layoutAttr] = lay;
+      if (cfg.numAttr && num) out[cfg.numAttr] = num;
+      if (cfg.unitAttr && unit) out[cfg.unitAttr] = unit;
+      if (cfg.autofetch && document.getElementById("chk-ext-autofetch").checked) out.auto_fetch = "true";
+      if (cfg.clickable) {
+        const ck = document.getElementById("chk-ext-clickable").checked;
+        if (ck && btype !== "navbar") out.clickable = "true";
+        if (!ck && btype === "navbar") out.clickable = "false";
+      }
+      return out;
     }
 
     function onTypeChange(resetValues = true) {
@@ -1334,6 +1454,8 @@
       if (sections[type]) {
         sections[type].style.display = "flex";
       }
+
+      configureExtendedInspectorUI(type);
 
       // Container markdown body section
       if (["window", "terminal", "quote", "filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard", "steps", "mockup", "showcase"].includes(type)) {
@@ -1548,9 +1670,10 @@
         if (badge) opening += ` badge="${badge}"`;
         if (username) opening += ` username="${username}"`;
         if (autoFetch) opening += ` auto_fetch="true"`;
-      } else if (["filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard", "langs", "github-stats", "github_stats", "heatmap", "mockup", "showcase", "navbar", "badges", "steps"].includes(btype)) {
+      } else if (EXTENDED_TYPES.includes(btype)) {
         const skipKeys = new Set(["style", "theme", "preset", "mode", "primary", "accent", "tertiary", "out"]);
-        for (const [k, v] of Object.entries(origAttrs)) {
+        const merged = Object.assign({}, origAttrs, collectExtendedAttrs(btype));
+        for (const [k, v] of Object.entries(merged)) {
           if (!skipKeys.has(k) && v !== undefined && v !== "") {
             opening += ` ${k}="${v}"`;
           }
@@ -1845,12 +1968,13 @@
         params.set("status", document.getElementById("inp-profile-status").value.trim() || "AVAILABLE FOR HIRE");
         params.set("location", document.getElementById("inp-profile-location").value.trim() || "REMOTE // UTC+3");
         params.set("badge", document.getElementById("inp-profile-badge").value.trim() || "LEVEL_99");
-      } else if (["filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard", "langs", "github-stats", "github_stats", "heatmap", "mockup", "showcase", "navbar", "badges", "steps"].includes(btype)) {
-        const bodyEl = document.getElementById("txt-body");
+      } else if (EXTENDED_TYPES.includes(btype)) {
+        const bodyEl = document.getElementById("inp-body");
         if (bodyEl && bodyEl.value.trim()) params.set("body", bodyEl.value);
         const origAttrs = (currentEditingBlockOriginal && currentEditingBlockOriginal.attrs) ? currentEditingBlockOriginal.attrs : {};
-        for (const [k, v] of Object.entries(origAttrs)) {
-          if (!params.has(k) && v !== undefined && v !== "") params.set(k, v);
+        const merged = Object.assign({}, origAttrs, collectExtendedAttrs(btype));
+        for (const [k, v] of Object.entries(merged)) {
+          if (v !== undefined && v !== "") params.set(k, v);
         }
       }
 
