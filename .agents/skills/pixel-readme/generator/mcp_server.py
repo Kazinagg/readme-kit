@@ -40,6 +40,13 @@ from generator.engine import (
     generate_benchmark,
     generate_comparison,
     generate_repocard,
+    generate_langs,
+    generate_github_stats,
+    generate_heatmap,
+    generate_mockup,
+    generate_navbar,
+    generate_badges,
+    generate_steps,
     normalize_style_and_theme,
     validate_svg
 )
@@ -260,6 +267,63 @@ def tool_render_block(
                 columns=p.get("columns", 2), auto_fetch=p.get("auto_fetch", False),
                 style=style, theme=theme, mode=mode, preset=preset, primary=primary, accent=accent,
             )
+        elif btype == "langs":
+            svg = generate_langs(
+                items=p.get("items"), repo=p.get("repo"), path=p.get("path"),
+                auto_fetch=p.get("auto_fetch", False), limit=p.get("limit", 6),
+                title=title or p.get("title") or "LANGUAGES",
+                subtitle=subtitle or p.get("subtitle"),
+                style=style, theme=theme, mode=mode, preset=preset, primary=primary, accent=accent,
+            )
+        elif btype in ("github-stats", "github_stats"):
+            svg = generate_github_stats(
+                username=p.get("username") or p.get("user") or "Kazinagg",
+                title=title or p.get("title") or "GITHUB STATS",
+                stats=p.get("stats"), auto_fetch=p.get("auto_fetch", False),
+                rank=p.get("rank"), stars=p.get("stars"), commits=p.get("commits"),
+                prs=p.get("prs"), issues=p.get("issues"), repos=p.get("repos"), streak=p.get("streak"),
+                style=style, theme=theme, mode=mode, preset=preset, primary=primary, accent=accent,
+            )
+        elif btype == "heatmap":
+            svg = generate_heatmap(
+                username=p.get("username") or p.get("user") or "Kazinagg",
+                title=title or p.get("title") or "CONTRIBUTION HEATMAP",
+                weeks=p.get("weeks", 26), data=p.get("data"), auto_fetch=p.get("auto_fetch", False),
+                total=p.get("total"), streak=p.get("streak"),
+                style=style, theme=theme, mode=mode, preset=preset, primary=primary, accent=accent,
+            )
+        elif btype in ("mockup", "showcase"):
+            svg = generate_mockup(
+                mockup_type=p.get("type") or p.get("mockup_type") or "browser",
+                url=p.get("url") or "https://app.example.com",
+                title=title or p.get("title"),
+                caption=subtitle or p.get("caption") or "",
+                before_label=p.get("before_label") or "BEFORE",
+                after_label=p.get("after_label") or "AFTER",
+                part=p.get("part") or "full",
+                style=style, theme=theme, mode=mode, preset=preset, primary=primary, accent=accent,
+            )
+        elif btype == "navbar":
+            svg = generate_navbar(
+                items=p.get("items"), nav_type=p.get("type") or p.get("nav_type") or "links",
+                title=title or p.get("title"),
+                style=style, theme=theme, mode=mode, preset=preset, primary=primary, accent=accent,
+            )
+        elif btype == "badges":
+            svg = generate_badges(
+                items=p.get("items"), repo=p.get("repo"),
+                auto_fetch=p.get("auto_fetch", False),
+                chip_type=chip_type or p.get("chip_type", "closed"),
+                align=p.get("align", "center"),
+                style=style, theme=theme, mode=mode, preset=preset, primary=primary, accent=accent,
+            )
+        elif btype == "steps":
+            svg = generate_steps(
+                items=p.get("items"), layout=p.get("layout", "horizontal"),
+                title=title or p.get("title") or "QUICK START",
+                subtitle=subtitle or p.get("subtitle"),
+                style=style, theme=theme, mode=mode, preset=preset, primary=primary, accent=accent,
+            )
         else:
             return {"status": "error", "success": False, "message": f"Unsupported block type: '{block_type}'"}
 
@@ -292,7 +356,7 @@ def tool_validate_template(content: str = None, file_path: str = None) -> dict:
     warnings = []
 
     pattern = re.compile(r'<!--\s*(/?)\s*(?:pixel-kit|readme-kit):([a-z_0-9-]+)\s*([\s\S]*?)\s*-->', re.IGNORECASE)
-    paired_containers = ("window", "terminal", "quote", "timeline", "metrics")
+    paired_containers = ("window", "terminal", "quote", "timeline", "metrics", "steps")
     open_counts = {c: 0 for c in paired_containers}
     close_counts = {c: 0 for c in paired_containers}
 
@@ -328,7 +392,7 @@ def tool_validate_template(content: str = None, file_path: str = None) -> dict:
             if len(t) > 40:
                 warnings.append(f"Window title '{t}' is long ({len(t)} chars). Recommended <= 35 chars.")
 
-    for container in ("window", "terminal", "quote", "timeline"):
+    for container in ("window", "terminal", "quote", "timeline", "steps"):
         if open_counts[container] != close_counts[container]:
             warnings.append(f"Mismatched container tags for '{container}': {open_counts[container]} open vs {close_counts[container]} close.")
 
@@ -443,7 +507,7 @@ TOOLS_METADATA = [
     },
     {
         "name": "render_block",
-        "description": "Generates a standalone SVG block (header, footer, callout, frame, chip, divider, splitter, metrics, progress, techstack, timeline, social, starchart, profile, filetree, features, flow, benchmark, comparison, repocard).",
+        "description": "Generates a standalone SVG block (header, footer, callout, frame, chip, divider, splitter, metrics, progress, techstack, timeline, social, starchart, profile, filetree, features, flow, benchmark, comparison, repocard, langs, github-stats, heatmap, mockup, navbar, badges, steps).",
         "inputSchema": {
             "type": "object",
             "required": ["block_type"],

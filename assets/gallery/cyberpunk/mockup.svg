@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 262" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      :root {
+        --bg-glass: rgba(10, 14, 23, 0.85);
+        --bg-panel: rgba(15, 23, 38, 0.82);
+        --border-chassis: rgba(30, 41, 59, 0.85);
+        --primary: #00C8D7;
+        --accent: #A855F7;
+        --tertiary: #FF0055;
+        --title-front: #00C8D7;
+        --title-mid: #006B74;
+        --title-dark: #002B2F;
+        --text-main: #F8F8F2;
+        --text-dim: #94A3B8;
+        --status: #00D26A;
+        --warning: #F59E0B;
+        --grid-op: 0.08;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-glass: rgba(10, 14, 23, 0.85);
+          --bg-panel: rgba(15, 23, 38, 0.82);
+          --border-chassis: rgba(30, 41, 59, 0.85);
+          --primary: #00C8D7;
+          --accent: #A855F7;
+          --tertiary: #FF0055;
+          --title-front: #00C8D7;
+          --title-mid: #006B74;
+          --title-dark: #002B2F;
+          --text-main: #F8F8F2;
+          --text-dim: #94A3B8;
+          --status: #00D26A;
+          --warning: #F59E0B;
+          --grid-op: 0.08;
+        }
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg-glass: #F6F8FA;
+          --bg-panel: #EAEFF5;
+          --border-chassis: #D0D7DE;
+          --primary: #0969DA;
+          --accent: #8250DF;
+          --tertiary: #CF222E;
+          --title-front: #0969DA;
+          --title-mid: #0550AE;
+          --title-dark: #033D8B;
+          --text-main: #1F2328;
+          --text-dim: #57606A;
+          --status: #1A7F37;
+          --warning: #9A6700;
+          --grid-op: 0.10;
+        }
+      }
+      @media (hover: hover) {
+        .btn-hover:hover, a:hover polygon, a:hover rect {
+          filter: drop-shadow(0 0 6px var(--primary, #00C8D7));
+          cursor: pointer;
+          transition: filter 0.2s ease;
+        }
+      }
+
+
+    .font-px-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+
+    </style>
+
+  </defs>
+  <rect x="1" y="1" width="848" height="41" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1.2"/><rect x="1" y="1" width="6" height="6" fill="var(--primary)"/><rect x="843" y="1" width="6" height="6" fill="var(--accent)"/><rect x="18" y="17" width="8" height="8" fill="var(--primary)"/><rect x="30" y="17" width="8" height="8" fill="var(--accent)"/><text x="50" y="25" fill="var(--text-main)" font-size="10.5" font-weight="700" class="font-px-mono">CRT // https://readme-kit.dev</text><rect x="792" y="14" width="42" height="14" fill="var(--bg-glass)" stroke="var(--primary)" stroke-width="1"/><text x="813" y="24.5" fill="var(--primary)" font-size="8.5" font-weight="700" text-anchor="middle" class="font-px-mono">LIVE</text><rect x="1" y="42" width="848" height="186" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="1"/><rect x="18" y="60" width="170" height="150" rx="0" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="0.9"/><rect x="34" y="78" width="92" height="10" rx="0" fill="var(--primary)" fill-opacity="0.8"/><rect x="34" y="102" width="120" height="8" rx="0" fill="var(--border-chassis)"/><rect x="34" y="120" width="106" height="8" rx="0" fill="var(--border-chassis)" fill-opacity="0.7"/><rect x="34" y="138" width="114" height="8" rx="0" fill="var(--border-chassis)" fill-opacity="0.5"/><rect x="204" y="60" width="622" height="68" rx="0" fill="var(--bg-panel)" stroke="var(--primary)" stroke-opacity="0.6" stroke-width="1"/><rect x="222" y="78" width="260.0" height="12" rx="0" fill="var(--primary)"/><rect x="222" y="100" width="360.0" height="8" rx="0" fill="var(--text-dim)" fill-opacity="0.5"/><rect x="204" y="142" width="303.0" height="68" rx="0" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="0.9"/><rect x="523.0" y="142" width="303.0" height="68" rx="0" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="0.9"/><rect x="222" y="160" width="64" height="10" rx="0" fill="var(--accent)"/><rect x="541.0" y="160" width="64" height="10" rx="0" fill="var(--primary)"/><g transform="translate(0, 228)"><rect x="1" y="0" width="848" height="33" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1"/><text x="16" y="20.5" fill="var(--primary)" font-size="9.5" class="font-px-mono">// LIVE STUDIO PREVIEW</text><rect x="826" y="15.0" width="10" height="4" fill="var(--accent)"/></g>
+</svg>

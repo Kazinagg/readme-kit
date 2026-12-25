@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 42" width="100%" height="100%">
+  <defs>
+    <style>
+      
+      :root {
+        --bg-glass: #FDFDFD;
+        --bg-panel: #F4F4F5;
+        --border-chassis: #1F2937;
+        --primary: #4F46E5;
+        --accent: #059669;
+        --tertiary: #D97706;
+        --title-front: #111827;
+        --title-mid: #374151;
+        --title-dark: #4F46E5;
+        --text-main: #111827;
+        --text-dim: #4B5563;
+        --status: #059669;
+        --warning: #D97706;
+        --grid-op: 0.06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-glass: rgba(28, 30, 36, 0.95);
+          --bg-panel: rgba(38, 41, 50, 0.90);
+          --border-chassis: #94A3B8;
+          --primary: #818CF8;
+          --accent: #34D399;
+          --tertiary: #FBBF24;
+          --title-front: #F8FAFC;
+          --title-mid: #94A3B8;
+          --title-dark: #818CF8;
+          --text-main: #F8FAFC;
+          --text-dim: #94A3B8;
+          --status: #34D399;
+          --warning: #FBBF24;
+          --grid-op: 0.06;
+        }
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg-glass: #FDFDFD;
+          --bg-panel: #F4F4F5;
+          --border-chassis: #1F2937;
+          --primary: #4F46E5;
+          --accent: #059669;
+          --tertiary: #D97706;
+          --title-front: #111827;
+          --title-mid: #374151;
+          --title-dark: #4F46E5;
+          --text-main: #111827;
+          --text-dim: #4B5563;
+          --status: #059669;
+          --warning: #D97706;
+          --grid-op: 0.06;
+        }
+      }
+      @media (hover: hover) {
+        .btn-hover:hover, a:hover polygon, a:hover rect {
+          filter: drop-shadow(0 0 6px var(--primary, #4F46E5));
+          cursor: pointer;
+          transition: filter 0.2s ease;
+        }
+      }
+
+
+    .font-sketch { font-family: 'Virgil', 'Architects Daughter', 'Comic Shanns', 'Kalam', 'Chalkboard SE', 'Comic Sans MS', 'Casual', cursive, sans-serif; }
+    .font-sketch-mono { font-family: 'SF Mono', 'JetBrains Mono', 'Fira Code', Menlo, monospace; }
+    .sketch-hover { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .sketch-hover:hover { opacity: 0.85; transform: scale(1.01); }
+
+    </style>
+    <pattern id="badges-sk-hatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="var(--primary)" stroke-width="1.3" opacity="0.45" />
+    </pattern>
+    <pattern id="badges-sk-crosshatch" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="var(--accent)" stroke-width="1.2" opacity="0.4" />
+      <line x1="0" y1="0" x2="12" y2="0" stroke="var(--accent)" stroke-width="1.2" opacity="0.4" />
+    </pattern>
+    <pattern id="badges-sk-hatch-accent" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="var(--accent)" stroke-width="1.3" opacity="0.5" />
+    </pattern>
+    <linearGradient id="badges-sk-tape" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#fef08a" stop-opacity="0.25" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(205.0, 8.0)"><rect x="1" y="1" width="80" height="24" rx="6" fill="var(--bg-panel)" fill-opacity="1.0" />
+    <path d="M -0.41 1.86 Q 42.6 -0.29 81.84 0.52" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M -0.13 0.13 Q 42.06 1.49 82.39 0.98" stroke="var(--accent)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 81.24 -0.09 Q 79.52 12.24 80.03 26.3" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 80.52 -0.9 Q 81.64 13.07 80.58 26.76" stroke="var(--accent)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 82.95 25.62 Q 42.08 26.8 0.19 24.06" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 83.28 25.86 Q 39.59 25.9 -1.57 24.61" stroke="var(--accent)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 1.45 27.72 Q -0.52 12.19 0.87 -0.46" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 1.72 25.98 Q 1.68 13.11 1.25 -0.17" stroke="var(--accent)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" /><path d="M 12.3,10.1 L 14.5,15.2 L 8.5,12.3 L 14.9,11.6 L 10.3,15.9 L 12.5,9.4" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="var(--primary)" /><text x="45.0" y="17" fill="var(--text-main)" font-size="10.5" font-weight="600" text-anchor="middle" class="font-sketch">★ STARS</text></g><g transform="translate(297.0, 8.0)"><rect x="1" y="1" width="64" height="24" rx="6" fill="var(--bg-panel)" fill-opacity="1.0" />
+    <path d="M -1.89 0.39 Q 31.32 0.03 67.74 0.02" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M -1.31 0.87 Q 33.8 1.23 65.99 0.57" stroke="var(--accent)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 64.73 -1.88 Q 66.37 11.48 65.92 25.8" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 64.12 -1.3 Q 66.24 13.67 64.18 26.36" stroke="var(--accent)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 66.45 25.12 Q 34.4 23.51 -1.28 24.99" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 66.88 25.46 Q 34.22 25.65 -0.83 25.35" stroke="var(--accent)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M -0.03 26.25 Q 0.87 13.58 1.79 -1.93" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 0.54 26.72 Q 0.57 12.0 0.07 -1.35" stroke="var(--accent)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" /><path d="M 11.4,9.2 L 13.6,15.7 L 9.0,11.4 L 15.5,12.1 L 9.5,15.0 L 11.7,9.9" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="var(--primary)" /><text x="37.0" y="17" fill="var(--text-main)" font-size="10.5" font-weight="600" text-anchor="middle" class="font-sketch">FORKS</text></g><g transform="translate(373.0, 8.0)"><rect x="1" y="1" width="63" height="24" rx="6" fill="var(--bg-panel)" fill-opacity="1.0" />
+    <path d="M -0.96 1.31 Q 32.14 1.35 65.18 0.85" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M -0.57 1.61 Q 33.79 1.72 66.55 0.21" stroke="var(--accent)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 63.28 -1.04 Q 63.03 12.74 63.36 26.63" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 63.78 -0.63 Q 64.24 12.67 63.85 27.03" stroke="var(--accent)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 66.28 25.96 Q 31.62 24.83 -0.36 25.91" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 66.54 24.21 Q 32.66 24.59 -0.09 24.17" stroke="var(--accent)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 0.89 27.17 Q 2.25 11.37 0.32 -1.01" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 1.27 27.45 Q 2.34 13.77 0.81 -0.61" stroke="var(--accent)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" /><path d="M 12.0,9.8 L 14.2,16.3 L 9.6,12.0 L 14.6,12.7 L 10.0,15.5 L 12.2,10.5" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="var(--primary)" /><text x="36.5" y="17" fill="var(--text-main)" font-size="10.5" font-weight="600" text-anchor="middle" class="font-sketch">v1.0.0</text></g><g transform="translate(448.0, 8.0)"><rect x="1" y="1" width="101" height="24" rx="6" fill="var(--bg-glass)" fill-opacity="1.0" />
+    <path d="M -0.04 -0.16 Q 53.14 -0.25 103.8 1.48" stroke="var(--border-chassis)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M -1.75 0.43 Q 52.53 1.46 104.16 1.74" stroke="var(--border-chassis)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 103.19 -1.53 Q 100.29 12.01 100.87 26.14" stroke="var(--border-chassis)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 101.39 -1.03 Q 102.83 13.26 101.46 26.64" stroke="var(--border-chassis)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 103.79 25.47 Q 50.95 25.16 -1.84 24.44" stroke="var(--border-chassis)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 104.15 25.73 Q 51.4 24.33 -1.27 24.91" stroke="var(--border-chassis)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 1.82 25.69 Q 0.04 12.75 1.24 -0.08" stroke="var(--border-chassis)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 0.1 26.28 Q 1.23 12.66 1.55 0.13" stroke="var(--border-chassis)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" /><rect x="2" y="2" width="58" height="22" rx="4" fill="var(--bg-panel)"/><path d="M 61.07 2.27 Q 61.66 12.46 61.16 24.36" stroke="var(--border-chassis)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" /><text x="30.5" y="17" fill="var(--text-dim)" font-size="10" font-weight="600" text-anchor="middle" class="font-sketch">LICENSE</text><text x="82.0" y="17" fill="var(--primary)" font-size="10.5" font-weight="700" text-anchor="middle" class="font-sketch">MIT</text></g><g transform="translate(561.0, 8.0)"><rect x="1" y="1" width="82" height="24" rx="6" fill="var(--bg-glass)" fill-opacity="1.0" />
+    <path d="M -1.52 0.76 Q 43.75 -0.13 84.03 0.71" stroke="var(--border-chassis)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M -0.12 0.14 Q 42.94 1.37 84.55 1.13" stroke="var(--border-chassis)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 83.42 0.1 Q 83.74 14.45 83.5 27.78" stroke="var(--border-chassis)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 83.7 -1.64 Q 81.87 14.18 83.76 26.02" stroke="var(--border-chassis)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 84.02 24.7 Q 41.56 25.28 -0.91 25.36" stroke="var(--border-chassis)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 84.54 25.12 Q 41.81 24.24 -0.53 25.65" stroke="var(--border-chassis)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 0.34 26.62 Q 1.43 14.14 2.17 -1.56" stroke="var(--border-chassis)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 0.83 27.02 Q 0.12 14.43 0.37 -1.05" stroke="var(--border-chassis)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" /><rect x="2" y="2" width="35" height="22" rx="4" fill="var(--bg-panel)"/><path d="M 37.6 1.8 Q 37.96 13.26 37.69 23.89" stroke="var(--border-chassis)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" /><text x="19.0" y="17" fill="var(--text-dim)" font-size="10" font-weight="600" text-anchor="middle" class="font-sketch">docs</text><text x="61.0" y="17" fill="var(--primary)" font-size="10.5" font-weight="700" text-anchor="middle" class="font-sketch">ready</text></g>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 42" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      :root {
+        --bg-glass: rgba(15, 18, 30, 0.85);
+        --bg-panel: rgba(22, 27, 46, 0.80);
+        --border-chassis: rgba(41, 46, 66, 0.85);
+        --primary: #4F8BFF;
+        --accent: #A855F7;
+        --tertiary: #06B6D4;
+        --title-front: #4F8BFF;
+        --title-mid: #2563EB;
+        --title-dark: #1E3A8A;
+        --text-main: #F1F5F9;
+        --text-dim: #94A3B8;
+        --status: #10B981;
+        --warning: #F59E0B;
+        --grid-op: 0.08;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-glass: rgba(15, 18, 30, 0.85);
+          --bg-panel: rgba(22, 27, 46, 0.80);
+          --border-chassis: rgba(41, 46, 66, 0.85);
+          --primary: #4F8BFF;
+          --accent: #A855F7;
+          --tertiary: #06B6D4;
+          --title-front: #4F8BFF;
+          --title-mid: #2563EB;
+          --title-dark: #1E3A8A;
+          --text-main: #F1F5F9;
+          --text-dim: #94A3B8;
+          --status: #10B981;
+          --warning: #F59E0B;
+          --grid-op: 0.08;
+        }
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg-glass: #F8FAFC;
+          --bg-panel: #F1F5F9;
+          --border-chassis: #E2E8F0;
+          --primary: #1D4ED8;
+          --accent: #6D28D9;
+          --tertiary: #0891B2;
+          --title-front: #1D4ED8;
+          --title-mid: #1E40AF;
+          --title-dark: #0F172A;
+          --text-main: #0F172A;
+          --text-dim: #64748B;
+          --status: #16A34A;
+          --warning: #D97706;
+          --grid-op: 0.10;
+        }
+      }
+      @media (hover: hover) {
+        .btn-hover:hover, a:hover polygon, a:hover rect {
+          filter: drop-shadow(0 0 6px var(--primary, #4F8BFF));
+          cursor: pointer;
+          transition: filter 0.2s ease;
+        }
+      }
+
+
+    .font-px-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+
+    </style>
+
+  </defs>
+  <g transform="translate(213.0, 8.0)"><rect x="1" y="1" width="77" height="24" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1"/><line x1="1" y1="1" x2="78" y2="1" stroke="var(--primary)" stroke-width="1.8"/><text x="39.5" y="16.5" fill="var(--text-main)" font-size="10" font-weight="700" text-anchor="middle" class="font-px-mono">★ STARS</text></g><g transform="translate(302.0, 8.0)"><rect x="1" y="1" width="58" height="24" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1"/><line x1="1" y1="1" x2="59" y2="1" stroke="var(--primary)" stroke-width="1.8"/><text x="30.0" y="16.5" fill="var(--text-main)" font-size="10" font-weight="700" text-anchor="middle" class="font-px-mono">FORKS</text></g><g transform="translate(372.0, 8.0)"><rect x="1" y="1" width="64" height="24" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1"/><line x1="1" y1="1" x2="65" y2="1" stroke="var(--primary)" stroke-width="1.8"/><text x="33.0" y="16.5" fill="var(--text-main)" font-size="10" font-weight="700" text-anchor="middle" class="font-px-mono">V1.0.0</text></g><g transform="translate(448.0, 8.0)"><rect x="1" y="1" width="90" height="24" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1"/><line x1="56" y1="2" x2="56" y2="24" stroke="var(--border-chassis)" stroke-width="1"/><text x="28.0" y="16.5" fill="var(--text-dim)" font-size="9.5" font-weight="700" text-anchor="middle" class="font-px-mono">LICENSE</text><text x="74.0" y="16.5" fill="var(--primary)" font-size="10" font-weight="700" text-anchor="middle" class="font-px-mono">MIT</text></g><g transform="translate(550.0, 8.0)"><rect x="1" y="1" width="85" height="24" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1"/><line x1="39" y1="2" x2="39" y2="24" stroke="var(--border-chassis)" stroke-width="1"/><text x="19.5" y="16.5" fill="var(--text-dim)" font-size="9.5" font-weight="700" text-anchor="middle" class="font-px-mono">DOCS</text><text x="63.0" y="16.5" fill="var(--primary)" font-size="10" font-weight="700" text-anchor="middle" class="font-px-mono">ready</text></g>
+</svg>

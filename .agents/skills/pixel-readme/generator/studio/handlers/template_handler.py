@@ -16,11 +16,11 @@ def extract_template_blocks(template_content: str) -> List[Dict[str, Any]]:
     attributes, and inner body contents.
     """
     block_pattern = re.compile(
-        r'(<!--\s*(?:pixel-kit|readme-kit):(window|terminal|quote|metrics|timeline|filetree|features|bento|flow|architecture|benchmark|comparison|repocard)\b(.*?)-->((?:(?!<!--\s*/?(?:pixel-kit|readme-kit):\2\b)[\s\S])*?)<!--\s*/(?:pixel-kit|readme-kit):\2\s*-->)',
+        r'(<!--\s*(?:pixel-kit|readme-kit):(window|terminal|quote|metrics|timeline|filetree|features|bento|flow|architecture|benchmark|comparison|repocard|steps|mockup|showcase)\b(.*?)-->((?:(?!<!--\s*/?(?:pixel-kit|readme-kit):\2\b)[\s\S])*?)<!--\s*/(?:pixel-kit|readme-kit):\2\s*-->)',
         re.IGNORECASE
     )
     single_pattern = re.compile(
-        r'(<!--\s*(?:pixel-kit|readme-kit):(header|footer|callout|frame|chip|divider|splitter|progress|techstack|social|starchart|profile|filetree|repocard)\b(.*?)-->)',
+        r'(<!--\s*(?:pixel-kit|readme-kit):(header|footer|callout|frame|chip|divider|splitter|progress|techstack|social|starchart|profile|filetree|repocard|langs|github-stats|github_stats|heatmap|mockup|showcase|navbar|badges)\b(.*?)-->)',
         re.IGNORECASE
     )
 

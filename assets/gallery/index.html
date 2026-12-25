@@ -303,11 +303,18 @@
           <button class="pill" onclick="filterByBlock('benchmark', this)">Benchmark Bar Chart</button>
           <button class="pill" onclick="filterByBlock('comparison', this)">Comparison Matrix</button>
           <button class="pill" onclick="filterByBlock('repocard', this)">Repo Showcase Cards</button>
+          <button class="pill" onclick="filterByBlock('langs', this)">Language Breakdown</button>
+          <button class="pill" onclick="filterByBlock('github-stats', this)">GitHub Stats Card</button>
+          <button class="pill" onclick="filterByBlock('heatmap', this)">Contribution Heatmap</button>
+          <button class="pill" onclick="filterByBlock('mockup', this)">Screenshot Mockup</button>
+          <button class="pill" onclick="filterByBlock('navbar', this)">Navigation Bar</button>
+          <button class="pill" onclick="filterByBlock('badges', this)">Auto Badge Strip</button>
+          <button class="pill" onclick="filterByBlock('steps', this)">Quick Start Steps</button>
         </div>
       </div>
     </div>
 
-    <div class="stats-bar" id="stats-counter">Showing 120 of 120 rendered components</div>
+    <div class="stats-bar" id="stats-counter">Showing 155 of 155 rendered components</div>
 
     <div class="grid" id="gallery-grid">
       <div class="card" data-theme="cyberpunk" data-block="header" data-category="Hero & Banners">
@@ -766,6 +773,139 @@
           <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:repocard columns=&quot;2&quot; -->`)">Copy Directive</button>
         </div>
       </div>
+      <div class="card" data-theme="cyberpunk" data-block="langs" data-category="Metrics & Status">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Language Breakdown</span>
+            <span class="badge badge-theme">CYBERPUNK</span>
+            <span class="badge badge-cat">Metrics & Status</span>
+          </div>
+          <div class="card-actions">
+            <a href="cyberpunk/langs.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="cyberpunk/langs.svg" alt="Language Breakdown (CYBERPUNK)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:langs title="LANGUAGES" items="Python:64.2,TypeScript:21.5,CSS:8.8,HTML:5.5" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:langs title=&quot;LANGUAGES&quot; items=&quot;Python:64.2,TypeScript:21.5,CSS:8.8,HTML:5.5&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="cyberpunk" data-block="github-stats" data-category="GitHub Social">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">GitHub Stats Card</span>
+            <span class="badge badge-theme">CYBERPUNK</span>
+            <span class="badge badge-cat">GitHub Social</span>
+          </div>
+          <div class="card-actions">
+            <a href="cyberpunk/github-stats.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="cyberpunk/github-stats.svg" alt="GitHub Stats Card (CYBERPUNK)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:github-stats username="Kazinagg" title="GITHUB STATS" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:github-stats username=&quot;Kazinagg&quot; title=&quot;GITHUB STATS&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="cyberpunk" data-block="heatmap" data-category="GitHub Social">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Contribution Heatmap</span>
+            <span class="badge badge-theme">CYBERPUNK</span>
+            <span class="badge badge-cat">GitHub Social</span>
+          </div>
+          <div class="card-actions">
+            <a href="cyberpunk/heatmap.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="cyberpunk/heatmap.svg" alt="Contribution Heatmap (CYBERPUNK)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:heatmap username="Kazinagg" weeks="26" title="CONTRIBUTION HEATMAP" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:heatmap username=&quot;Kazinagg&quot; weeks=&quot;26&quot; title=&quot;CONTRIBUTION HEATMAP&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="cyberpunk" data-block="mockup" data-category="Containers">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Screenshot Mockup</span>
+            <span class="badge badge-theme">CYBERPUNK</span>
+            <span class="badge badge-cat">Containers</span>
+          </div>
+          <div class="card-actions">
+            <a href="cyberpunk/mockup.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="cyberpunk/mockup.svg" alt="Screenshot Mockup (CYBERPUNK)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:mockup type="browser" url="https://readme-kit.dev" caption="Live Studio Preview" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:mockup type=&quot;browser&quot; url=&quot;https://readme-kit.dev&quot; caption=&quot;Live Studio Preview&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="cyberpunk" data-block="navbar" data-category="Navigation">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Navigation Bar</span>
+            <span class="badge badge-theme">CYBERPUNK</span>
+            <span class="badge badge-cat">Navigation</span>
+          </div>
+          <div class="card-actions">
+            <a href="cyberpunk/navbar.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="cyberpunk/navbar.svg" alt="Navigation Bar (CYBERPUNK)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:navbar items="Overview*:#overview,Install:#install,Docs:https://example.com,FAQ:#faq" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:navbar items=&quot;Overview*:#overview,Install:#install,Docs:https://example.com,FAQ:#faq&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="cyberpunk" data-block="badges" data-category="Badges">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Auto Badge Strip</span>
+            <span class="badge badge-theme">CYBERPUNK</span>
+            <span class="badge badge-cat">Badges</span>
+          </div>
+          <div class="card-actions">
+            <a href="cyberpunk/badges.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="cyberpunk/badges.svg" alt="Auto Badge Strip (CYBERPUNK)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:badges repo="Kazinagg/readme-kit" items="stars,forks,version,license,docs:ready" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:badges repo=&quot;Kazinagg/readme-kit&quot; items=&quot;stars,forks,version,license,docs:ready&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="cyberpunk" data-block="steps" data-category="Containers">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Quick Start Steps</span>
+            <span class="badge badge-theme">CYBERPUNK</span>
+            <span class="badge badge-cat">Containers</span>
+          </div>
+          <div class="card-actions">
+            <a href="cyberpunk/steps.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="cyberpunk/steps.svg" alt="Quick Start Steps (CYBERPUNK)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:steps layout="horizontal" title="QUICK START" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:steps layout=&quot;horizontal&quot; title=&quot;QUICK START&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
       <div class="card" data-theme="tactical" data-block="header" data-category="Hero & Banners">
         <div class="card-header">
           <div class="card-title-group">
@@ -1220,6 +1360,139 @@
         <div class="card-footer">
           <div class="directive-snippet"><!-- readme-kit:repocard columns="2" --></div>
           <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:repocard columns=&quot;2&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="tactical" data-block="langs" data-category="Metrics & Status">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Language Breakdown</span>
+            <span class="badge badge-theme">TACTICAL</span>
+            <span class="badge badge-cat">Metrics & Status</span>
+          </div>
+          <div class="card-actions">
+            <a href="tactical/langs.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="tactical/langs.svg" alt="Language Breakdown (TACTICAL)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:langs title="LANGUAGES" items="Python:64.2,TypeScript:21.5,CSS:8.8,HTML:5.5" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:langs title=&quot;LANGUAGES&quot; items=&quot;Python:64.2,TypeScript:21.5,CSS:8.8,HTML:5.5&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="tactical" data-block="github-stats" data-category="GitHub Social">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">GitHub Stats Card</span>
+            <span class="badge badge-theme">TACTICAL</span>
+            <span class="badge badge-cat">GitHub Social</span>
+          </div>
+          <div class="card-actions">
+            <a href="tactical/github-stats.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="tactical/github-stats.svg" alt="GitHub Stats Card (TACTICAL)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:github-stats username="Kazinagg" title="GITHUB STATS" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:github-stats username=&quot;Kazinagg&quot; title=&quot;GITHUB STATS&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="tactical" data-block="heatmap" data-category="GitHub Social">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Contribution Heatmap</span>
+            <span class="badge badge-theme">TACTICAL</span>
+            <span class="badge badge-cat">GitHub Social</span>
+          </div>
+          <div class="card-actions">
+            <a href="tactical/heatmap.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="tactical/heatmap.svg" alt="Contribution Heatmap (TACTICAL)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:heatmap username="Kazinagg" weeks="26" title="CONTRIBUTION HEATMAP" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:heatmap username=&quot;Kazinagg&quot; weeks=&quot;26&quot; title=&quot;CONTRIBUTION HEATMAP&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="tactical" data-block="mockup" data-category="Containers">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Screenshot Mockup</span>
+            <span class="badge badge-theme">TACTICAL</span>
+            <span class="badge badge-cat">Containers</span>
+          </div>
+          <div class="card-actions">
+            <a href="tactical/mockup.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="tactical/mockup.svg" alt="Screenshot Mockup (TACTICAL)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:mockup type="browser" url="https://readme-kit.dev" caption="Live Studio Preview" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:mockup type=&quot;browser&quot; url=&quot;https://readme-kit.dev&quot; caption=&quot;Live Studio Preview&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="tactical" data-block="navbar" data-category="Navigation">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Navigation Bar</span>
+            <span class="badge badge-theme">TACTICAL</span>
+            <span class="badge badge-cat">Navigation</span>
+          </div>
+          <div class="card-actions">
+            <a href="tactical/navbar.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="tactical/navbar.svg" alt="Navigation Bar (TACTICAL)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:navbar items="Overview*:#overview,Install:#install,Docs:https://example.com,FAQ:#faq" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:navbar items=&quot;Overview*:#overview,Install:#install,Docs:https://example.com,FAQ:#faq&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="tactical" data-block="badges" data-category="Badges">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Auto Badge Strip</span>
+            <span class="badge badge-theme">TACTICAL</span>
+            <span class="badge badge-cat">Badges</span>
+          </div>
+          <div class="card-actions">
+            <a href="tactical/badges.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="tactical/badges.svg" alt="Auto Badge Strip (TACTICAL)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:badges repo="Kazinagg/readme-kit" items="stars,forks,version,license,docs:ready" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:badges repo=&quot;Kazinagg/readme-kit&quot; items=&quot;stars,forks,version,license,docs:ready&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="tactical" data-block="steps" data-category="Containers">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Quick Start Steps</span>
+            <span class="badge badge-theme">TACTICAL</span>
+            <span class="badge badge-cat">Containers</span>
+          </div>
+          <div class="card-actions">
+            <a href="tactical/steps.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="tactical/steps.svg" alt="Quick Start Steps (TACTICAL)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:steps layout="horizontal" title="QUICK START" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:steps layout=&quot;horizontal&quot; title=&quot;QUICK START&quot; -->`)">Copy Directive</button>
         </div>
       </div>
       <div class="card" data-theme="minimal" data-block="header" data-category="Hero & Banners">
@@ -1678,6 +1951,139 @@
           <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:repocard columns=&quot;2&quot; -->`)">Copy Directive</button>
         </div>
       </div>
+      <div class="card" data-theme="minimal" data-block="langs" data-category="Metrics & Status">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Language Breakdown</span>
+            <span class="badge badge-theme">MINIMAL</span>
+            <span class="badge badge-cat">Metrics & Status</span>
+          </div>
+          <div class="card-actions">
+            <a href="minimal/langs.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="minimal/langs.svg" alt="Language Breakdown (MINIMAL)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:langs title="LANGUAGES" items="Python:64.2,TypeScript:21.5,CSS:8.8,HTML:5.5" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:langs title=&quot;LANGUAGES&quot; items=&quot;Python:64.2,TypeScript:21.5,CSS:8.8,HTML:5.5&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="minimal" data-block="github-stats" data-category="GitHub Social">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">GitHub Stats Card</span>
+            <span class="badge badge-theme">MINIMAL</span>
+            <span class="badge badge-cat">GitHub Social</span>
+          </div>
+          <div class="card-actions">
+            <a href="minimal/github-stats.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="minimal/github-stats.svg" alt="GitHub Stats Card (MINIMAL)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:github-stats username="Kazinagg" title="GITHUB STATS" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:github-stats username=&quot;Kazinagg&quot; title=&quot;GITHUB STATS&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="minimal" data-block="heatmap" data-category="GitHub Social">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Contribution Heatmap</span>
+            <span class="badge badge-theme">MINIMAL</span>
+            <span class="badge badge-cat">GitHub Social</span>
+          </div>
+          <div class="card-actions">
+            <a href="minimal/heatmap.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="minimal/heatmap.svg" alt="Contribution Heatmap (MINIMAL)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:heatmap username="Kazinagg" weeks="26" title="CONTRIBUTION HEATMAP" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:heatmap username=&quot;Kazinagg&quot; weeks=&quot;26&quot; title=&quot;CONTRIBUTION HEATMAP&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="minimal" data-block="mockup" data-category="Containers">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Screenshot Mockup</span>
+            <span class="badge badge-theme">MINIMAL</span>
+            <span class="badge badge-cat">Containers</span>
+          </div>
+          <div class="card-actions">
+            <a href="minimal/mockup.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="minimal/mockup.svg" alt="Screenshot Mockup (MINIMAL)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:mockup type="browser" url="https://readme-kit.dev" caption="Live Studio Preview" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:mockup type=&quot;browser&quot; url=&quot;https://readme-kit.dev&quot; caption=&quot;Live Studio Preview&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="minimal" data-block="navbar" data-category="Navigation">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Navigation Bar</span>
+            <span class="badge badge-theme">MINIMAL</span>
+            <span class="badge badge-cat">Navigation</span>
+          </div>
+          <div class="card-actions">
+            <a href="minimal/navbar.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="minimal/navbar.svg" alt="Navigation Bar (MINIMAL)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:navbar items="Overview*:#overview,Install:#install,Docs:https://example.com,FAQ:#faq" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:navbar items=&quot;Overview*:#overview,Install:#install,Docs:https://example.com,FAQ:#faq&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="minimal" data-block="badges" data-category="Badges">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Auto Badge Strip</span>
+            <span class="badge badge-theme">MINIMAL</span>
+            <span class="badge badge-cat">Badges</span>
+          </div>
+          <div class="card-actions">
+            <a href="minimal/badges.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="minimal/badges.svg" alt="Auto Badge Strip (MINIMAL)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:badges repo="Kazinagg/readme-kit" items="stars,forks,version,license,docs:ready" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:badges repo=&quot;Kazinagg/readme-kit&quot; items=&quot;stars,forks,version,license,docs:ready&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="minimal" data-block="steps" data-category="Containers">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Quick Start Steps</span>
+            <span class="badge badge-theme">MINIMAL</span>
+            <span class="badge badge-cat">Containers</span>
+          </div>
+          <div class="card-actions">
+            <a href="minimal/steps.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="minimal/steps.svg" alt="Quick Start Steps (MINIMAL)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:steps layout="horizontal" title="QUICK START" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:steps layout=&quot;horizontal&quot; title=&quot;QUICK START&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
       <div class="card" data-theme="modern-clean" data-block="header" data-category="Hero & Banners">
         <div class="card-header">
           <div class="card-title-group">
@@ -2134,6 +2540,139 @@
           <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:repocard columns=&quot;2&quot; -->`)">Copy Directive</button>
         </div>
       </div>
+      <div class="card" data-theme="modern-clean" data-block="langs" data-category="Metrics & Status">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Language Breakdown</span>
+            <span class="badge badge-theme">MODERN CLEAN</span>
+            <span class="badge badge-cat">Metrics & Status</span>
+          </div>
+          <div class="card-actions">
+            <a href="modern-clean/langs.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="modern-clean/langs.svg" alt="Language Breakdown (MODERN CLEAN)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:langs title="LANGUAGES" items="Python:64.2,TypeScript:21.5,CSS:8.8,HTML:5.5" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:langs title=&quot;LANGUAGES&quot; items=&quot;Python:64.2,TypeScript:21.5,CSS:8.8,HTML:5.5&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="modern-clean" data-block="github-stats" data-category="GitHub Social">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">GitHub Stats Card</span>
+            <span class="badge badge-theme">MODERN CLEAN</span>
+            <span class="badge badge-cat">GitHub Social</span>
+          </div>
+          <div class="card-actions">
+            <a href="modern-clean/github-stats.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="modern-clean/github-stats.svg" alt="GitHub Stats Card (MODERN CLEAN)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:github-stats username="Kazinagg" title="GITHUB STATS" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:github-stats username=&quot;Kazinagg&quot; title=&quot;GITHUB STATS&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="modern-clean" data-block="heatmap" data-category="GitHub Social">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Contribution Heatmap</span>
+            <span class="badge badge-theme">MODERN CLEAN</span>
+            <span class="badge badge-cat">GitHub Social</span>
+          </div>
+          <div class="card-actions">
+            <a href="modern-clean/heatmap.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="modern-clean/heatmap.svg" alt="Contribution Heatmap (MODERN CLEAN)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:heatmap username="Kazinagg" weeks="26" title="CONTRIBUTION HEATMAP" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:heatmap username=&quot;Kazinagg&quot; weeks=&quot;26&quot; title=&quot;CONTRIBUTION HEATMAP&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="modern-clean" data-block="mockup" data-category="Containers">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Screenshot Mockup</span>
+            <span class="badge badge-theme">MODERN CLEAN</span>
+            <span class="badge badge-cat">Containers</span>
+          </div>
+          <div class="card-actions">
+            <a href="modern-clean/mockup.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="modern-clean/mockup.svg" alt="Screenshot Mockup (MODERN CLEAN)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:mockup type="browser" url="https://readme-kit.dev" caption="Live Studio Preview" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:mockup type=&quot;browser&quot; url=&quot;https://readme-kit.dev&quot; caption=&quot;Live Studio Preview&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="modern-clean" data-block="navbar" data-category="Navigation">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Navigation Bar</span>
+            <span class="badge badge-theme">MODERN CLEAN</span>
+            <span class="badge badge-cat">Navigation</span>
+          </div>
+          <div class="card-actions">
+            <a href="modern-clean/navbar.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="modern-clean/navbar.svg" alt="Navigation Bar (MODERN CLEAN)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:navbar items="Overview*:#overview,Install:#install,Docs:https://example.com,FAQ:#faq" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:navbar items=&quot;Overview*:#overview,Install:#install,Docs:https://example.com,FAQ:#faq&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="modern-clean" data-block="badges" data-category="Badges">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Auto Badge Strip</span>
+            <span class="badge badge-theme">MODERN CLEAN</span>
+            <span class="badge badge-cat">Badges</span>
+          </div>
+          <div class="card-actions">
+            <a href="modern-clean/badges.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="modern-clean/badges.svg" alt="Auto Badge Strip (MODERN CLEAN)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:badges repo="Kazinagg/readme-kit" items="stars,forks,version,license,docs:ready" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:badges repo=&quot;Kazinagg/readme-kit&quot; items=&quot;stars,forks,version,license,docs:ready&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="modern-clean" data-block="steps" data-category="Containers">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Quick Start Steps</span>
+            <span class="badge badge-theme">MODERN CLEAN</span>
+            <span class="badge badge-cat">Containers</span>
+          </div>
+          <div class="card-actions">
+            <a href="modern-clean/steps.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="modern-clean/steps.svg" alt="Quick Start Steps (MODERN CLEAN)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:steps layout="horizontal" title="QUICK START" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:steps layout=&quot;horizontal&quot; title=&quot;QUICK START&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
       <div class="card" data-theme="rough-doodle" data-block="header" data-category="Hero & Banners">
         <div class="card-header">
           <div class="card-title-group">
@@ -2588,6 +3127,139 @@
         <div class="card-footer">
           <div class="directive-snippet"><!-- readme-kit:repocard columns="2" --></div>
           <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:repocard columns=&quot;2&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="rough-doodle" data-block="langs" data-category="Metrics & Status">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Language Breakdown</span>
+            <span class="badge badge-theme">ROUGH DOODLE</span>
+            <span class="badge badge-cat">Metrics & Status</span>
+          </div>
+          <div class="card-actions">
+            <a href="rough-doodle/langs.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="rough-doodle/langs.svg" alt="Language Breakdown (ROUGH DOODLE)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:langs title="LANGUAGES" items="Python:64.2,TypeScript:21.5,CSS:8.8,HTML:5.5" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:langs title=&quot;LANGUAGES&quot; items=&quot;Python:64.2,TypeScript:21.5,CSS:8.8,HTML:5.5&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="rough-doodle" data-block="github-stats" data-category="GitHub Social">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">GitHub Stats Card</span>
+            <span class="badge badge-theme">ROUGH DOODLE</span>
+            <span class="badge badge-cat">GitHub Social</span>
+          </div>
+          <div class="card-actions">
+            <a href="rough-doodle/github-stats.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="rough-doodle/github-stats.svg" alt="GitHub Stats Card (ROUGH DOODLE)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:github-stats username="Kazinagg" title="GITHUB STATS" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:github-stats username=&quot;Kazinagg&quot; title=&quot;GITHUB STATS&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="rough-doodle" data-block="heatmap" data-category="GitHub Social">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Contribution Heatmap</span>
+            <span class="badge badge-theme">ROUGH DOODLE</span>
+            <span class="badge badge-cat">GitHub Social</span>
+          </div>
+          <div class="card-actions">
+            <a href="rough-doodle/heatmap.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="rough-doodle/heatmap.svg" alt="Contribution Heatmap (ROUGH DOODLE)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:heatmap username="Kazinagg" weeks="26" title="CONTRIBUTION HEATMAP" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:heatmap username=&quot;Kazinagg&quot; weeks=&quot;26&quot; title=&quot;CONTRIBUTION HEATMAP&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="rough-doodle" data-block="mockup" data-category="Containers">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Screenshot Mockup</span>
+            <span class="badge badge-theme">ROUGH DOODLE</span>
+            <span class="badge badge-cat">Containers</span>
+          </div>
+          <div class="card-actions">
+            <a href="rough-doodle/mockup.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="rough-doodle/mockup.svg" alt="Screenshot Mockup (ROUGH DOODLE)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:mockup type="browser" url="https://readme-kit.dev" caption="Live Studio Preview" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:mockup type=&quot;browser&quot; url=&quot;https://readme-kit.dev&quot; caption=&quot;Live Studio Preview&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="rough-doodle" data-block="navbar" data-category="Navigation">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Navigation Bar</span>
+            <span class="badge badge-theme">ROUGH DOODLE</span>
+            <span class="badge badge-cat">Navigation</span>
+          </div>
+          <div class="card-actions">
+            <a href="rough-doodle/navbar.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="rough-doodle/navbar.svg" alt="Navigation Bar (ROUGH DOODLE)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:navbar items="Overview*:#overview,Install:#install,Docs:https://example.com,FAQ:#faq" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:navbar items=&quot;Overview*:#overview,Install:#install,Docs:https://example.com,FAQ:#faq&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="rough-doodle" data-block="badges" data-category="Badges">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Auto Badge Strip</span>
+            <span class="badge badge-theme">ROUGH DOODLE</span>
+            <span class="badge badge-cat">Badges</span>
+          </div>
+          <div class="card-actions">
+            <a href="rough-doodle/badges.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="rough-doodle/badges.svg" alt="Auto Badge Strip (ROUGH DOODLE)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:badges repo="Kazinagg/readme-kit" items="stars,forks,version,license,docs:ready" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:badges repo=&quot;Kazinagg/readme-kit&quot; items=&quot;stars,forks,version,license,docs:ready&quot; -->`)">Copy Directive</button>
+        </div>
+      </div>
+      <div class="card" data-theme="rough-doodle" data-block="steps" data-category="Containers">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">Quick Start Steps</span>
+            <span class="badge badge-theme">ROUGH DOODLE</span>
+            <span class="badge badge-cat">Containers</span>
+          </div>
+          <div class="card-actions">
+            <a href="rough-doodle/steps.svg" target="_blank" class="copy-btn">Open SVG</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <img src="rough-doodle/steps.svg" alt="Quick Start Steps (ROUGH DOODLE)" loading="lazy" />
+        </div>
+        <div class="card-footer">
+          <div class="directive-snippet"><!-- readme-kit:steps layout="horizontal" title="QUICK START" --></div>
+          <button class="copy-btn" onclick="copySnippet(this, `<!-- readme-kit:steps layout=&quot;horizontal&quot; title=&quot;QUICK START&quot; -->`)">Copy Directive</button>
         </div>
       </div>
     </div>

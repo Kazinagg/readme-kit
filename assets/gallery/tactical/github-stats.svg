@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 192" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      :root {
+        --bg-glass: rgba(20, 14, 6, 0.88);
+        --bg-panel: rgba(30, 22, 10, 0.82);
+        --border-chassis: rgba(50, 36, 16, 0.85);
+        --primary: #F59E0B;
+        --accent: #EA580C;
+        --tertiary: #EF4444;
+        --title-front: #F59E0B;
+        --title-mid: #92400E;
+        --title-dark: #451A03;
+        --text-main: #FFFBEB;
+        --text-dim: #D97706;
+        --status: #10B981;
+        --warning: #F59E0B;
+        --grid-op: 0.08;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-glass: rgba(20, 14, 6, 0.88);
+          --bg-panel: rgba(30, 22, 10, 0.82);
+          --border-chassis: rgba(50, 36, 16, 0.85);
+          --primary: #F59E0B;
+          --accent: #EA580C;
+          --tertiary: #EF4444;
+          --title-front: #F59E0B;
+          --title-mid: #92400E;
+          --title-dark: #451A03;
+          --text-main: #FFFBEB;
+          --text-dim: #D97706;
+          --status: #10B981;
+          --warning: #F59E0B;
+          --grid-op: 0.08;
+        }
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg-glass: #FFFBEB;
+          --bg-panel: #FEF3C7;
+          --border-chassis: #FDE68A;
+          --primary: #B45309;
+          --accent: #C2410C;
+          --tertiary: #B91C1C;
+          --title-front: #B45309;
+          --title-mid: #78350F;
+          --title-dark: #451A03;
+          --text-main: #1F2937;
+          --text-dim: #6B7280;
+          --status: #15803D;
+          --warning: #B45309;
+          --grid-op: 0.10;
+        }
+      }
+      @media (hover: hover) {
+        .btn-hover:hover, a:hover polygon, a:hover rect {
+          filter: drop-shadow(0 0 6px var(--primary, #F59E0B));
+          cursor: pointer;
+          transition: filter 0.2s ease;
+        }
+      }
+
+
+    .font-px-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+
+    </style>
+  </defs>
+  <polygon points="1,2 849,2 849,180 839,190 11,190 1,180" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1.5"/>
+  <polygon points="1,2 15,2 1,16" fill="var(--primary)"/>
+  <polygon points="849,2 835,2 849,16" fill="var(--accent)"/>
+  <line x1="15" y1="189" x2="835" y2="189" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="6 3"/>
+  <text x="18" y="30" fill="var(--title-front)" font-size="12" font-weight="700" letter-spacing="0.5px" class="font-px-mono">▶ GITHUB STATS</text><text x="132.2" y="30" fill="var(--text-dim)" font-size="11" class="font-px-mono"> // @Kazinagg</text><rect x="776" y="17" width="56" height="18" fill="var(--bg-glass)" stroke="var(--accent)" stroke-width="1"/><text x="804.0" y="29" fill="var(--accent)" font-size="10" font-weight="700" text-anchor="middle" class="font-px-mono">RANK A</text>
+  <polygon points="25.0,58 214.66666666666666,58 214.66666666666666,105 207.66666666666666,112 18.0,112 18.0,65" fill="var(--bg-panel)" stroke="var(--primary)" stroke-width="1.5"/><polygon points="203.66666666666666,61 211.66666666666666,61 211.66666666666666,69" fill="var(--primary)"/><line x1="28.0" y1="111" x2="204.66666666666666" y2="111" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 2"/><text x="30.0" y="78" fill="var(--text-dim)" font-size="9" class="font-px-mono">TOTAL STARS</text><text x="30.0" y="100" fill="var(--primary)" font-size="16" font-weight="700" class="font-px-mono">276</text><polygon points="231.66666666666666,58 421.3333333333333,58 421.3333333333333,105 414.3333333333333,112 224.66666666666666,112 224.66666666666666,65" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1.2"/><polygon points="410.3333333333333,61 418.3333333333333,61 418.3333333333333,69" fill="var(--accent)"/><line x1="234.66666666666666" y1="111" x2="411.3333333333333" y2="111" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 2"/><text x="236.7" y="78" fill="var(--text-dim)" font-size="9" class="font-px-mono">COMMITS (1Y)</text><text x="236.7" y="100" fill="var(--text-main)" font-size="16" font-weight="700" class="font-px-mono">1.7k</text><polygon points="438.3333333333333,58 628.0,58 628.0,105 621.0,112 431.3333333333333,112 431.3333333333333,65" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1.2"/><polygon points="617.0,61 625.0,61 625.0,69" fill="var(--accent)"/><line x1="441.3333333333333" y1="111" x2="618.0" y2="111" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 2"/><text x="443.3" y="78" fill="var(--text-dim)" font-size="9" class="font-px-mono">PULL REQUESTS</text><text x="443.3" y="100" fill="var(--text-main)" font-size="16" font-weight="700" class="font-px-mono">107</text><polygon points="25.0,122 214.66666666666666,122 214.66666666666666,169 207.66666666666666,176 18.0,176 18.0,129" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1.2"/><polygon points="203.66666666666666,125 211.66666666666666,125 211.66666666666666,133" fill="var(--accent)"/><line x1="28.0" y1="175" x2="204.66666666666666" y2="175" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 2"/><text x="30.0" y="142" fill="var(--text-dim)" font-size="9" class="font-px-mono">ISSUES</text><text x="30.0" y="164" fill="var(--text-main)" font-size="16" font-weight="700" class="font-px-mono">84</text><polygon points="231.66666666666666,122 421.3333333333333,122 421.3333333333333,169 414.3333333333333,176 224.66666666666666,176 224.66666666666666,129" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1.2"/><polygon points="410.3333333333333,125 418.3333333333333,125 418.3333333333333,133" fill="var(--accent)"/><line x1="234.66666666666666" y1="175" x2="411.3333333333333" y2="175" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 2"/><text x="236.7" y="142" fill="var(--text-dim)" font-size="9" class="font-px-mono">PUBLIC REPOS</text><text x="236.7" y="164" fill="var(--text-main)" font-size="16" font-weight="700" class="font-px-mono">55</text><polygon points="438.3333333333333,122 628.0,122 628.0,169 621.0,176 431.3333333333333,176 431.3333333333333,129" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1.2"/><polygon points="617.0,125 625.0,125 625.0,133" fill="var(--accent)"/><line x1="441.3333333333333" y1="175" x2="618.0" y2="175" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 2"/><text x="443.3" y="142" fill="var(--text-dim)" font-size="9" class="font-px-mono">CURRENT STREAK</text><text x="443.3" y="164" fill="var(--text-main)" font-size="16" font-weight="700" class="font-px-mono">70d</text>
+  <polygon points="649,58 832,58 832,169 825,176 642,176 642,65" fill="var(--bg-panel)" stroke="var(--primary)" stroke-width="1.5"/><polygon points="821,61 829,61 829,69" fill="var(--primary)"/><line x1="652" y1="175" x2="822" y2="175" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 2"/>
+  <text x="737.0" y="82" fill="var(--accent)" font-size="9.5" font-weight="700" text-anchor="middle" class="font-px-mono">[DEV RANK]</text>
+  <text x="737.0" y="125.0" fill="var(--primary)" font-size="28" font-weight="700" text-anchor="middle" class="font-px-mono">A</text>
+  <rect x="673.5" y="141.0" width="10" height="8" fill="var(--primary)" stroke="var(--primary)" stroke-width="0.8"/><rect x="686.5" y="141.0" width="10" height="8" fill="var(--primary)" stroke="var(--primary)" stroke-width="0.8"/><rect x="699.5" y="141.0" width="10" height="8" fill="var(--primary)" stroke="var(--primary)" stroke-width="0.8"/><rect x="712.5" y="141.0" width="10" height="8" fill="var(--primary)" stroke="var(--primary)" stroke-width="0.8"/><rect x="725.5" y="141.0" width="10" height="8" fill="var(--primary)" stroke="var(--primary)" stroke-width="0.8"/><rect x="738.5" y="141.0" width="10" height="8" fill="var(--primary)" stroke="var(--primary)" stroke-width="0.8"/><rect x="751.5" y="141.0" width="10" height="8" fill="var(--primary)" stroke="var(--primary)" stroke-width="0.8"/><rect x="764.5" y="141.0" width="10" height="8" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="0.8"/><rect x="777.5" y="141.0" width="10" height="8" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="0.8"/><rect x="790.5" y="141.0" width="10" height="8" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="0.8"/>
+</svg>

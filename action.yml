@@ -1,5 +1,5 @@
 name: 'ReadmeKit Auto-Sync & Compiler'
-description: 'Compile readme-kit directives, auto-update GitHub stars and metrics, and generate adaptive vector SVG assets.'
+description: 'Compile readme-kit directives, auto-update GitHub stars, langs, stats, heatmap, badges, and generate adaptive vector SVG assets.'
 author: 'Kazinagg'
 branding:
   icon: 'layout'
@@ -19,7 +19,7 @@ inputs:
     required: false
     default: 'assets/generated'
   fetch-github:
-    description: 'Fetch live repo stats, star trajectory and profile info via GitHub API'
+    description: 'Fetch live repo stats, languages, account stats, heatmap, badges, star trajectory and profile info via GitHub API'
     required: false
     default: 'true'
   bust-cache:

@@ -86,6 +86,27 @@ from generator.components.repocard import (
     generate_repocard,
     resolve_repocard_items,
 )
+from generator.components.langs import (
+    generate_langs,
+    scan_local_languages,
+    parse_langs_items,
+    LANG_COLORS,
+)
+from generator.components.github_stats import (
+    generate_github_stats,
+    generate_heatmap,
+)
+from generator.components.mockup import generate_mockup
+from generator.components.navbar import (
+    generate_navbar,
+    generate_navbar_item,
+    parse_navbar_items,
+)
+from generator.components.badges import (
+    generate_badges,
+    resolve_badge_items,
+)
+from generator.components.steps import generate_steps
 
 __all__ = [
     # Themes
@@ -139,4 +160,17 @@ __all__ = [
     "generate_comparison",
     "generate_repocard",
     "resolve_repocard_items",
+    "generate_langs",
+    "scan_local_languages",
+    "parse_langs_items",
+    "LANG_COLORS",
+    "generate_github_stats",
+    "generate_heatmap",
+    "generate_mockup",
+    "generate_navbar",
+    "generate_navbar_item",
+    "parse_navbar_items",
+    "generate_badges",
+    "resolve_badge_items",
+    "generate_steps",
 ]

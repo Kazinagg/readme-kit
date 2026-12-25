@@ -1336,7 +1336,7 @@
       }
 
       // Container markdown body section
-      if (["window", "terminal", "quote", "filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard"].includes(type)) {
+      if (["window", "terminal", "quote", "filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard", "steps", "mockup", "showcase"].includes(type)) {
         sections.body.style.display = "flex";
       }
 
@@ -1548,7 +1548,7 @@
         if (badge) opening += ` badge="${badge}"`;
         if (username) opening += ` username="${username}"`;
         if (autoFetch) opening += ` auto_fetch="true"`;
-      } else if (["filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard"].includes(btype)) {
+      } else if (["filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard", "langs", "github-stats", "github_stats", "heatmap", "mockup", "showcase", "navbar", "badges", "steps"].includes(btype)) {
         const skipKeys = new Set(["style", "theme", "preset", "mode", "primary", "accent", "tertiary", "out"]);
         for (const [k, v] of Object.entries(origAttrs)) {
           if (!skipKeys.has(k) && v !== undefined && v !== "") {
@@ -1561,8 +1561,8 @@
       opening += ` -->`;
 
       const isContainerType = (
-        btype === "window" || btype === "terminal" || btype === "quote" || btype === "timeline" ||
-        ((btype === "metrics" || ["filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard"].includes(btype)) && innerBody)
+        btype === "window" || btype === "terminal" || btype === "quote" || btype === "timeline" || btype === "steps" ||
+        ((btype === "metrics" || ["filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard", "mockup", "showcase"].includes(btype)) && innerBody)
       );
       if (isContainerType) {
         return `${opening}\n${innerBody}\n<!-- /pixel-kit:${btype} -->`;
@@ -1845,7 +1845,7 @@
         params.set("status", document.getElementById("inp-profile-status").value.trim() || "AVAILABLE FOR HIRE");
         params.set("location", document.getElementById("inp-profile-location").value.trim() || "REMOTE // UTC+3");
         params.set("badge", document.getElementById("inp-profile-badge").value.trim() || "LEVEL_99");
-      } else if (["filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard"].includes(btype)) {
+      } else if (["filetree", "features", "bento", "flow", "architecture", "benchmark", "comparison", "repocard", "langs", "github-stats", "github_stats", "heatmap", "mockup", "showcase", "navbar", "badges", "steps"].includes(btype)) {
         const bodyEl = document.getElementById("txt-body");
         if (bodyEl && bodyEl.value.trim()) params.set("body", bodyEl.value);
         const origAttrs = (currentEditingBlockOriginal && currentEditingBlockOriginal.attrs) ? currentEditingBlockOriginal.attrs : {};
@@ -2285,8 +2285,64 @@
         name: "Repo Showcase Cards",
         category: "social",
         catName: "Profiles & Social",
-        desc: "Modern GitHub pinned repository cards with language dots, stars, forks, and optional auto-fetch.",
+        desc: "GitHub pinned repository cards with language dots, stars, forks, and optional auto-fetch.",
         snippet: '<!-- readme-kit:repocard style="modern" columns="2" -->\n- repo="Kazinagg/readme-kit" desc="Modular SVG design system for GitHub READMEs." lang="Python" stars="1.6k" forks="142" license="MIT"\n- repo="astral-sh/uv" desc="An extremely fast Python package manager in Rust." lang="Rust" stars="45k" forks="1.2k" license="Apache-2.0"\n<!-- /readme-kit:repocard -->'
+      },
+      {
+        id: "langs",
+        name: "Language Breakdown Bar",
+        category: "metrics",
+        catName: "Metrics & Status",
+        desc: "Segmented repository language bar with legend from GitHub API, local scan, or manual ratios.",
+        snippet: '<!-- readme-kit:langs title="LANGUAGES" items="Python:64.2,TypeScript:21.5,CSS:8.8,HTML:5.5" -->'
+      },
+      {
+        id: "github-stats",
+        name: "GitHub Account Stats",
+        category: "social",
+        catName: "Profiles & Social",
+        desc: "Static SVG replacement for github-readme-stats with rank ring and offline fallback.",
+        snippet: '<!-- readme-kit:github-stats username="Kazinagg" title="GITHUB STATS" auto_fetch="true" -->'
+      },
+      {
+        id: "heatmap",
+        name: "Contribution Heatmap",
+        category: "social",
+        catName: "Profiles & Social",
+        desc: "Weeks × 7 activity grid with month/day labels and Less→More legend.",
+        snippet: '<!-- readme-kit:heatmap username="Kazinagg" title="CONTRIBUTION HEATMAP" weeks="26" -->'
+      },
+      {
+        id: "mockup",
+        name: "Screenshot Mockup Frame",
+        category: "containers",
+        catName: "Containers",
+        desc: "Browser, terminal, Polaroid, or Before/After frame around screenshots or demos.",
+        snippet: '<!-- readme-kit:mockup type="browser" url="https://app.example.com" image="docs/demo.png" caption="Live Studio Preview" -->'
+      },
+      {
+        id: "navbar",
+        name: "Navigation / i18n Bar",
+        category: "badges",
+        catName: "Navigation & Badges",
+        desc: "Clickable quick-links anchor bar or i18n language switcher (* marks active).",
+        snippet: '<!-- readme-kit:navbar items="Overview:#overview,Install:#install,Docs:https://example.com,FAQ:#faq" -->'
+      },
+      {
+        id: "badges",
+        name: "Auto Badge Strip",
+        category: "badges",
+        catName: "Navigation & Badges",
+        desc: "Aligned strip of GitHub stats and custom badges with optional clickable output.",
+        snippet: '<!-- readme-kit:badges repo="Kazinagg/readme-kit" items="stars,forks,version,license" clickable="true" -->'
+      },
+      {
+        id: "steps",
+        name: "Quick Start Stepper",
+        category: "containers",
+        catName: "Containers",
+        desc: "Numbered horizontal or vertical setup steps with recessed command strips.",
+        snippet: '<!-- readme-kit:steps layout="horizontal" title="QUICK START" -->\n- num="01" title="Install" cmd="pip install readme-kit"\n- num="02" title="Init" cmd="readme-kit init --type modern"\n- num="03" title="Compile" cmd="readme-kit compile README.template.md"\n<!-- /readme-kit:steps -->'
       }
     ];
 

@@ -27,6 +27,13 @@ from generator.engine import (
     generate_benchmark,
     generate_comparison,
     generate_repocard,
+    generate_langs,
+    generate_github_stats,
+    generate_heatmap,
+    generate_mockup,
+    generate_navbar,
+    generate_badges,
+    generate_steps,
 )
 from generator.themes import normalize_style_and_theme
 
@@ -277,6 +284,106 @@ def handle_render_request(handler, query: Dict[str, list]) -> None:
                     repos=query.get("repos", [None])[0] or (repo if repo else None),
                     columns=cols_val if cols_val and 1 <= cols_val <= 3 else 2,
                     auto_fetch=False,
+                    **common_kw,
+                )
+        elif btype in ("langs", "github-stats", "github_stats", "heatmap", "mockup", "showcase", "navbar", "badges", "steps"):
+            from generator.compiler import parse_directive_attrs
+
+            def _parse_lines_t2(raw_text, prefixes=()):
+                out = []
+                for line in (raw_text or "").splitlines():
+                    line = line.strip()
+                    if not line:
+                        continue
+                    if line.startswith(("-", "*")):
+                        line = line[1:].strip()
+                    for pfx in prefixes:
+                        if line.lower().startswith(pfx):
+                            rest = line[len(pfx):]
+                            if not rest or rest[0].isspace():
+                                line = rest.strip()
+                                break
+                    ia = parse_directive_attrs(line)
+                    if ia:
+                        out.append(ia)
+                return out
+
+            common_kw = dict(style=style, theme=theme, mode=mode, preset=preset, primary=primary, accent=accent, tertiary=tertiary)
+            if btype == "langs":
+                lim_s = query.get("limit", ["6"])[0]
+                svg = generate_langs(
+                    items=items or None,
+                    repo=repo,
+                    path=query.get("path", [None])[0],
+                    auto_fetch=False,
+                    limit=int(lim_s) if lim_s and lim_s.isdigit() else 6,
+                    title=title or "LANGUAGES",
+                    subtitle=subtitle or None,
+                    **common_kw,
+                )
+            elif btype in ("github-stats", "github_stats"):
+                uname = query.get("username", [None])[0] or query.get("user", ["Kazinagg"])[0]
+                svg = generate_github_stats(
+                    username=uname,
+                    title=title or "GITHUB STATS",
+                    auto_fetch=False,
+                    rank=query.get("rank", [None])[0],
+                    stars=query.get("stars", [None])[0],
+                    commits=query.get("commits", [None])[0],
+                    prs=query.get("prs", [None])[0],
+                    issues=query.get("issues", [None])[0],
+                    repos=query.get("repos", [None])[0],
+                    streak=query.get("streak", [None])[0],
+                    **common_kw,
+                )
+            elif btype == "heatmap":
+                uname = query.get("username", [None])[0] or query.get("user", ["Kazinagg"])[0]
+                wk_s = query.get("weeks", ["26"])[0]
+                svg = generate_heatmap(
+                    username=uname,
+                    title=title or "CONTRIBUTION HEATMAP",
+                    weeks=int(wk_s) if wk_s and wk_s.isdigit() else 26,
+                    auto_fetch=False,
+                    total=query.get("total", [None])[0],
+                    streak=query.get("streak", [None])[0],
+                    **common_kw,
+                )
+            elif btype in ("mockup", "showcase"):
+                mtype = query.get("type", [None])[0] or query.get("mockup_type", ["browser"])[0]
+                svg = generate_mockup(
+                    mockup_type=mtype,
+                    url=query.get("url", ["https://app.example.com"])[0],
+                    title=title or None,
+                    caption=query.get("caption", [subtitle or ""])[0],
+                    before_label=query.get("before_label", ["BEFORE"])[0],
+                    after_label=query.get("after_label", ["AFTER"])[0],
+                    part=query.get("part", ["full"])[0],
+                    **common_kw,
+                )
+            elif btype == "navbar":
+                ntype = query.get("type", [None])[0] or query.get("nav_type", ["links"])[0]
+                svg = generate_navbar(
+                    items=items or None,
+                    nav_type=ntype,
+                    title=title or None,
+                    **common_kw,
+                )
+            elif btype == "badges":
+                svg = generate_badges(
+                    items=items or None,
+                    repo=repo or "Kazinagg/readme-kit",
+                    auto_fetch=False,
+                    chip_type=chip_type,
+                    align=query.get("align", ["center"])[0],
+                    **common_kw,
+                )
+            else:  # steps
+                parsed = _parse_lines_t2(body or items, ("step", "item"))
+                svg = generate_steps(
+                    items=parsed or None,
+                    layout=query.get("layout", ["horizontal"])[0],
+                    title=title or "QUICK START",
+                    subtitle=subtitle or None,
                     **common_kw,
                 )
         else:

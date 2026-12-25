@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 54" width="100%" height="100%" shape-rendering="crispEdges">
+  <defs>
+    <style>
+      
+      :root {
+        --bg-glass: rgba(20, 14, 6, 0.88);
+        --bg-panel: rgba(30, 22, 10, 0.82);
+        --border-chassis: rgba(50, 36, 16, 0.85);
+        --primary: #F59E0B;
+        --accent: #EA580C;
+        --tertiary: #EF4444;
+        --title-front: #F59E0B;
+        --title-mid: #92400E;
+        --title-dark: #451A03;
+        --text-main: #FFFBEB;
+        --text-dim: #D97706;
+        --status: #10B981;
+        --warning: #F59E0B;
+        --grid-op: 0.08;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-glass: rgba(20, 14, 6, 0.88);
+          --bg-panel: rgba(30, 22, 10, 0.82);
+          --border-chassis: rgba(50, 36, 16, 0.85);
+          --primary: #F59E0B;
+          --accent: #EA580C;
+          --tertiary: #EF4444;
+          --title-front: #F59E0B;
+          --title-mid: #92400E;
+          --title-dark: #451A03;
+          --text-main: #FFFBEB;
+          --text-dim: #D97706;
+          --status: #10B981;
+          --warning: #F59E0B;
+          --grid-op: 0.08;
+        }
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg-glass: #FFFBEB;
+          --bg-panel: #FEF3C7;
+          --border-chassis: #FDE68A;
+          --primary: #B45309;
+          --accent: #C2410C;
+          --tertiary: #B91C1C;
+          --title-front: #B45309;
+          --title-mid: #78350F;
+          --title-dark: #451A03;
+          --text-main: #1F2937;
+          --text-dim: #6B7280;
+          --status: #15803D;
+          --warning: #B45309;
+          --grid-op: 0.10;
+        }
+      }
+      @media (hover: hover) {
+        .btn-hover:hover, a:hover polygon, a:hover rect {
+          filter: drop-shadow(0 0 6px var(--primary, #F59E0B));
+          cursor: pointer;
+          transition: filter 0.2s ease;
+        }
+      }
+
+
+    .font-px-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+
+    </style>
+
+  </defs>
+  <rect x="1" y="1" width="848" height="52" fill="var(--bg-glass)" stroke="var(--border-chassis)" stroke-width="1"/><rect x="1" y="1" width="5" height="5" fill="var(--primary)"/><rect x="844" y="48" width="5" height="5" fill="var(--primary)"/>
+  <g transform="translate(238.5, 12.0)"><polygon points="5,1 93,1 93,25 89,29 1,29 1,5" fill="var(--primary)" fill-opacity="0.18" stroke="var(--primary)" stroke-width="1.3"/><text x="47.0" y="18.6" fill="var(--primary)" font-size="10.5" font-weight="700" text-anchor="middle" class="font-px-mono">[ OVERVIEW ]</text></g><text x="342.5" y="30.5" fill="var(--primary)" font-size="10" text-anchor="middle" class="font-px-mono">//</text><g transform="translate(352.5, 12.0)"><polygon points="5,1 87,1 87,25 83,29 1,29 1,5" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1"/><text x="44.0" y="18.6" fill="var(--text-dim)" font-size="10.5" font-weight="700" text-anchor="middle" class="font-px-mono">[ INSTALL ]</text></g><text x="450.5" y="30.5" fill="var(--primary)" font-size="10" text-anchor="middle" class="font-px-mono">//</text><g transform="translate(460.5, 12.0)"><polygon points="5,1 68,1 68,25 64,29 1,29 1,5" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1"/><text x="34.5" y="18.6" fill="var(--text-dim)" font-size="10.5" font-weight="700" text-anchor="middle" class="font-px-mono">[ DOCS ]</text></g><text x="539.5" y="30.5" fill="var(--primary)" font-size="10" text-anchor="middle" class="font-px-mono">//</text><g transform="translate(549.5, 12.0)"><polygon points="5,1 61,1 61,25 57,29 1,29 1,5" fill="var(--bg-panel)" stroke="var(--border-chassis)" stroke-width="1"/><text x="31.0" y="18.6" fill="var(--text-dim)" font-size="10.5" font-weight="700" text-anchor="middle" class="font-px-mono">[ FAQ ]</text></g>
+</svg>

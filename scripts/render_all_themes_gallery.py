@@ -309,6 +309,75 @@ BLOCK_DEFINITIONS = [
         "category": "Tier 1 Blocks",
         "directive": '<!-- readme-kit:repocard columns="2" -->',
         "generate": lambda s, t: engine.generate_repocard(style=s, theme=t, columns=2, width=850)
+    },
+    {
+        "id": "langs",
+        "name": "Language Breakdown",
+        "category": "Metrics & Status",
+        "directive": '<!-- readme-kit:langs title="LANGUAGES" items="Python:64.2,TypeScript:21.5,CSS:8.8,HTML:5.5" -->',
+        "generate": lambda s, t: engine.generate_langs(
+            style=s, theme=t,
+            items="Python:64.2,TypeScript:21.5,CSS:8.8,HTML:5.5",
+            title="LANGUAGES", subtitle="Kazinagg/readme-kit", width=850
+        )
+    },
+    {
+        "id": "github-stats",
+        "name": "GitHub Stats Card",
+        "category": "GitHub Social",
+        "directive": '<!-- readme-kit:github-stats username="Kazinagg" title="GITHUB STATS" -->',
+        "generate": lambda s, t: engine.generate_github_stats(
+            style=s, theme=t, username="Kazinagg", title="GITHUB STATS", width=850
+        )
+    },
+    {
+        "id": "heatmap",
+        "name": "Contribution Heatmap",
+        "category": "GitHub Social",
+        "directive": '<!-- readme-kit:heatmap username="Kazinagg" weeks="26" title="CONTRIBUTION HEATMAP" -->',
+        "generate": lambda s, t: engine.generate_heatmap(
+            style=s, theme=t, username="Kazinagg", weeks=26, title="CONTRIBUTION HEATMAP", width=850
+        )
+    },
+    {
+        "id": "mockup",
+        "name": "Screenshot Mockup",
+        "category": "Containers",
+        "directive": '<!-- readme-kit:mockup type="browser" url="https://readme-kit.dev" caption="Live Studio Preview" -->',
+        "generate": lambda s, t: engine.generate_mockup(
+            style=s, theme=t, mockup_type="browser", url="https://readme-kit.dev",
+            caption="Live Studio Preview", part="full", width=850
+        )
+    },
+    {
+        "id": "navbar",
+        "name": "Navigation Bar",
+        "category": "Navigation",
+        "directive": '<!-- readme-kit:navbar items="Overview*:#overview,Install:#install,Docs:https://example.com,FAQ:#faq" -->',
+        "generate": lambda s, t: engine.generate_navbar(
+            style=s, theme=t,
+            items="Overview*:#overview,Install:#install,Docs:https://example.com,FAQ:#faq",
+            width=850
+        )
+    },
+    {
+        "id": "badges",
+        "name": "Auto Badge Strip",
+        "category": "Badges",
+        "directive": '<!-- readme-kit:badges repo="Kazinagg/readme-kit" items="stars,forks,version,license,docs:ready" -->',
+        "generate": lambda s, t: engine.generate_badges(
+            style=s, theme=t, repo="Kazinagg/readme-kit",
+            items="stars,forks,version,license,docs:ready", width=850
+        )
+    },
+    {
+        "id": "steps",
+        "name": "Quick Start Steps",
+        "category": "Containers",
+        "directive": '<!-- readme-kit:steps layout="horizontal" title="QUICK START" -->',
+        "generate": lambda s, t: engine.generate_steps(
+            style=s, theme=t, layout="horizontal", title="QUICK START", width=850
+        )
     }
 ]
 

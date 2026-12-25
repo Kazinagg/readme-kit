@@ -1,6 +1,6 @@
-# Полный реестр компонентов ReadmeKit (22 типа блоков)
+# Полный реестр компонентов ReadmeKit (29 типов блоков)
 
-Документ содержит полный перечень всех 22 компонентов генератора, их директивы разметки, атрибуты и визуальные особенности во всех 5 канонических темах дизайн-системы.
+Документ содержит полный перечень всех 29 компонентов генератора, их директивы разметки, атрибуты и визуальные особенности во всех 5 канонических темах дизайн-системы.
 
 ---
 
@@ -55,6 +55,13 @@
 | 20 | `benchmark` | `generate_benchmark` | Бар-чарт бенчмарков | Cyberpunk / Tactical / Minimal / Modern / Sketch |
 | 21 | `comparison` | `generate_comparison` | Матрица сравнения | Cyberpunk / Tactical / Minimal / Modern / Sketch |
 | 22 | `repocard` | `generate_repocard` | Карточки репозиториев | Cyberpunk / Tactical / Minimal / Modern / Sketch |
+| 23 | `langs` | `generate_langs` | Распределение языков | Cyberpunk / Tactical / Minimal / Modern / Sketch |
+| 24 | `github-stats` | `generate_github_stats` | Статистика аккаунта | Cyberpunk / Tactical / Minimal / Modern / Sketch |
+| 25 | `heatmap` | `generate_heatmap` | Тепловая карта активности | Cyberpunk / Tactical / Minimal / Modern / Sketch |
+| 26 | `mockup` (`showcase`) | `generate_mockup` | Рамка скриншотов / демо | Cyberpunk / Tactical / Minimal / Modern / Sketch |
+| 27 | `navbar` | `generate_navbar` / `generate_navbar_item` | Панель навигации / i18n | Cyberpunk / Tactical / Minimal / Modern / Sketch |
+| 28 | `badges` | `generate_badges` | Групповая лента бейджей | Cyberpunk / Tactical / Minimal / Modern / Sketch |
+| 29 | `steps` | `generate_steps` | Пошаговый Quick Start | Cyberpunk / Tactical / Minimal / Modern / Sketch |
 
 ---
 
@@ -363,3 +370,55 @@
 ```
 - Или контейнерная форма со строками `- repo="owner/name" desc="..." lang="Python" stars="1.6k" forks="142" license="MIT"`.
 - **Параметры**: `repos`, `columns` (1–3), `auto_fetch` (`true`/`false` с офлайн-фолбэком), `clickable` (отдельный SVG в `<a href>` на каждую карточку).
+
+### 23. `langs` — Полоса распределения языков (Language Breakdown Bar)
+```html
+<!-- readme-kit:langs repo="Kazinagg/readme-kit" auto_fetch="true" limit="6" title="LANGUAGES" -->
+<!-- или локальный скан / ручной ввод: -->
+<!-- readme-kit:langs path="." limit="6" title="LANGUAGES" -->
+<!-- readme-kit:langs items="Python:64.2,TypeScript:21.5,CSS:8.8,HTML:5.5" -->
+```
+- **Параметры**: `items`, `repo`, `path` (с песочницей `root_dir`), `auto_fetch`, `limit` (хвост группируется в `Other`), `title`, `subtitle`.
+
+### 24. `github-stats` — Статистика аккаунта GitHub
+```html
+<!-- readme-kit:github-stats username="Kazinagg" auto_fetch="true" title="GITHUB STATS" -->
+```
+- **Параметры**: `username`/`user`, `title`, `auto_fetch` (REST + GraphQL при `GITHUB_TOKEN`, детерминированный офлайн-фолбэк), ручные оверрайды `stars`, `commits`, `prs`, `issues`, `repos`, `streak`, `rank`.
+
+### 25. `heatmap` — Тепловая карта активности (Contribution Heatmap)
+```html
+<!-- readme-kit:heatmap username="Kazinagg" weeks="26" title="CONTRIBUTION HEATMAP" auto_fetch="true" -->
+```
+- **Параметры**: `username`/`user`, `weeks` (12–52, по умолчанию 26), `auto_fetch`, ручные оверрайды `total`, `streak`.
+
+### 26. `mockup` (алиас `showcase`) — Рамка для скриншотов и демо
+```html
+<!-- readme-kit:mockup type="browser" url="https://app.example.com" image="docs/demo.png" caption="Live Studio" -->
+<!-- readme-kit:mockup type="before-after" before="old.png" after="new.png" before_label="BEFORE" after_label="AFTER" -->
+```
+- Поддерживает контейнерную форму (`<!-- readme-kit:mockup ... --> ... <!-- /readme-kit:mockup -->`) и режимы `browser` / `terminal` / `before-after`.
+- **Совместимость с GitHub Camo**: в компиляторе оборачивает реальные `<img>` в HTML-таблицу с верхним/нижним SVG-кэпом; в CLI / MCP / Studio / Gallery рендерится цельный векторный превью-SVG (`part="full"`).
+
+### 27. `navbar` — Панель навигации и переключатель языков (i18n)
+```html
+<!-- readme-kit:navbar items="Overview*:#overview,Install:#install,Docs:https://example.com,FAQ:#faq" -->
+<!-- readme-kit:navbar type="i18n" items="EN*:README.md,RU:README.ru.md,中文:README.zh.md" -->
+```
+- `*` отмечает активный пункт. По умолчанию `clickable="true"` (компилятор эмитит отдельные `<a href><img/></a>`); `clickable="false"` рендерит цельную полосу.
+
+### 28. `badges` — Групповая лента бейджей (Auto Badge Strip)
+```html
+<!-- readme-kit:badges repo="Kazinagg/readme-kit" items="stars,forks,version,license,docs:ready" clickable="true" -->
+```
+- Поддерживает встроенные GitHub-метрики (`stars`, `forks`, `version`, `release`, `license`, `issues`, `watchers`) и кастомные пары `label:value:url` / `label:value`.
+
+### 29. `steps` — Пошаговый Quick Start (Numbered Stepper)
+```html
+<!-- readme-kit:steps layout="horizontal" title="QUICK START" -->
+- num="01" title="Install" cmd="pip install readme-kit" desc="Zero-dependency package"
+- num="02" title="Init" cmd="readme-kit init --type modern" desc="Scaffold template"
+- num="03" title="Compile" cmd="readme-kit compile README.template.md" desc="Generate SVGs"
+<!-- /readme-kit:steps -->
+```
+- Режим `horizontal` поддерживает до 4 шагов в ряд (при >4 автоматически переключается в `vertical`).

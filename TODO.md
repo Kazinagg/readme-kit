@@ -592,5 +592,5 @@
 - [x] **Интеграция**: компилятор, CLI, MCP-сервер, HUD Studio (рендер API + каталог), тесты (`tests/test_v7_modern_tier1.py`), синхронизация skill-копии, документация, шаблоны и галерея `assets/gallery/tier1-modern.html`.
 - [x] **Порт на Pixel (`cyberpunk`, `tactical`, `minimal`) и Sketch (`rough-doodle`)**: все 6 блоков Tier 1 реализованы с нативной геометрией для всех 5 канонических тем (общие Pixel/Sketch-хелперы в `base.py`), обновлена полная галерея `assets/gallery/` (22 блока × 5 тем).
 - [x] **Фикс SVG `<circle y=` → `cy=`**: исправлены индикаторы статуса в `timeline.py` и `social.py` + добавлен регрессионный тест.
-- [ ] **Следующий шаг**: отдельные формы-инспекторы для Tier-1 блоков в HUD Studio и стиль Corporate/Academic (v7.x).
+- [ ] **Следующий шаг**: отдельные формы-инспекторы для Tier-1 блоков в HUD Studio, стиль Corporate/Academic (v7.x) и блоки Tier 2 / Tier 3 — подробный план вынесен в [TODO_TIERS.md](TODO_TIERS.md).
 

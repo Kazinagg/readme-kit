@@ -42,6 +42,13 @@ from generator.engine import (
     generate_benchmark,
     generate_comparison,
     generate_repocard,
+    generate_langs,
+    generate_github_stats,
+    generate_heatmap,
+    generate_mockup,
+    generate_navbar,
+    generate_badges,
+    generate_steps,
     validate_svg
 )
 from generator.themes import normalize_style_and_theme, VALID_STYLES
@@ -756,7 +763,7 @@ def build_parser():
         return json.loads(raw)
 
     def _add_common(p):
-        p.add_argument("--style", choices=style_choices, default="modern", help="Geometry style (modern; pixel/sketch warn and fallback)")
+        p.add_argument("--style", choices=style_choices, default="modern", help="Geometry style (modern, pixel, sketch)")
         p.add_argument("--theme", help="Color palette theme")
         p.add_argument("--mode", choices=mode_choices, default="auto", help="Theme mode")
         p.add_argument("--preset", help="Named palette preset or path to JSON")
@@ -874,6 +881,141 @@ def build_parser():
     p_rpc.add_argument("--columns", type=int, default=2, help="Number of columns (1-3)")
     p_rpc.add_argument("--fetch-github", action="store_true", help="Hydrate missing fields from GitHub API")
     p_rpc.set_defaults(func=cmd_repocard)
+
+    # TIER-2 CLI SUBCOMMANDS
+    def cmd_langs(args):
+        style, theme = normalize_style_and_theme(getattr(args, "style", None), getattr(args, "theme", None))
+        handle_cli_output(args, generate_langs, {
+            "items": args.items, "repo": args.repo, "path": args.path,
+            "auto_fetch": args.fetch_github, "limit": args.limit,
+            "title": args.title, "subtitle": args.subtitle,
+            "width": args.width, "style": style, "theme": theme,
+            "primary": args.primary, "accent": args.accent, "preset": args.preset,
+        }, f"langs-{theme}")
+
+    p_lng = subparsers.add_parser("langs", help="Generate language breakdown bar SVG")
+    _add_common(p_lng)
+    p_lng.add_argument("--items", help="CSV 'Python:68.4,TypeScript:18.2,...'")
+    p_lng.add_argument("--repo", help="GitHub repo 'owner/repo'")
+    p_lng.add_argument("--path", help="Local directory to scan")
+    p_lng.add_argument("--limit", type=int, default=6, help="Max languages (tail grouped into Other)")
+    p_lng.add_argument("--title", default="LANGUAGES", help="Header title")
+    p_lng.add_argument("--subtitle", help="Optional subtitle")
+    p_lng.add_argument("--fetch-github", action="store_true", help="Fetch repo languages from GitHub API")
+    p_lng.set_defaults(func=cmd_langs)
+
+    def cmd_github_stats(args):
+        style, theme = normalize_style_and_theme(getattr(args, "style", None), getattr(args, "theme", None))
+        handle_cli_output(args, generate_github_stats, {
+            "username": args.username, "title": args.title, "auto_fetch": args.fetch_github,
+            "rank": args.rank, "stars": args.stars, "commits": args.commits,
+            "prs": args.prs, "issues": args.issues, "repos": args.repos, "streak": args.streak,
+            "width": args.width, "style": style, "theme": theme,
+            "primary": args.primary, "accent": args.accent, "preset": args.preset,
+        }, f"github-stats-{theme}")
+
+    p_ghs = subparsers.add_parser("github-stats", help="Generate GitHub account stats card SVG")
+    _add_common(p_ghs)
+    p_ghs.add_argument("--username", default="Kazinagg", help="GitHub username")
+    p_ghs.add_argument("--title", default="GITHUB STATS", help="Header title")
+    p_ghs.add_argument("--rank", help="Manual rank override (e.g. S+, A+)")
+    p_ghs.add_argument("--stars", help="Manual stars override")
+    p_ghs.add_argument("--commits", help="Manual commits override")
+    p_ghs.add_argument("--prs", help="Manual PRs override")
+    p_ghs.add_argument("--issues", help="Manual issues override")
+    p_ghs.add_argument("--repos", help="Manual repos override")
+    p_ghs.add_argument("--streak", help="Manual streak override")
+    p_ghs.add_argument("--fetch-github", action="store_true", help="Fetch live stats from GitHub API")
+    p_ghs.set_defaults(func=cmd_github_stats)
+
+    def cmd_heatmap(args):
+        style, theme = normalize_style_and_theme(getattr(args, "style", None), getattr(args, "theme", None))
+        handle_cli_output(args, generate_heatmap, {
+            "username": args.username, "title": args.title, "weeks": args.weeks,
+            "auto_fetch": args.fetch_github, "total": args.total, "streak": args.streak,
+            "width": args.width, "style": style, "theme": theme,
+            "primary": args.primary, "accent": args.accent, "preset": args.preset,
+        }, f"heatmap-{theme}")
+
+    p_hmp = subparsers.add_parser("heatmap", help="Generate contribution heatmap SVG")
+    _add_common(p_hmp)
+    p_hmp.add_argument("--username", default="Kazinagg", help="GitHub username")
+    p_hmp.add_argument("--title", default="CONTRIBUTION HEATMAP", help="Header title")
+    p_hmp.add_argument("--weeks", type=int, default=26, help="Number of weeks (12-52)")
+    p_hmp.add_argument("--total", help="Manual total override")
+    p_hmp.add_argument("--streak", help="Manual streak override")
+    p_hmp.add_argument("--fetch-github", action="store_true", help="Fetch contributions from GitHub API")
+    p_hmp.set_defaults(func=cmd_heatmap)
+
+    def cmd_mockup(args):
+        style, theme = normalize_style_and_theme(getattr(args, "style", None), getattr(args, "theme", None))
+        handle_cli_output(args, generate_mockup, {
+            "mockup_type": args.type, "url": args.url, "title": args.title,
+            "caption": args.caption, "before_label": args.before_label, "after_label": args.after_label,
+            "part": args.part, "width": args.width, "style": style, "theme": theme,
+            "primary": args.primary, "accent": args.accent, "preset": args.preset,
+        }, f"mockup-{theme}")
+
+    p_mkp = subparsers.add_parser("mockup", help="Generate browser, terminal, or before/after mockup frame SVG")
+    _add_common(p_mkp)
+    p_mkp.add_argument("--type", choices=["browser", "terminal", "before-after"], default="browser")
+    p_mkp.add_argument("--url", default="https://app.example.com", help="Address bar URL")
+    p_mkp.add_argument("--title", help="Window title override")
+    p_mkp.add_argument("--caption", default="", help="Bottom caption text")
+    p_mkp.add_argument("--before-label", default="BEFORE")
+    p_mkp.add_argument("--after-label", default="AFTER")
+    p_mkp.add_argument("--part", choices=["full", "top", "bottom", "ba-header"], default="full")
+    p_mkp.set_defaults(func=cmd_mockup)
+
+    def cmd_navbar(args):
+        style, theme = normalize_style_and_theme(getattr(args, "style", None), getattr(args, "theme", None))
+        handle_cli_output(args, generate_navbar, {
+            "items": args.items, "nav_type": args.type, "title": args.title,
+            "width": args.width, "style": style, "theme": theme,
+            "primary": args.primary, "accent": args.accent, "preset": args.preset,
+        }, f"navbar-{theme}")
+
+    p_nav = subparsers.add_parser("navbar", help="Generate navigation / i18n bar SVG")
+    _add_common(p_nav)
+    p_nav.add_argument("--items", help="CSV 'Overview:#overview,Docs:https://example.com' (suffix * for active)")
+    p_nav.add_argument("--type", choices=["links", "i18n"], default="links")
+    p_nav.add_argument("--title", help="Optional title")
+    p_nav.set_defaults(func=cmd_navbar)
+
+    def cmd_badges(args):
+        style, theme = normalize_style_and_theme(getattr(args, "style", None), getattr(args, "theme", None))
+        handle_cli_output(args, generate_badges, {
+            "items": args.items, "repo": args.repo, "auto_fetch": args.fetch_github,
+            "chip_type": args.type, "align": args.align,
+            "width": args.width, "style": style, "theme": theme,
+            "primary": args.primary, "accent": args.accent, "preset": args.preset,
+        }, f"badges-{theme}")
+
+    p_bdg = subparsers.add_parser("badges", help="Generate auto badge strip SVG")
+    _add_common(p_bdg)
+    p_bdg.add_argument("--items", help="CSV stats or custom 'label:value:url'")
+    p_bdg.add_argument("--repo", default="Kazinagg/readme-kit", help="GitHub repo 'owner/repo'")
+    p_bdg.add_argument("--type", choices=["closed", "decay", "pulse"], default="closed")
+    p_bdg.add_argument("--align", choices=["left", "center", "right"], default="center")
+    p_bdg.add_argument("--fetch-github", action="store_true", help="Fetch live badge stats from GitHub API")
+    p_bdg.set_defaults(func=cmd_badges)
+
+    def cmd_steps(args):
+        style, theme = normalize_style_and_theme(getattr(args, "style", None), getattr(args, "theme", None))
+        handle_cli_output(args, generate_steps, {
+            "items": _load_json_or_none(args.items), "layout": args.layout,
+            "title": args.title, "subtitle": args.subtitle,
+            "width": args.width, "style": style, "theme": theme,
+            "primary": args.primary, "accent": args.accent, "preset": args.preset,
+        }, f"steps-{theme}")
+
+    p_stp = subparsers.add_parser("steps", help="Generate numbered Quick Start stepper SVG")
+    _add_common(p_stp)
+    p_stp.add_argument("--items", help="JSON string or path to JSON list of {num,title,cmd,desc}")
+    p_stp.add_argument("--layout", choices=["horizontal", "vertical"], default="horizontal")
+    p_stp.add_argument("--title", default="QUICK START", help="Header title")
+    p_stp.add_argument("--subtitle", help="Optional subtitle")
+    p_stp.set_defaults(func=cmd_steps)
 
     return parser
 

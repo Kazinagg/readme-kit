@@ -50,6 +50,16 @@ from generator.engine import (
     generate_comparison,
     generate_repocard,
     resolve_repocard_items,
+    generate_langs,
+    generate_github_stats,
+    generate_heatmap,
+    generate_mockup,
+    generate_navbar,
+    generate_navbar_item,
+    parse_navbar_items,
+    generate_badges,
+    resolve_badge_items,
+    generate_steps,
     validate_svg,
     escape_xml
 )
@@ -1375,6 +1385,278 @@ class MarkdownCompiler:
             lambda m: _emit_repocards(parse_directive_attrs(m.group(1)), repos=parse_directive_attrs(m.group(1)).get("repos")),
             text,
         )
+
+        # ---------------------------------------------------------------
+        # 21. TIER-2 BLOCKS: MOCKUP / SHOWCASE (Container FIRST, then Standalone)
+        # ---------------------------------------------------------------
+        def _emit_mockup(attrs, inner_content=None):
+            style, theme = normalize_style_and_theme(attrs.get("style"), attrs.get("theme"))
+            mtype = (attrs.get("type") or attrs.get("mockup_type") or "browser").lower().replace("_", "-")
+            url = attrs.get("url") or "https://app.example.com"
+            title = attrs.get("title")
+            caption = attrs.get("caption", "")
+            before_label = attrs.get("before_label", "BEFORE")
+            after_label = attrs.get("after_label", "AFTER")
+            base_w = int(attrs["width"]) if attrs.get("width", "").isdigit() else 850
+            common_kw = {
+                "mockup_type": mtype, "url": url, "title": title, "caption": caption,
+                "before_label": before_label, "after_label": after_label, "width": base_w,
+                "style": style, "theme": theme,
+                "primary": attrs.get("primary"), "accent": attrs.get("accent"), "preset": attrs.get("preset"),
+                "tertiary": attrs.get("tertiary"),
+            }
+            sub_attrs = {k: v for k, v in attrs.items() if k != "out"}
+
+            if inner_content is not None:
+                top_svg = self._render_asset_markup(generate_mockup, dict(common_kw, part="top"), sub_attrs, f"mockup-top-{theme}", alt=title or url, is_full_width=True)
+                bot_svg = self._render_asset_markup(generate_mockup, dict(common_kw, part="bottom"), sub_attrs, f"mockup-bottom-{theme}", alt=caption or "Caption", is_full_width=True)
+                return f"""{top_svg}
+<table width="100%">
+<tr>
+<td width="2000" align="center">
+
+{inner_content.strip()}
+
+</td>
+</tr>
+</table>
+{bot_svg}"""
+
+            before_img = attrs.get("before")
+            after_img = attrs.get("after")
+            if mtype == "before-after" and before_img and after_img:
+                ba_hdr = self._render_asset_markup(generate_mockup, dict(common_kw, part="ba-header"), sub_attrs, f"mockup-ba-{theme}", alt=f"{before_label} vs {after_label}", is_full_width=True)
+                out = (
+                    f'{ba_hdr}\n'
+                    f'<table width="100%">\n<tr>\n'
+                    f'<td width="50%" align="center"><img src="{escape_xml(before_img)}" width="100%" alt="{escape_xml(before_label)}" /></td>\n'
+                    f'<td width="50%" align="center"><img src="{escape_xml(after_img)}" width="100%" alt="{escape_xml(after_label)}" /></td>\n'
+                    f'</tr>\n</table>'
+                )
+                if caption:
+                    bot_svg = self._render_asset_markup(generate_mockup, dict(common_kw, part="bottom"), sub_attrs, f"mockup-bottom-{theme}", alt=caption, is_full_width=True)
+                    out = f"{out}\n{bot_svg}"
+                return out
+
+            img_src = attrs.get("image") or attrs.get("img")
+            if img_src:
+                top_svg = self._render_asset_markup(generate_mockup, dict(common_kw, part="top"), sub_attrs, f"mockup-top-{theme}", alt=title or url, is_full_width=True)
+                bot_svg = self._render_asset_markup(generate_mockup, dict(common_kw, part="bottom"), sub_attrs, f"mockup-bottom-{theme}", alt=caption or "Preview", is_full_width=True)
+                return (
+                    f'{top_svg}\n'
+                    f'<table width="100%">\n<tr>\n'
+                    f'<td width="2000" align="center"><img src="{escape_xml(img_src)}" width="100%" alt="{escape_xml(caption or title or url)}" /></td>\n'
+                    f'</tr>\n</table>\n'
+                    f'{bot_svg}'
+                )
+
+            return self._render_asset_markup(generate_mockup, dict(common_kw, part="full"), attrs, f"mockup-{theme}", alt=caption or title or url, is_full_width=True)
+
+        mockup_block_regex = re.compile(
+            r'<!--\s*(?:pixel-kit|readme-kit):(mockup|showcase)\s*(.*?)\s*-->((?:(?!<!--\s*/?(?:pixel-kit|readme-kit):(?:mockup|showcase))[\s\S])*?)<!--\s*/(?:pixel-kit|readme-kit):\1\s*-->',
+            re.IGNORECASE
+        )
+        text = mockup_block_regex.sub(lambda m: _emit_mockup(parse_directive_attrs(m.group(2)), m.group(3)), text)
+
+        mockup_single_regex = re.compile(r'<!--\s*(?:pixel-kit|readme-kit):(?:mockup|showcase)\s+(.*?)\s*-->', re.IGNORECASE)
+        text = mockup_single_regex.sub(lambda m: _emit_mockup(parse_directive_attrs(m.group(1))), text)
+
+        # ---------------------------------------------------------------
+        # 22. TIER-2 BLOCKS: STEPS (Container)
+        # ---------------------------------------------------------------
+        steps_regex = re.compile(
+            r'<!--\s*(?:pixel-kit|readme-kit):steps\s*(.*?)\s*-->((?:(?!<!--\s*/?(?:pixel-kit|readme-kit):steps)[\s\S])*?)<!--\s*/(?:pixel-kit|readme-kit):steps\s*-->',
+            re.IGNORECASE
+        )
+
+        def repl_steps(m):
+            attrs = parse_directive_attrs(m.group(1))
+            items = _parse_item_lines(m.group(2), ("step", "item"))
+            style, theme = normalize_style_and_theme(attrs.get("style"), attrs.get("theme"))
+            kwargs = {
+                "items": items or None,
+                "layout": attrs.get("layout", "horizontal"),
+                "title": attrs.get("title", "QUICK START"),
+                "subtitle": attrs.get("subtitle"),
+                "width": int(attrs["width"]) if attrs.get("width", "").isdigit() else 850,
+                "style": style, "theme": theme,
+                "primary": attrs.get("primary"), "accent": attrs.get("accent"), "preset": attrs.get("preset"),
+                "tertiary": attrs.get("tertiary"),
+            }
+            return self._render_asset_markup(generate_steps, kwargs, attrs, f"steps-{theme}", alt=kwargs["title"], is_full_width=True)
+
+        text = steps_regex.sub(repl_steps, text)
+
+        # ---------------------------------------------------------------
+        # 23. TIER-2 BLOCKS: LANGS (Standalone)
+        # ---------------------------------------------------------------
+        langs_regex = re.compile(r'<!--\s*(?:pixel-kit|readme-kit):langs\s+(.*?)\s*-->', re.IGNORECASE)
+
+        def repl_langs(m):
+            attrs = parse_directive_attrs(m.group(1))
+            style, theme = normalize_style_and_theme(attrs.get("style"), attrs.get("theme"))
+            repo = attrs.get("repo")
+            auto_fetch = attrs.get("auto_fetch", "").lower() in ("true", "1", "yes") or (self.fetch_github and bool(repo))
+            limit = int(attrs["limit"]) if attrs.get("limit", "").isdigit() else 6
+            kwargs = {
+                "items": attrs.get("items"),
+                "repo": repo,
+                "path": attrs.get("path"),
+                "root_dir": template_dir or os.getcwd(),
+                "auto_fetch": auto_fetch,
+                "limit": limit,
+                "title": attrs.get("title", "LANGUAGES"),
+                "subtitle": attrs.get("subtitle"),
+                "width": int(attrs["width"]) if attrs.get("width", "").isdigit() else 850,
+                "style": style, "theme": theme,
+                "primary": attrs.get("primary"), "accent": attrs.get("accent"), "preset": attrs.get("preset"),
+                "tertiary": attrs.get("tertiary"),
+            }
+            return self._render_asset_markup(generate_langs, kwargs, attrs, f"langs-{theme}", alt=kwargs["title"], is_full_width=True)
+
+        text = langs_regex.sub(repl_langs, text)
+
+        # ---------------------------------------------------------------
+        # 24. TIER-2 BLOCKS: GITHUB-STATS (Standalone)
+        # ---------------------------------------------------------------
+        ghstats_regex = re.compile(r'<!--\s*(?:pixel-kit|readme-kit):(?:github-stats|github_stats)\s+(.*?)\s*-->', re.IGNORECASE)
+
+        def repl_ghstats(m):
+            attrs = parse_directive_attrs(m.group(1))
+            style, theme = normalize_style_and_theme(attrs.get("style"), attrs.get("theme"))
+            username = attrs.get("username") or attrs.get("user") or "Kazinagg"
+            auto_fetch = attrs.get("auto_fetch", "").lower() in ("true", "1", "yes") or self.fetch_github
+            kwargs = {
+                "username": username,
+                "title": attrs.get("title", "GITHUB STATS"),
+                "auto_fetch": auto_fetch,
+                "rank": attrs.get("rank"),
+                "stars": attrs.get("stars"),
+                "commits": attrs.get("commits"),
+                "prs": attrs.get("prs"),
+                "issues": attrs.get("issues"),
+                "repos": attrs.get("repos"),
+                "streak": attrs.get("streak"),
+                "followers": attrs.get("followers"),
+                "width": int(attrs["width"]) if attrs.get("width", "").isdigit() else 850,
+                "style": style, "theme": theme,
+                "primary": attrs.get("primary"), "accent": attrs.get("accent"), "preset": attrs.get("preset"),
+                "tertiary": attrs.get("tertiary"),
+            }
+            return self._render_asset_markup(generate_github_stats, kwargs, attrs, f"github-stats-{theme}", alt=kwargs["title"], is_full_width=True)
+
+        text = ghstats_regex.sub(repl_ghstats, text)
+
+        # ---------------------------------------------------------------
+        # 25. TIER-2 BLOCKS: HEATMAP (Standalone)
+        # ---------------------------------------------------------------
+        heatmap_regex = re.compile(r'<!--\s*(?:pixel-kit|readme-kit):heatmap\s+(.*?)\s*-->', re.IGNORECASE)
+
+        def repl_heatmap(m):
+            attrs = parse_directive_attrs(m.group(1))
+            style, theme = normalize_style_and_theme(attrs.get("style"), attrs.get("theme"))
+            username = attrs.get("username") or attrs.get("user") or "Kazinagg"
+            auto_fetch = attrs.get("auto_fetch", "").lower() in ("true", "1", "yes") or self.fetch_github
+            weeks = int(attrs["weeks"]) if attrs.get("weeks", "").isdigit() else 26
+            kwargs = {
+                "username": username,
+                "title": attrs.get("title", "CONTRIBUTION HEATMAP"),
+                "weeks": weeks,
+                "auto_fetch": auto_fetch,
+                "total": attrs.get("total"),
+                "streak": attrs.get("streak"),
+                "width": int(attrs["width"]) if attrs.get("width", "").isdigit() else 850,
+                "style": style, "theme": theme,
+                "primary": attrs.get("primary"), "accent": attrs.get("accent"), "preset": attrs.get("preset"),
+                "tertiary": attrs.get("tertiary"),
+            }
+            return self._render_asset_markup(generate_heatmap, kwargs, attrs, f"heatmap-{theme}", alt=kwargs["title"], is_full_width=True)
+
+        text = heatmap_regex.sub(repl_heatmap, text)
+
+        # ---------------------------------------------------------------
+        # 26. TIER-2 BLOCKS: NAVBAR (Standalone; clickable defaults to True)
+        # ---------------------------------------------------------------
+        navbar_regex = re.compile(r'<!--\s*(?:pixel-kit|readme-kit):navbar\s+(.*?)\s*-->', re.IGNORECASE)
+
+        def repl_navbar(m):
+            attrs = parse_directive_attrs(m.group(1))
+            style, theme = normalize_style_and_theme(attrs.get("style"), attrs.get("theme"))
+            nav_type = attrs.get("type") or attrs.get("nav_type") or "links"
+            raw_click = attrs.get("clickable", "true").lower()
+            clickable = raw_click not in ("false", "0", "no")
+            common_kw = {
+                "nav_type": nav_type, "style": style, "theme": theme,
+                "primary": attrs.get("primary"), "accent": attrs.get("accent"), "preset": attrs.get("preset"),
+                "tertiary": attrs.get("tertiary"),
+            }
+            if clickable:
+                items = parse_navbar_items(attrs.get("items"), nav_type=nav_type)
+                sub_attrs = {k: v for k, v in attrs.items() if k != "out"}
+                sub_attrs.pop("link", None)
+                parts = []
+                for it in items:
+                    kw = dict(common_kw, label=it["label"], active=it["active"])
+                    parts.append(self._render_asset_markup(
+                        generate_navbar_item, kw, sub_attrs, f"navbar-{theme}",
+                        alt=it["label"], is_full_width=False, link=it["href"],
+                    ))
+                return '<div align="center">\n' + "\n&nbsp;\n".join(parts) + "\n</div>"
+
+            kwargs = dict(
+                common_kw,
+                items=attrs.get("items"),
+                title=attrs.get("title"),
+                width=int(attrs["width"]) if attrs.get("width", "").isdigit() else 850,
+            )
+            return self._render_asset_markup(generate_navbar, kwargs, attrs, f"navbar-{theme}", alt="Navigation", is_full_width=True)
+
+        text = navbar_regex.sub(repl_navbar, text)
+
+        # ---------------------------------------------------------------
+        # 27. TIER-2 BLOCKS: BADGES (Standalone; clickable optional)
+        # ---------------------------------------------------------------
+        badges_regex = re.compile(r'<!--\s*(?:pixel-kit|readme-kit):badges\s+(.*?)\s*-->', re.IGNORECASE)
+
+        def repl_badges(m):
+            attrs = parse_directive_attrs(m.group(1))
+            style, theme = normalize_style_and_theme(attrs.get("style"), attrs.get("theme"))
+            repo = attrs.get("repo") or _resolve_repo_for_directive(attrs)
+            auto_fetch = attrs.get("auto_fetch", "").lower() in ("true", "1", "yes") or (self.fetch_github and bool(attrs.get("repo")))
+            clickable = attrs.get("clickable", "false").lower() in ("true", "1", "yes")
+            ctype = attrs.get("type") or attrs.get("chip_type") or "closed"
+            if clickable:
+                resolved = resolve_badge_items(items=attrs.get("items"), repo=repo, auto_fetch=auto_fetch)
+                sub_attrs = {k: v for k, v in attrs.items() if k != "out"}
+                sub_attrs.pop("link", None)
+                parts = []
+                for b in resolved:
+                    kw = {
+                        "style": style, "theme": theme,
+                        "primary": attrs.get("primary"), "accent": attrs.get("accent"), "preset": attrs.get("preset"),
+                        "tertiary": attrs.get("tertiary"),
+                        "chip_type": ctype, "text": b["text"],
+                    }
+                    parts.append(self._render_asset_markup(
+                        generate_chip, kw, sub_attrs, f"badge-{theme}",
+                        alt=b["text"], is_full_width=False, link=b.get("url"),
+                    ))
+                return '<div align="center">\n' + "\n&nbsp;\n".join(parts) + "\n</div>"
+
+            kwargs = {
+                "items": attrs.get("items"),
+                "repo": repo,
+                "auto_fetch": auto_fetch,
+                "chip_type": ctype,
+                "align": attrs.get("align", "center"),
+                "width": int(attrs["width"]) if attrs.get("width", "").isdigit() else 850,
+                "style": style, "theme": theme,
+                "primary": attrs.get("primary"), "accent": attrs.get("accent"), "preset": attrs.get("preset"),
+                "tertiary": attrs.get("tertiary"),
+            }
+            return self._render_asset_markup(generate_badges, kwargs, attrs, f"badges-{theme}", alt="Badges", is_full_width=True)
+
+        text = badges_regex.sub(repl_badges, text)
 
         self.cache.save()
         return text
