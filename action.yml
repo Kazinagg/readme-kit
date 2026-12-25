@@ -1,5 +1,5 @@
 name: 'ReadmeKit Auto-Sync & Compiler'
-description: 'Compile readme-kit directives, auto-update GitHub stars, langs, stats, heatmap, badges, and generate adaptive vector SVG assets.'
+description: 'Compile readme-kit directives, sync GitHub stats/stars/heatmaps/badges, and generate adaptive SVG assets.'
 author: 'Kazinagg'
 branding:
   icon: 'layout'
