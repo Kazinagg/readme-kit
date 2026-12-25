@@ -532,7 +532,7 @@ python -m generator.cli compile --input README.template.md --output README.md
 Семь блоков во всех **3 стилях / 5 канонических темах**, закрывающих главные потребности профилей разработчиков и полирующих UX репозиториев: полоса языков, статистика GitHub, тепловая карта, рамки для скриншотов, навигация/i18n, авто-лента бейджей и пошаговый Quick Start.
 
 ### 20.1 Language Breakdown Bar (`langs`)
-<img src="assets/generated/langs-modern-demo.svg?v=1ed84483" width="100%" alt="LANGUAGES" />
+<img src="assets/generated/langs-modern-demo.svg?v=e8daa8b6" width="100%" alt="LANGUAGES" />
 
 <br/>
 
