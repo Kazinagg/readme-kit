@@ -14,7 +14,7 @@
 
 <br/><br/>
 
-<img src="assets/generated/divider-readme.svg" width="100%" alt="Divider cyberpunk" />
+<img src="assets/generated/divider-readme.svg?v=82027b94" width="100%" alt="Divider cyberpunk" />
 
 </div>
 
@@ -53,21 +53,21 @@
 ### 1. Modern Vector Style — Карточка профиля разработчика
 > 🔵 **Стиль Modern (`style="modern" theme="slate-dark"`):** Четкие 1px векторные контуры, сглаженные скругления, бейджи специализации и кривые Безье.
 
-<img src="assets/generated/profile-readme-demo.svg" width="100%" alt="ALEX DEVELOPER" />
+<img src="assets/generated/profile-readme-demo.svg?v=50ee92fa" width="100%" alt="ALEX DEVELOPER" />
 
 <br/>
 
 ### 2. Hand-Drawn Sketch Style — График динамики звёзд
 > ✏️ **Стиль Sketch (`style="sketch" theme="excali-dark"`):** Живой рукописный штрих (Rough Jitter), двойные контуры, карандашная штриховка и шрифт заметок.
 
-<img src="assets/generated/starchart-readme-demo.svg" width="100%" alt="OPEN SOURCE STARS TRAJECTORY" />
+<img src="assets/generated/starchart-readme-demo.svg?v=3d18d678" width="100%" alt="OPEN SOURCE STARS TRAJECTORY" />
 
 <br/>
 
 ### 3. Retro-Tech Pixel Style — Архитектурный инлайн-алерт
 > 👾 **Стиль Pixel (`style="pixel" theme="cyberpunk"`):** Фирменный неоновый HUD, пиксельные рамки, CRT-сканлайны и скобы 45°.
 
-<img src="assets/generated/callout-readme-arch.svg" width="100%" alt="АРХИТЕКТУРНЫЙ ПРИНЦИП" />
+<img src="assets/generated/callout-readme-arch.svg?v=d4a490b9" width="100%" alt="АРХИТЕКТУРНЫЙ ПРИНЦИП" />
 
 ---
 
@@ -91,13 +91,13 @@
 
 ## 05 // Стек технологий и поддерживаемое окружение
 
-<img src="assets/generated/techstack-readme.svg" width="100%" alt="Tech Stack" />
+<img src="assets/generated/techstack-readme.svg?v=507e6c25" width="100%" alt="Tech Stack" />
 
 <br/>
 
 ## 06 // Дорожная карта развития (Roadmap)
 
-<img src="assets/generated/timeline-readme.svg" width="100%" alt="Timeline" />
+<img src="assets/generated/timeline-readme.svg?v=e1ae05f0" width="100%" alt="Timeline" />
 
 <br/>
 
@@ -185,7 +185,7 @@ jobs:
 
 ## 08 // Интерактивный пример окна контента
 
-<img src="assets/generated/frame-readme-top.svg" width="100%" />
+<img src="assets/generated/frame-readme-top.svg?v=ea3c280f" width="100%" />
 
 <table width="100%">
 <tr>
@@ -213,11 +213,11 @@ python -m generator.cli studio
 </tr>
 </table>
 
-<img src="assets/generated/frame-readme-bottom.svg" width="100%" />
+<img src="assets/generated/frame-readme-bottom.svg?v=1fabd4f1" width="100%" />
 
 <br/>
 
-> <img src="assets/generated/callout-quote-readme.svg" width="100%" alt="РУКОВОДСТВО ПО СТИЛЮ" />
+> <img src="assets/generated/callout-quote-readme.svg?v=7e33599c" width="100%" alt="РУКОВОДСТВО ПО СТИЛЮ" />
 >
 > > **Навигация по документации**:
 > > - 🌐 **Интерактивный веб-сайт и симулятор**: [kazinagg.github.io/readme-kit](https://kazinagg.github.io/readme-kit/)
@@ -232,7 +232,7 @@ python -m generator.cli studio
 
 <br/>
 
-<img src="assets/generated/term-top-readme.svg" width="100%" />
+<img src="assets/generated/term-top-readme.svg?v=8c1b3913" width="100%" />
 
 <table width="100%">
 <tr>
@@ -264,10 +264,10 @@ python -m generator.cli splitter --help  # Сплиттеры подмодуле
 </tr>
 </table>
 
-<img src="assets/generated/term-bottom-readme.svg" width="100%" />
+<img src="assets/generated/term-bottom-readme.svg?v=715dbd2d" width="100%" />
 
 </details>
 
 <br/><br/>
 
-<a href="#top"><img src="assets/generated/footer-readme.svg" width="100%" alt="▲ НАВЕРХ" /></a>
+<a href="#top"><img src="assets/generated/footer-readme.svg?v=5390a594" width="100%" alt="▲ НАВЕРХ" /></a>
