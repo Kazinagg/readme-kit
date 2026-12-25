@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 104" width="100%" height="100%">
+  <defs>
+    <style>
+
+    :root {
+      --px-bg: #090d16; --px-panel: #0f172a; --px-border: #1e3a5f;
+      --px-prim: #00e5ff; --px-acc: #ff0055; --px-tert: #9d00ff;
+      --px-text: #f0fdfa; --px-dim: #7dd3fc; --px-ok: #10b981;
+
+      --md-bg: #0f172a; --md-panel: #1e293b; --md-border: #334155;
+      --md-prim: #38bdf8; --md-acc: #818cf8; --md-ok: #10b981;
+      --md-text: #f8fafc; --md-dim: #94a3b8;
+
+      --sk-bg: #16161a; --sk-panel: #202026; --sk-border: #d4d4d8;
+      --sk-prim: #a78bfa; --sk-acc: #6ee7b7; --sk-tert: #fde047;
+      --sk-text: #f3f4f6; --sk-dim: #a1a1aa;
+
+      --seam-halo: #05080f;
+      --scan-op: 0.08;
+      --grid-op: 0.09;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --px-bg: #eff6ff; --px-panel: #dbeafe; --px-border: #60a5fa;
+        --px-prim: #0284c7; --px-acc: #e11d48; --px-tert: #7c3aed;
+        --px-text: #0f172a; --px-dim: #1e40af; --px-ok: #16a34a;
+
+        --md-bg: #f8fafc; --md-panel: #f1f5f9; --md-border: #cbd5e1;
+        --md-prim: #0284c7; --md-acc: #4f46e5; --md-ok: #16a34a;
+        --md-text: #0f172a; --md-dim: #475569;
+
+        --sk-bg: #fffdf7; --sk-panel: #f5f0e6; --sk-border: #3f3f46;
+        --sk-prim: #6d28d9; --sk-acc: #059669; --sk-tert: #d97706;
+        --sk-text: #18181b; --sk-dim: #52525b;
+
+        --seam-halo: #ffffff;
+        --scan-op: 0.05;
+        --grid-op: 0.08;
+      }
+    }
+    .f-px { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+    .f-md { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+    .f-sk { font-family: 'Virgil', 'Architects Daughter', 'Comic Shanns', 'Kalam', 'Chalkboard SE', 'Segoe Print', cursive, sans-serif; }
+    .btn-link { transition: opacity 0.18s ease; }
+    .btn-link:hover { opacity: 0.88; }
+
+    </style>
+    <linearGradient id="tel-seam1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="var(--px-prim)" />
+      <stop offset="100%" stop-color="var(--md-prim)" />
+    </linearGradient>
+    <linearGradient id="tel-seam2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="var(--md-acc)" />
+      <stop offset="100%" stop-color="var(--sk-prim)" />
+    </linearGradient>
+    <linearGradient id="tel-md-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="var(--md-prim)" />
+      <stop offset="100%" stop-color="var(--md-acc)" />
+    </linearGradient>
+    <linearGradient id="tel-sk-tape" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="var(--sk-tert)" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="var(--sk-text)" stop-opacity="0.18" />
+    </linearGradient>
+    <pattern id="tel-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="4" y2="0" stroke="var(--px-prim)" stroke-width="1" opacity="var(--scan-op)" />
+    </pattern>
+    <pattern id="tel-px-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--px-prim)" stroke-width="0.6" opacity="var(--grid-op)" />
+    </pattern>
+    <pattern id="tel-sk-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--sk-border)" stroke-width="0.6" opacity="var(--grid-op)" />
+    </pattern>
+    <pattern id="tel-sk-hatch" width="9" height="9" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="var(--sk-prim)" stroke-width="1.35" opacity="0.52" />
+    </pattern>
+    <clipPath id="tel-clip-px"><polygon points="0,0 334,0 296,104 0,104" /></clipPath>
+    <clipPath id="tel-clip-md"><polygon points="334,0 582,0 544,104 296,104" /></clipPath>
+    <clipPath id="tel-clip-sk"><polygon points="582,0 850,0 850,104 544,104" /></clipPath>
+    <clipPath id="tel-card-0"><rect x="2" y="4" width="201" height="96" rx="10" /></clipPath><clipPath id="tel-card-1"><rect x="217" y="4" width="201" height="96" rx="10" /></clipPath><clipPath id="tel-card-2"><rect x="432" y="4" width="201" height="96" rx="10" /></clipPath><clipPath id="tel-card-3"><rect x="647" y="4" width="201" height="96" rx="10" /></clipPath>
+  </defs>
+  <g clip-path="url(#tel-clip-px)"><g><rect x="2" y="4" width="201" height="96" fill="var(--px-panel)" stroke="var(--px-border)" stroke-width="1.4" /><line x1="2" y1="12" x2="2" y2="4" stroke="var(--px-prim)" stroke-width="2" /><line x1="2" y1="4" x2="10" y2="4" stroke="var(--px-prim)" stroke-width="2" /><line x1="195" y1="4" x2="203" y2="4" stroke="var(--px-prim)" stroke-width="2" /><line x1="203" y1="4" x2="203" y2="12" stroke="var(--px-prim)" stroke-width="2" /><line x1="2" y1="92" x2="2" y2="100" stroke="var(--px-prim)" stroke-width="2" /><line x1="2" y1="100" x2="10" y2="100" stroke="var(--px-prim)" stroke-width="2" /><line x1="195" y1="100" x2="203" y2="100" stroke="var(--px-prim)" stroke-width="2" /><line x1="203" y1="92" x2="203" y2="100" stroke="var(--px-prim)" stroke-width="2" /><rect x="150" y="16" width="40" height="16" fill="var(--px-bg)" stroke="var(--px-acc)" stroke-width="1" /><text x="170" y="27" fill="var(--px-acc)" font-size="9" font-weight="700" text-anchor="middle" class="f-px">CORE</text><text x="18" y="29" fill="var(--px-dim)" font-size="10.5" font-weight="700" textLength="96" lengthAdjust="spacingAndGlyphs" class="f-px">CUSTOMIZATION</text><text x="18" y="62" fill="var(--px-prim)" font-size="22" font-weight="900" textLength="108.0" lengthAdjust="spacingAndGlyphs" class="f-px">3 STYLES</text><text x="18" y="84" fill="var(--px-ok)" font-size="10" font-weight="700" textLength="122" lengthAdjust="spacingAndGlyphs" class="f-px">▲ Pixel · Modern · Sketch</text></g><g><rect x="217" y="4" width="201" height="96" fill="var(--px-panel)" stroke="var(--px-border)" stroke-width="1.4" /><line x1="217" y1="12" x2="217" y2="4" stroke="var(--px-prim)" stroke-width="2" /><line x1="217" y1="4" x2="225" y2="4" stroke="var(--px-prim)" stroke-width="2" /><line x1="410" y1="4" x2="418" y2="4" stroke="var(--px-prim)" stroke-width="2" /><line x1="418" y1="4" x2="418" y2="12" stroke="var(--px-prim)" stroke-width="2" /><line x1="217" y1="92" x2="217" y2="100" stroke="var(--px-prim)" stroke-width="2" /><line x1="217" y1="100" x2="225" y2="100" stroke="var(--px-prim)" stroke-width="2" /><line x1="410" y1="100" x2="418" y2="100" stroke="var(--px-prim)" stroke-width="2" /><line x1="418" y1="92" x2="418" y2="100" stroke="var(--px-prim)" stroke-width="2" /><rect x="365" y="16" width="40" height="16" fill="var(--px-bg)" stroke="var(--px-acc)" stroke-width="1" /><text x="385" y="27" fill="var(--px-acc)" font-size="9" font-weight="700" text-anchor="middle" class="f-px">NEW</text><text x="233" y="29" fill="var(--px-dim)" font-size="10.5" font-weight="700" textLength="96" lengthAdjust="spacingAndGlyphs" class="f-px">COMPONENTS</text><text x="233" y="62" fill="var(--px-prim)" font-size="22" font-weight="900" textLength="121.5" lengthAdjust="spacingAndGlyphs" class="f-px">22 BLOCKS</text><text x="233" y="84" fill="var(--px-ok)" font-size="10" font-weight="700" textLength="122" lengthAdjust="spacingAndGlyphs" class="f-px">▲ All 5 Themes Native</text></g><g><rect x="432" y="4" width="201" height="96" fill="var(--px-panel)" stroke="var(--px-border)" stroke-width="1.4" /><line x1="432" y1="12" x2="432" y2="4" stroke="var(--px-prim)" stroke-width="2" /><line x1="432" y1="4" x2="440" y2="4" stroke="var(--px-prim)" stroke-width="2" /><line x1="625" y1="4" x2="633" y2="4" stroke="var(--px-prim)" stroke-width="2" /><line x1="633" y1="4" x2="633" y2="12" stroke="var(--px-prim)" stroke-width="2" /><line x1="432" y1="92" x2="432" y2="100" stroke="var(--px-prim)" stroke-width="2" /><line x1="432" y1="100" x2="440" y2="100" stroke="var(--px-prim)" stroke-width="2" /><line x1="625" y1="100" x2="633" y2="100" stroke="var(--px-prim)" stroke-width="2" /><line x1="633" y1="92" x2="633" y2="100" stroke="var(--px-prim)" stroke-width="2" /><rect x="580" y="16" width="40" height="16" fill="var(--px-bg)" stroke="var(--px-acc)" stroke-width="1" /><text x="600" y="27" fill="var(--px-acc)" font-size="9" font-weight="700" text-anchor="middle" class="f-px">OK</text><text x="448" y="29" fill="var(--px-dim)" font-size="10.5" font-weight="700" textLength="96" lengthAdjust="spacingAndGlyphs" class="f-px">TEST SUITE</text><text x="448" y="62" fill="var(--px-prim)" font-size="22" font-weight="900" textLength="108.0" lengthAdjust="spacingAndGlyphs" class="f-px">227 PASS</text><text x="448" y="84" fill="var(--px-ok)" font-size="10" font-weight="700" textLength="122" lengthAdjust="spacingAndGlyphs" class="f-px">▲ 100% Green CI</text></g><g><rect x="647" y="4" width="201" height="96" fill="var(--px-panel)" stroke="var(--px-border)" stroke-width="1.4" /><line x1="647" y1="12" x2="647" y2="4" stroke="var(--px-prim)" stroke-width="2" /><line x1="647" y1="4" x2="655" y2="4" stroke="var(--px-prim)" stroke-width="2" /><line x1="840" y1="4" x2="848" y2="4" stroke="var(--px-prim)" stroke-width="2" /><line x1="848" y1="4" x2="848" y2="12" stroke="var(--px-prim)" stroke-width="2" /><line x1="647" y1="92" x2="647" y2="100" stroke="var(--px-prim)" stroke-width="2" /><line x1="647" y1="100" x2="655" y2="100" stroke="var(--px-prim)" stroke-width="2" /><line x1="840" y1="100" x2="848" y2="100" stroke="var(--px-prim)" stroke-width="2" /><line x1="848" y1="92" x2="848" y2="100" stroke="var(--px-prim)" stroke-width="2" /><rect x="795" y="16" width="40" height="16" fill="var(--px-bg)" stroke="var(--px-acc)" stroke-width="1" /><text x="815" y="27" fill="var(--px-acc)" font-size="9" font-weight="700" text-anchor="middle" class="f-px">ZERO</text><text x="663" y="29" fill="var(--px-dim)" font-size="10.5" font-weight="700" textLength="96" lengthAdjust="spacingAndGlyphs" class="f-px">RUNTIME DEPS</text><text x="663" y="62" fill="var(--px-prim)" font-size="22" font-weight="900" textLength="67.5" lengthAdjust="spacingAndGlyphs" class="f-px">0 EXT</text><text x="663" y="84" fill="var(--px-ok)" font-size="10" font-weight="700" textLength="122" lengthAdjust="spacingAndGlyphs" class="f-px">▲ Stdlib + WASM</text></g></g>
+  <g clip-path="url(#tel-clip-md)"><g><rect x="2" y="4" width="201" height="96" rx="12" fill="var(--md-bg)" stroke="var(--md-border)" stroke-width="1.2" /><rect x="148" y="15" width="42" height="18" rx="9" fill="var(--md-panel)" stroke="var(--md-prim)" stroke-width="0.9" /><text x="169" y="27" fill="var(--md-prim)" font-size="9" font-weight="700" text-anchor="middle" class="f-md">CORE</text><text x="18" y="29" fill="var(--md-dim)" font-size="10.5" font-weight="700" textLength="96" lengthAdjust="spacingAndGlyphs" class="f-md">CUSTOMIZATION</text><text x="18" y="62" fill="var(--md-text)" font-size="22" font-weight="800" textLength="108.0" lengthAdjust="spacingAndGlyphs" class="f-md">3 STYLES</text><text x="18" y="84" fill="var(--md-ok)" font-size="10" font-weight="600" textLength="122" lengthAdjust="spacingAndGlyphs" class="f-md">↑ Pixel · Modern · Sketch</text><path d="M 151 82 Q 163 74 175 78 T 191 72" fill="none" stroke="var(--md-prim)" stroke-width="1.7" stroke-linecap="round" opacity="0.7" /><circle cx="191" cy="72" r="2.3" fill="var(--md-acc)" /></g><g><rect x="217" y="4" width="201" height="96" rx="12" fill="var(--md-bg)" stroke="var(--md-border)" stroke-width="1.2" /><rect x="363" y="15" width="42" height="18" rx="9" fill="var(--md-panel)" stroke="var(--md-prim)" stroke-width="0.9" /><text x="384" y="27" fill="var(--md-prim)" font-size="9" font-weight="700" text-anchor="middle" class="f-md">NEW</text><text x="233" y="29" fill="var(--md-dim)" font-size="10.5" font-weight="700" textLength="96" lengthAdjust="spacingAndGlyphs" class="f-md">COMPONENTS</text><text x="233" y="62" fill="var(--md-text)" font-size="22" font-weight="800" textLength="121.5" lengthAdjust="spacingAndGlyphs" class="f-md">22 BLOCKS</text><text x="233" y="84" fill="var(--md-ok)" font-size="10" font-weight="600" textLength="122" lengthAdjust="spacingAndGlyphs" class="f-md">↑ All 5 Themes Native</text><path d="M 366 82 Q 378 74 390 78 T 406 72" fill="none" stroke="var(--md-prim)" stroke-width="1.7" stroke-linecap="round" opacity="0.7" /><circle cx="406" cy="72" r="2.3" fill="var(--md-acc)" /></g><g><rect x="432" y="4" width="201" height="96" rx="12" fill="var(--md-bg)" stroke="var(--md-border)" stroke-width="1.2" /><rect x="578" y="15" width="42" height="18" rx="9" fill="var(--md-panel)" stroke="var(--md-prim)" stroke-width="0.9" /><text x="599" y="27" fill="var(--md-prim)" font-size="9" font-weight="700" text-anchor="middle" class="f-md">OK</text><text x="448" y="29" fill="var(--md-dim)" font-size="10.5" font-weight="700" textLength="96" lengthAdjust="spacingAndGlyphs" class="f-md">TEST SUITE</text><text x="448" y="62" fill="var(--md-text)" font-size="22" font-weight="800" textLength="108.0" lengthAdjust="spacingAndGlyphs" class="f-md">227 PASS</text><text x="448" y="84" fill="var(--md-ok)" font-size="10" font-weight="600" textLength="122" lengthAdjust="spacingAndGlyphs" class="f-md">↑ 100% Green CI</text><path d="M 581 82 Q 593 74 605 78 T 621 72" fill="none" stroke="var(--md-prim)" stroke-width="1.7" stroke-linecap="round" opacity="0.7" /><circle cx="621" cy="72" r="2.3" fill="var(--md-acc)" /></g><g><rect x="647" y="4" width="201" height="96" rx="12" fill="var(--md-bg)" stroke="var(--md-border)" stroke-width="1.2" /><rect x="793" y="15" width="42" height="18" rx="9" fill="var(--md-panel)" stroke="var(--md-prim)" stroke-width="0.9" /><text x="814" y="27" fill="var(--md-prim)" font-size="9" font-weight="700" text-anchor="middle" class="f-md">ZERO</text><text x="663" y="29" fill="var(--md-dim)" font-size="10.5" font-weight="700" textLength="96" lengthAdjust="spacingAndGlyphs" class="f-md">RUNTIME DEPS</text><text x="663" y="62" fill="var(--md-text)" font-size="22" font-weight="800" textLength="67.5" lengthAdjust="spacingAndGlyphs" class="f-md">0 EXT</text><text x="663" y="84" fill="var(--md-ok)" font-size="10" font-weight="600" textLength="122" lengthAdjust="spacingAndGlyphs" class="f-md">↑ Stdlib + WASM</text><path d="M 796 82 Q 808 74 820 78 T 836 72" fill="none" stroke="var(--md-prim)" stroke-width="1.7" stroke-linecap="round" opacity="0.7" /><circle cx="836" cy="72" r="2.3" fill="var(--md-acc)" /></g></g>
+  <g clip-path="url(#tel-clip-sk)"><g><rect x="2" y="4" width="201" height="96" rx="6" fill="var(--sk-bg)" fill-opacity="1.0" />
+    <path d="M -0.12 4.15 Q 104.14 2.75 204.46 4.13" stroke="var(--sk-border)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 0.3 4.48 Q 103.53 4.46 204.89 4.47" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 203.46 3.13 Q 203.12 52.83 202.25 101.53" stroke="var(--sk-border)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 203.73 1.39 Q 202.36 50.79 202.76 101.94" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 205.17 100.85 Q 103.03 101.25 0.09 100.36" stroke="var(--sk-border)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 205.46 99.12 Q 101.53 101.34 0.47 100.65" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 1.49 101.76 Q 0.3 51.01 2.2 2.87" stroke="var(--sk-border)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 1.95 102.13 Q 2.82 52.25 2.52 3.1" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" /><rect x="148" y="15" width="42" height="18" rx="4" fill="var(--sk-panel)" fill-opacity="1.0" />
+    <path d="M 147.98 14.06 Q 169.07 15.78 192.06 14.13" stroke="var(--sk-acc)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 146.23 14.61 Q 168.41 13.84 190.28 14.66" stroke="var(--sk-acc)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 189.72 14.2 Q 188.88 23.6 190.74 32.81" stroke="var(--sk-acc)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 190.14 14.52 Q 190.35 23.78 190.95 33.41" stroke="var(--sk-acc)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 190.58 33.06 Q 168.29 33.0 146.01 32.49" stroke="var(--sk-acc)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 191.03 33.41 Q 169.03 32.46 146.57 32.95" stroke="var(--sk-acc)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 148.75 32.82 Q 148.32 25.03 147.23 13.7" stroke="var(--sk-acc)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 148.96 33.42 Q 147.21 22.63 147.74 14.12" stroke="var(--sk-acc)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" /><text x="169" y="27" fill="var(--sk-acc)" font-size="9" font-weight="700" text-anchor="middle" class="f-sk">CORE</text><text x="18" y="29" fill="var(--sk-dim)" font-size="10.5" font-weight="700" textLength="96" lengthAdjust="spacingAndGlyphs" class="f-sk">CUSTOMIZATION</text><text x="18" y="62" fill="var(--sk-prim)" font-size="22" font-weight="700" textLength="108.0" lengthAdjust="spacingAndGlyphs" class="f-sk">3 STYLES</text><text x="18" y="84" fill="var(--sk-acc)" font-size="10.2" font-weight="600" textLength="122" lengthAdjust="spacingAndGlyphs" class="f-sk">↑ Pixel · Modern · Sketch</text><path d="M 152.04 82.12 Q 160.92 81.63 168.73 77.21" stroke="var(--sk-prim)" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" /><path d="M 170.16 76.23 Q 179.28 72.89 187.1 72.57" stroke="var(--sk-prim)" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" /><path d="M 188.3,67.8 L 190.7,74.8 L 185.6,70.2 L 192.6,70.9 L 187.6,75.5 L 188.6,68.5" stroke="var(--sk-tert)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="var(--sk-tert)" /></g><g><rect x="217" y="4" width="201" height="96" rx="6" fill="var(--sk-bg)" fill-opacity="1.0" />
+    <path d="M 215.71 4.98 Q 316.79 4.0 420.29 4.97" stroke="var(--sk-border)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 215.97 3.23 Q 317.53 3.46 420.55 3.21" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 416.89 1.57 Q 417.44 52.15 419.2 101.07" stroke="var(--sk-border)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 417.47 2.05 Q 417.91 51.34 417.4 101.58" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 419.72 100.39 Q 317.35 100.57 214.64 99.91" stroke="var(--sk-border)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 420.1 100.68 Q 317.08 99.01 215.11 100.29" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 216.04 101.31 Q 216.55 50.33 218.03 1.3" stroke="var(--sk-border)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 216.59 101.77 Q 218.37 52.79 216.26 1.84" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" /><rect x="363" y="15" width="42" height="18" rx="4" fill="var(--sk-panel)" fill-opacity="1.0" />
+    <path d="M 361.02 14.49 Q 384.72 16.43 405.09 14.57" stroke="var(--sk-acc)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 361.58 14.95 Q 382.89 16.2 405.63 15.01" stroke="var(--sk-acc)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 405.16 14.63 Q 404.54 24.25 406.17 33.25" stroke="var(--sk-acc)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 405.49 14.86 Q 406.38 24.81 405.27 34.65" stroke="var(--sk-acc)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 407.13 32.21 Q 385.61 31.72 361.45 32.92" stroke="var(--sk-acc)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 405.35 32.73 Q 385.05 33.48 362.81 32.27" stroke="var(--sk-acc)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 362.89 34.37 Q 362.04 23.75 362.66 12.85" stroke="var(--sk-acc)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 363.27 34.65 Q 363.23 23.66 362.06 13.44" stroke="var(--sk-acc)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" /><text x="384" y="27" fill="var(--sk-acc)" font-size="9" font-weight="700" text-anchor="middle" class="f-sk">NEW</text><text x="233" y="29" fill="var(--sk-dim)" font-size="10.5" font-weight="700" textLength="96" lengthAdjust="spacingAndGlyphs" class="f-sk">COMPONENTS</text><text x="233" y="62" fill="var(--sk-prim)" font-size="22" font-weight="700" textLength="121.5" lengthAdjust="spacingAndGlyphs" class="f-sk">22 BLOCKS</text><text x="233" y="84" fill="var(--sk-acc)" font-size="10.2" font-weight="600" textLength="122" lengthAdjust="spacingAndGlyphs" class="f-sk">↑ All 5 Themes Native</text><path d="M 366.19 83.66 Q 374.64 80.35 382.88 76.36" stroke="var(--sk-prim)" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" /><path d="M 384.31 77.78 Q 393.0 75.21 401.24 71.72" stroke="var(--sk-prim)" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" /><path d="M 404.2,68.7 L 406.6,74.3 L 400.2,71.1 L 407.1,70.4 L 402.1,75.0 L 404.5,68.0" stroke="var(--sk-tert)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="var(--sk-tert)" /></g><g><rect x="432" y="4" width="201" height="96" rx="6" fill="var(--sk-bg)" fill-opacity="1.0" />
+    <path d="M 429.14 3.42 Q 531.11 3.32 634.84 4.51" stroke="var(--sk-border)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 430.61 4.79 Q 533.07 4.0 635.19 4.77" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 633.84 1.12 Q 633.69 53.4 632.63 101.91" stroke="var(--sk-border)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 632.11 1.69 Q 631.91 53.22 633.06 102.24" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 635.55 98.83 Q 533.61 98.21 430.47 100.74" stroke="var(--sk-border)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 633.84 99.42 Q 531.08 100.89 430.78 100.96" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 431.87 102.14 Q 430.87 51.58 432.58 3.25" stroke="var(--sk-border)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 432.25 102.43 Q 432.36 51.8 432.82 1.48" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" /><rect x="578" y="15" width="42" height="18" rx="4" fill="var(--sk-panel)" fill-opacity="1.0" />
+    <path d="M 577.57 16.04 Q 598.44 15.15 621.64 16.11" stroke="var(--sk-acc)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 577.81 14.27 Q 598.91 14.34 621.87 14.33" stroke="var(--sk-acc)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 619.3 13.78 Q 618.26 22.97 620.32 34.8" stroke="var(--sk-acc)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 619.8 14.18 Q 620.86 24.29 620.62 33.08" stroke="var(--sk-acc)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 620.17 32.64 Q 597.66 32.37 578.0 32.07" stroke="var(--sk-acc)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 620.69 33.07 Q 599.53 32.96 576.24 32.62" stroke="var(--sk-acc)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 578.33 34.8 Q 577.69 24.4 576.81 13.28" stroke="var(--sk-acc)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 578.62 33.08 Q 577.71 23.14 577.41 13.79" stroke="var(--sk-acc)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" /><text x="599" y="27" fill="var(--sk-acc)" font-size="9" font-weight="700" text-anchor="middle" class="f-sk">OK</text><text x="448" y="29" fill="var(--sk-dim)" font-size="10.5" font-weight="700" textLength="96" lengthAdjust="spacingAndGlyphs" class="f-sk">TEST SUITE</text><text x="448" y="62" fill="var(--sk-prim)" font-size="22" font-weight="700" textLength="108.0" lengthAdjust="spacingAndGlyphs" class="f-sk">227 PASS</text><text x="448" y="84" fill="var(--sk-acc)" font-size="10.2" font-weight="600" textLength="122" lengthAdjust="spacingAndGlyphs" class="f-sk">↑ 100% Green CI</text><path d="M 581.62 84.1 Q 590.29 81.0 598.32 76.79" stroke="var(--sk-prim)" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" /><path d="M 599.74 75.82 Q 608.65 75.86 616.68 72.15" stroke="var(--sk-prim)" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" /><path d="M 619.5,69.0 L 620.5,74.6 L 615.4,71.4 L 622.4,70.7 L 617.3,75.3 L 618.3,68.2" stroke="var(--sk-tert)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="var(--sk-tert)" /></g><g><rect x="647" y="4" width="201" height="96" rx="6" fill="var(--sk-bg)" fill-opacity="1.0" />
+    <path d="M 646.09 2.96 Q 747.36 4.57 850.67 2.95" stroke="var(--sk-border)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 644.35 3.53 Q 747.07 3.0 848.94 3.52" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 847.27 1.95 Q 846.34 51.05 848.46 102.74" stroke="var(--sk-border)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 847.78 2.36 Q 848.79 52.22 848.73 100.99" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 848.98 99.66 Q 746.25 99.46 646.3 99.18" stroke="var(--sk-border)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 849.51 100.09 Q 747.96 99.89 644.52 99.7" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 647.7 102.98 Q 647.12 52.83 646.01 1.68" stroke="var(--sk-border)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 647.92 101.18 Q 646.36 50.8 646.57 2.15" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" /><rect x="793" y="15" width="42" height="18" rx="4" fill="var(--sk-panel)" fill-opacity="1.0" />
+    <path d="M 793.0 14.08 Q 814.09 15.8 837.07 14.15" stroke="var(--sk-acc)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 791.24 14.62 Q 813.39 13.82 835.3 14.68" stroke="var(--sk-acc)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 834.74 14.21 Q 833.91 23.62 835.76 32.83" stroke="var(--sk-acc)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 835.15 14.53 Q 835.33 23.76 834.04 33.42" stroke="var(--sk-acc)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 835.6 33.08 Q 813.31 33.02 791.03 32.51" stroke="var(--sk-acc)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 836.04 33.42 Q 814.01 32.44 791.58 32.96" stroke="var(--sk-acc)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 793.76 32.84 Q 793.34 25.05 792.24 13.72" stroke="var(--sk-acc)" stroke-width="1.0" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 792.05 33.43 Q 792.19 22.62 792.75 14.13" stroke="var(--sk-acc)" stroke-width="0.85" stroke-linecap="round" fill="none" opacity="0.75" /><text x="814" y="27" fill="var(--sk-acc)" font-size="9" font-weight="700" text-anchor="middle" class="f-sk">ZERO</text><text x="663" y="29" fill="var(--sk-dim)" font-size="10.5" font-weight="700" textLength="96" lengthAdjust="spacingAndGlyphs" class="f-sk">RUNTIME DEPS</text><text x="663" y="62" fill="var(--sk-prim)" font-size="22" font-weight="700" textLength="67.5" lengthAdjust="spacingAndGlyphs" class="f-sk">0 EXT</text><text x="663" y="84" fill="var(--sk-acc)" font-size="10.2" font-weight="600" textLength="122" lengthAdjust="spacingAndGlyphs" class="f-sk">↑ Stdlib + WASM</text><path d="M 797.06 82.13 Q 805.94 81.66 813.75 77.23" stroke="var(--sk-prim)" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" /><path d="M 815.17 76.25 Q 824.3 72.92 832.11 72.59" stroke="var(--sk-prim)" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" /><path d="M 833.3,67.8 L 835.7,74.9 L 830.7,70.2 L 837.6,70.9 L 832.6,74.1 L 833.6,68.5" stroke="var(--sk-tert)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="var(--sk-tert)" /></g></g>
+  <g clip-path="url(#tel-card-1)"><line x1="334.0" y1="4.0" x2="296.0" y2="100.0" stroke="var(--seam-halo)" stroke-width="5.0" opacity="0.72" /><line x1="334.0" y1="4.0" x2="296.0" y2="100.0" stroke="url(#tel-seam1)" stroke-width="2.0" /></g><g clip-path="url(#tel-card-2)"><line x1="582.0" y1="4.0" x2="544.0" y2="100.0" stroke="var(--seam-halo)" stroke-width="5.0" opacity="0.72" /><line x1="582.0" y1="4.0" x2="544.0" y2="100.0" stroke="url(#tel-seam2)" stroke-width="2.0" /></g>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204 34" width="204" height="34">
+  <defs>
+    <style>
+
+    :root {
+      --px-bg: #090d16; --px-panel: #0f172a; --px-border: #1e3a5f;
+      --px-prim: #00e5ff; --px-acc: #ff0055; --px-tert: #9d00ff;
+      --px-text: #f0fdfa; --px-dim: #7dd3fc; --px-ok: #10b981;
+
+      --md-bg: #0f172a; --md-panel: #1e293b; --md-border: #334155;
+      --md-prim: #38bdf8; --md-acc: #818cf8; --md-ok: #10b981;
+      --md-text: #f8fafc; --md-dim: #94a3b8;
+
+      --sk-bg: #16161a; --sk-panel: #202026; --sk-border: #d4d4d8;
+      --sk-prim: #a78bfa; --sk-acc: #6ee7b7; --sk-tert: #fde047;
+      --sk-text: #f3f4f6; --sk-dim: #a1a1aa;
+
+      --seam-halo: #05080f;
+      --scan-op: 0.08;
+      --grid-op: 0.09;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --px-bg: #eff6ff; --px-panel: #dbeafe; --px-border: #60a5fa;
+        --px-prim: #0284c7; --px-acc: #e11d48; --px-tert: #7c3aed;
+        --px-text: #0f172a; --px-dim: #1e40af; --px-ok: #16a34a;
+
+        --md-bg: #f8fafc; --md-panel: #f1f5f9; --md-border: #cbd5e1;
+        --md-prim: #0284c7; --md-acc: #4f46e5; --md-ok: #16a34a;
+        --md-text: #0f172a; --md-dim: #475569;
+
+        --sk-bg: #fffdf7; --sk-panel: #f5f0e6; --sk-border: #3f3f46;
+        --sk-prim: #6d28d9; --sk-acc: #059669; --sk-tert: #d97706;
+        --sk-text: #18181b; --sk-dim: #52525b;
+
+        --seam-halo: #ffffff;
+        --scan-op: 0.05;
+        --grid-op: 0.08;
+      }
+    }
+    .f-px { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+    .f-md { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+    .f-sk { font-family: 'Virgil', 'Architects Daughter', 'Comic Shanns', 'Kalam', 'Chalkboard SE', 'Segoe Print', cursive, sans-serif; }
+    .btn-link { transition: opacity 0.18s ease; }
+    .btn-link:hover { opacity: 0.88; }
+
+    </style>
+    <linearGradient id="btn_catalog-seam1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="var(--px-prim)" />
+      <stop offset="100%" stop-color="var(--md-prim)" />
+    </linearGradient>
+    <linearGradient id="btn_catalog-seam2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="var(--md-acc)" />
+      <stop offset="100%" stop-color="var(--sk-prim)" />
+    </linearGradient>
+    <linearGradient id="btn_catalog-md-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="var(--md-prim)" />
+      <stop offset="100%" stop-color="var(--md-acc)" />
+    </linearGradient>
+    <linearGradient id="btn_catalog-sk-tape" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="var(--sk-tert)" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="var(--sk-text)" stop-opacity="0.18" />
+    </linearGradient>
+    <pattern id="btn_catalog-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="4" y2="0" stroke="var(--px-prim)" stroke-width="1" opacity="var(--scan-op)" />
+    </pattern>
+    <pattern id="btn_catalog-px-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--px-prim)" stroke-width="0.6" opacity="var(--grid-op)" />
+    </pattern>
+    <pattern id="btn_catalog-sk-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--sk-border)" stroke-width="0.6" opacity="var(--grid-op)" />
+    </pattern>
+    <pattern id="btn_catalog-sk-hatch" width="9" height="9" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="var(--sk-prim)" stroke-width="1.35" opacity="0.52" />
+    </pattern>
+    <clipPath id="btn_catalog-outer"><rect x="0" y="0" width="204" height="34" rx="6" /></clipPath>
+    <clipPath id="btn_catalog-cmd"><polygon points="-124.0,0 138.0,0 122.7,34 -139.3,34" /></clipPath><clipPath id="btn_catalog-csk"><polygon points="138.0,0 204,0 204,34 122.7,34" /></clipPath>
+  </defs>
+  <g class="btn-link" clip-path="url(#btn_catalog-outer)">
+    <g clip-path="url(#btn_catalog-cmd)"><rect x="0.75" y="0.75" width="202.5" height="32.5" rx="17" fill="var(--md-panel)" stroke="url(#btn_catalog-md-grad)" stroke-width="1.3" /><g transform="translate(31.2, 10.0)"><path d="M7 1.8L12.5 4.8L7 7.8L1.5 4.8Z" fill="none" stroke="var(--md-prim)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.5 7.6L7 10.6L12.5 7.6M1.5 10.2L7 13.2L12.5 10.2" fill="none" stroke="var(--md-prim)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="51.2" y="21.5" fill="var(--md-text)" font-size="10.5" font-weight="700" textLength="123.5" lengthAdjust="spacingAndGlyphs" class="f-md">CATALOG · 22 BLOCKS</text></g><g clip-path="url(#btn_catalog-csk)"><rect x="1.5" y="1.5" width="201" height="31" rx="5" fill="var(--sk-panel)" fill-opacity="1.0" />
+    <path d="M -0.56 0.92 Q 102.43 2.64 204.68 0.76" stroke="var(--sk-prim)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 0.01 1.39 Q 101.12 2.93 202.89 1.27" stroke="var(--sk-prim)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 202.35 0.82 Q 203.95 15.56 201.73 33.2" stroke="var(--sk-prim)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 202.74 1.12 Q 203.68 17.61 202.24 33.62" stroke="var(--sk-prim)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 203.98 33.45 Q 102.8 34.01 0.64 33.11" stroke="var(--sk-prim)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 204.24 31.7 Q 100.82 33.63 0.97 33.35" stroke="var(--sk-prim)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 0.97 33.44 Q 1.13 17.34 1.09 0.56" stroke="var(--sk-prim)" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 1.43 33.81 Q 1.26 16.19 1.53 0.91" stroke="var(--sk-prim)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.75" /><g transform="translate(31.2, 10.0)"><path d="M7 1.8L12.5 4.8L7 7.8L1.5 4.8Z" fill="none" stroke="var(--sk-acc)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.5 7.6L7 10.6L12.5 7.6M1.5 10.2L7 13.2L12.5 10.2" fill="none" stroke="var(--sk-acc)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="51.2" y="21.5" fill="var(--sk-text)" font-size="10.5" font-weight="700" textLength="123.5" lengthAdjust="spacingAndGlyphs" class="f-sk">CATALOG · 22 BLOCKS</text></g>
+    <line x1="138.0" y1="0.0" x2="122.7" y2="34.0" stroke="var(--seam-halo)" stroke-width="4.2" opacity="0.72" /><line x1="138.0" y1="0.0" x2="122.7" y2="34.0" stroke="url(#btn_catalog-seam2)" stroke-width="2.0" />
+  </g>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 74" width="100%" height="100%">
+  <defs>
+    <style>
+
+    :root {
+      --px-bg: #090d16; --px-panel: #0f172a; --px-border: #1e3a5f;
+      --px-prim: #00e5ff; --px-acc: #ff0055; --px-tert: #9d00ff;
+      --px-text: #f0fdfa; --px-dim: #7dd3fc; --px-ok: #10b981;
+
+      --md-bg: #0f172a; --md-panel: #1e293b; --md-border: #334155;
+      --md-prim: #38bdf8; --md-acc: #818cf8; --md-ok: #10b981;
+      --md-text: #f8fafc; --md-dim: #94a3b8;
+
+      --sk-bg: #16161a; --sk-panel: #202026; --sk-border: #d4d4d8;
+      --sk-prim: #a78bfa; --sk-acc: #6ee7b7; --sk-tert: #fde047;
+      --sk-text: #f3f4f6; --sk-dim: #a1a1aa;
+
+      --seam-halo: #05080f;
+      --scan-op: 0.08;
+      --grid-op: 0.09;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --px-bg: #eff6ff; --px-panel: #dbeafe; --px-border: #60a5fa;
+        --px-prim: #0284c7; --px-acc: #e11d48; --px-tert: #7c3aed;
+        --px-text: #0f172a; --px-dim: #1e40af; --px-ok: #16a34a;
+
+        --md-bg: #f8fafc; --md-panel: #f1f5f9; --md-border: #cbd5e1;
+        --md-prim: #0284c7; --md-acc: #4f46e5; --md-ok: #16a34a;
+        --md-text: #0f172a; --md-dim: #475569;
+
+        --sk-bg: #fffdf7; --sk-panel: #f5f0e6; --sk-border: #3f3f46;
+        --sk-prim: #6d28d9; --sk-acc: #059669; --sk-tert: #d97706;
+        --sk-text: #18181b; --sk-dim: #52525b;
+
+        --seam-halo: #ffffff;
+        --scan-op: 0.05;
+        --grid-op: 0.08;
+      }
+    }
+    .f-px { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+    .f-md { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+    .f-sk { font-family: 'Virgil', 'Architects Daughter', 'Comic Shanns', 'Kalam', 'Chalkboard SE', 'Segoe Print', cursive, sans-serif; }
+    .btn-link { transition: opacity 0.18s ease; }
+    .btn-link:hover { opacity: 0.88; }
+
+    </style>
+    <linearGradient id="prg-seam1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="var(--px-prim)" />
+      <stop offset="100%" stop-color="var(--md-prim)" />
+    </linearGradient>
+    <linearGradient id="prg-seam2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="var(--md-acc)" />
+      <stop offset="100%" stop-color="var(--sk-prim)" />
+    </linearGradient>
+    <linearGradient id="prg-md-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="var(--md-prim)" />
+      <stop offset="100%" stop-color="var(--md-acc)" />
+    </linearGradient>
+    <linearGradient id="prg-sk-tape" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="var(--sk-tert)" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="var(--sk-text)" stop-opacity="0.18" />
+    </linearGradient>
+    <pattern id="prg-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="4" y2="0" stroke="var(--px-prim)" stroke-width="1" opacity="var(--scan-op)" />
+    </pattern>
+    <pattern id="prg-px-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--px-prim)" stroke-width="0.6" opacity="var(--grid-op)" />
+    </pattern>
+    <pattern id="prg-sk-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--sk-border)" stroke-width="0.6" opacity="var(--grid-op)" />
+    </pattern>
+    <pattern id="prg-sk-hatch" width="9" height="9" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="var(--sk-prim)" stroke-width="1.35" opacity="0.52" />
+    </pattern>
+    <clipPath id="prg-outer"><rect x="0" y="0" width="850" height="74" rx="2" /></clipPath>
+    <clipPath id="prg-clip-px"><polygon points="0,0 306,0 282,74 0,74" /></clipPath>
+    <clipPath id="prg-clip-md"><polygon points="306,0 598,0 574,74 282,74" /></clipPath>
+    <clipPath id="prg-clip-sk"><polygon points="598,0 850,0 850,74 574,74" /></clipPath>
+  </defs>
+  <g clip-path="url(#prg-outer)">
+    <g clip-path="url(#prg-clip-px)"><rect x="2" y="2" width="846" height="70" fill="var(--px-panel)" stroke="var(--px-border)" stroke-width="1.5" /><rect x="2" y="2" width="846" height="70" fill="url(#prg-scan)" /><rect x="2" y="2" width="6" height="6" fill="var(--px-prim)" /><rect x="2" y="66" width="6" height="6" fill="var(--px-acc)" /><rect x="18" y="15" width="7" height="7" fill="var(--px-prim)" /><text x="31" y="23" fill="var(--px-prim)" font-size="11.5" font-weight="700" textLength="396" lengthAdjust="spacingAndGlyphs" class="f-px">UNIVERSAL CUSTOMIZATION SYSTEM // TIER 1 COMPLETE</text><rect x="17" y="34" width="816" height="14" fill="var(--px-bg)" stroke="var(--px-border)" stroke-width="1" /><rect x="18.0" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="43.5" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="69.0" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="94.5" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="120.0" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="145.5" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="171.0" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="196.5" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="222.0" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="247.5" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="273.0" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="298.5" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="324.0" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="349.5" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="375.0" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="400.5" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="426.0" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="451.5" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="477.0" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="502.5" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="528.0" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="553.5" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="579.0" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="604.5" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="630.0" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="655.5" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="681.0" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="706.5" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="732.0" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="757.5" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="783.0" y="35" width="23.5" height="12" fill="var(--px-prim)" /><rect x="808.5" y="35" width="23.5" height="12" fill="var(--px-acc)" /><text x="18" y="61" fill="var(--px-dim)" font-size="10.2" font-weight="700" textLength="470" lengthAdjust="spacingAndGlyphs" class="f-px">PIXEL HUD · MODERN CLEAN · SKETCH EXCALIDRAW · 22 BLOCKS · 5 THEMES</text></g>
+    <g clip-path="url(#prg-clip-md)"><rect x="2" y="2" width="846" height="70" rx="12" fill="var(--md-bg)" stroke="var(--md-border)" stroke-width="1.2" /><text x="31" y="23" fill="var(--md-text)" font-size="11.5" font-weight="700" textLength="396" lengthAdjust="spacingAndGlyphs" class="f-md">UNIVERSAL CUSTOMIZATION SYSTEM // TIER 1 COMPLETE</text><rect x="18" y="35" width="814" height="12" rx="6" fill="var(--md-panel)" stroke="var(--md-border)" stroke-width="1" /><rect x="18" y="35" width="814" height="12" rx="6" fill="url(#prg-md-grad)" /><text x="18" y="61" fill="var(--md-dim)" font-size="10.2" font-weight="500" textLength="470" lengthAdjust="spacingAndGlyphs" class="f-md">PIXEL HUD · MODERN CLEAN · SKETCH EXCALIDRAW · 22 BLOCKS · 5 THEMES</text></g>
+    <g clip-path="url(#prg-clip-sk)"><rect x="2" y="2" width="846" height="70" rx="6" fill="var(--sk-bg)" fill-opacity="1.0" />
+    <path d="M 1.61 1.18 Q 426.73 0.84 849.13 2.11" stroke="var(--sk-border)" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M -0.17 1.71 Q 425.96 2.39 849.56 2.44" stroke="var(--sk-border)" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 848.53 1.51 Q 846.97 36.68 848.05 74.02" stroke="var(--sk-border)" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 848.78 -0.26 Q 848.29 36.71 848.4 74.28" stroke="var(--sk-border)" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 848.31 71.29 Q 423.33 71.04 1.41 70.98" stroke="var(--sk-border)" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 848.91 71.79 Q 425.79 72.22 -0.33 71.55" stroke="var(--sk-border)" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 2.41 74.38 Q 2.94 38.65 2.39 1.37" stroke="var(--sk-border)" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 2.69 72.65 Q 0.71 38.02 2.67 -0.37" stroke="var(--sk-border)" stroke-width="1.19" stroke-linecap="round" fill="none" opacity="0.75" /><text x="31" y="23" fill="var(--sk-prim)" font-size="11.5" font-weight="700" textLength="396" lengthAdjust="spacingAndGlyphs" class="f-sk">UNIVERSAL CUSTOMIZATION SYSTEM // TIER 1 COMPLETE</text><path d="M 761.6,14.1 L 764.5,22.9 L 757.9,17.2 L 766.8,17.9 L 758.8,22.2 L 761.8,14.7" stroke="var(--sk-tert)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="var(--sk-tert)" /><rect x="774" y="9" width="58" height="20" rx="4" fill="var(--sk-panel)" fill-opacity="1.0" />
+    <path d="M 773.66 10.14 Q 803.66 10.37 832.76 9.24" stroke="var(--sk-acc)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 773.89 8.35 Q 801.93 10.24 833.17 9.55" stroke="var(--sk-acc)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 832.83 6.9 Q 832.91 20.62 831.93 30.41" stroke="var(--sk-acc)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 831.1 7.48 Q 830.73 20.04 832.31 30.69" stroke="var(--sk-acc)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 834.18 28.25 Q 803.61 30.32 772.18 28.66" stroke="var(--sk-acc)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 832.38 28.76 Q 801.97 30.28 772.7 29.08" stroke="var(--sk-acc)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 774.91 28.99 Q 774.21 19.92 772.91 7.38" stroke="var(--sk-acc)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 773.17 29.55 Q 773.3 17.73 773.49 7.87" stroke="var(--sk-acc)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" /><text x="803" y="23" fill="var(--sk-acc)" font-size="10.5" font-weight="700" text-anchor="middle" class="f-sk">100%</text><rect x="18" y="35" width="814" height="12" rx="4" fill="var(--sk-panel)" fill-opacity="1.0" />
+    <path d="M 16.68 35.15 Q 424.3 35.01 831.94 34.41" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 17.1 35.48 Q 425.02 34.45 832.51 34.89" stroke="var(--sk-border)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 832.01 34.48 Q 830.22 39.93 831.57 48.04" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 832.36 34.74 Q 832.89 41.32 832.01 48.39" stroke="var(--sk-border)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 833.81 45.88 Q 424.93 47.64 18.04 46.12" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 832.09 46.47 Q 424.52 45.95 16.27 46.65" stroke="var(--sk-border)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 18.38 48.85 Q 18.86 42.57 18.32 34.79" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 18.66 47.12 Q 16.77 42.08 18.61 33.07" stroke="var(--sk-border)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" /><rect x="18" y="35" width="814" height="12" rx="3" fill="url(#prg-sk-hatch)" /><text x="18" y="61" fill="var(--sk-dim)" font-size="10.5" textLength="470" lengthAdjust="spacingAndGlyphs" class="f-sk">PIXEL HUD · MODERN CLEAN · SKETCH EXCALIDRAW · 22 BLOCKS · 5 THEMES</text><text x="832" y="61" fill="var(--sk-dim)" font-size="10.5" text-anchor="end" class="f-sk">0% — 50% — 100%</text></g>
+    <line x1="306.0" y1="0.0" x2="282.0" y2="74.0" stroke="var(--seam-halo)" stroke-width="5.0" opacity="0.72" /><line x1="306.0" y1="0.0" x2="282.0" y2="74.0" stroke="url(#prg-seam1)" stroke-width="2.0" />
+    <line x1="598.0" y1="0.0" x2="574.0" y2="74.0" stroke="var(--seam-halo)" stroke-width="5.0" opacity="0.72" /><line x1="598.0" y1="0.0" x2="574.0" y2="74.0" stroke="url(#prg-seam2)" stroke-width="2.0" />
+  </g>
+</svg>

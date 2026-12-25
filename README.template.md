@@ -4,25 +4,13 @@
 
 <div align="center">
 
-<!-- readme-kit:header style="pixel" theme="cyberpunk" primary="#00E5FF" accent="#FF0055" tertiary="#9D00FF" title="README KIT" subtitle="UNIVERSAL DESIGN SYSTEM FOR GITHUB REPOSITORIES & PROFILES" spec1="DUAL TARGET: REPOSITORIES // DEVELOPER PROFILES" spec2="MULTI-STYLE: RETRO-PIXEL // MODERN CLEAN // SKETCH" spec3="FULL SUITE: ONLINE WASM STUDIO // COMPILER // MCP" tag="v5.2.0 STABLE" out="assets/generated/header-readme.svg" -->
+<img src="assets/custom/readme-hero.svg" width="100%" alt="README KIT — Pixel · Modern · Sketch" />
 
 <br/><br/>
 
-<!-- readme-kit:chip style="pixel" theme="cyberpunk" type="pulse" text="🌐 ИНТЕРАКТИВНЫЙ САЙТ / ДЕМО" href="https://kazinagg.github.io/readme-kit/" out="assets/generated/chip-readme-demo.svg" -->
-&nbsp;&nbsp;
-<!-- readme-kit:chip style="pixel" theme="cyberpunk" type="pulse" text="▶ ONLINE STUDIO (WASM)" href="https://kazinagg.github.io/readme-kit/studio/" out="assets/generated/chip-readme-studio.svg" -->
-&nbsp;&nbsp;
-<!-- readme-kit:chip style="pixel" theme="cyberpunk" type="closed" text="[DOCS] КАТАЛОГ СТИЛЕЙ И БЛОКОВ" href="CATALOG.md" out="assets/generated/chip-readme-catalog.svg" -->
-&nbsp;&nbsp;
-<!-- readme-kit:chip style="pixel" theme="cyberpunk" type="closed" text="[SPEC] СИСТЕМА КАСТОМИЗАЦИИ" href="EXAMPLES.md" out="assets/generated/chip-readme-examples.svg" -->
-&nbsp;&nbsp;
-<!-- readme-kit:chip style="pixel" theme="cyberpunk" type="pulse" text="● v5.2.0 STABLE" href="#top" out="assets/generated/chip-readme-version.svg" -->
-&nbsp;&nbsp;
-<!-- readme-kit:chip style="pixel" theme="cyberpunk" type="closed" github="stars" repo="Kazinagg/readme-kit" out="assets/generated/chip-readme-stars.svg" -->
-&nbsp;&nbsp;
-<!-- readme-kit:chip style="pixel" theme="cyberpunk" type="closed" github="forks" repo="Kazinagg/readme-kit" out="assets/generated/chip-readme-forks.svg" -->
-&nbsp;&nbsp;
-<!-- readme-kit:chip style="pixel" theme="cyberpunk" type="pulse" github="license" repo="Kazinagg/readme-kit" out="assets/generated/chip-readme-license.svg" -->
+<a href="https://kazinagg.github.io/readme-kit/"><img src="assets/custom/btn-demo.svg" alt="LIVE DEMO" /></a>&nbsp;<a href="https://kazinagg.github.io/readme-kit/studio/"><img src="assets/custom/btn-studio.svg" alt="ONLINE STUDIO" /></a>&nbsp;<a href="CATALOG.md"><img src="assets/custom/btn-catalog.svg" alt="CATALOG · 22 BLOCKS" /></a>&nbsp;<a href="EXAMPLES.md"><img src="assets/custom/btn-examples.svg" alt="EXAMPLES &amp; SPEC" /></a>
+<br/>
+<a href="#top"><img src="assets/custom/btn-version.svg" alt="v7.0 MULTI-STYLE" /></a>&nbsp;<a href="https://github.com/Kazinagg/readme-kit/stargazers"><img src="assets/custom/btn-stars.svg" alt="GITHUB STARS" /></a>&nbsp;<a href="https://github.com/Kazinagg/readme-kit/network/members"><img src="assets/custom/btn-forks.svg" alt="FORKS" /></a>&nbsp;<a href="LICENSE"><img src="assets/custom/btn-license.svg" alt="LICENSE: MIT" /></a>
 
 <br/><br/>
 
@@ -34,16 +22,11 @@
 
 ## 01 // Телеметрия системы (System Telemetry)
 
-<!-- readme-kit:metrics style="pixel" theme="cyberpunk" out="assets/generated/metrics-readme.svg" -->
-- label="CUSTOMIZATION" value="3 STYLES" delta="Pixel, Modern, Sketch" trend="up"
-- label="THEME PRESETS" value="20+ PRESETS" delta="Adaptive Dark/Light" trend="up"
-- label="TEST SUITE" value="207 PASS" status="100% GREEN"
-- label="RUNTIME DEPS" value="0 EXT" status="STD-LIB + WASM"
-<!-- /readme-kit:metrics -->
+<img src="assets/custom/readme-telemetry.svg" width="100%" alt="System Telemetry — 3 Styles, 22 Blocks, 227 Pass, 0 Ext Deps" />
 
 <br/>
 
-<!-- readme-kit:progress style="pixel" theme="cyberpunk" value="100" label="UNIVERSAL CUSTOMIZATION SYSTEM & DESIGN ENGINE COMPLETE" sub="MULTI-STYLE ARCHITECTURE // STAR CHART // DOSSIER // STUDIO // MCP" out="assets/generated/progress-readme.svg" -->
+<img src="assets/custom/readme-progress.svg" width="100%" alt="Universal Customization System — 100% Complete" />
 
 <br/>
 

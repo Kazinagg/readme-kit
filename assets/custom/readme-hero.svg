@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 220" width="100%" height="100%">
+  <defs>
+    <style>
+
+    :root {
+      --px-bg: #090d16; --px-panel: #0f172a; --px-border: #1e3a5f;
+      --px-prim: #00e5ff; --px-acc: #ff0055; --px-tert: #9d00ff;
+      --px-text: #f0fdfa; --px-dim: #7dd3fc; --px-ok: #10b981;
+
+      --md-bg: #0f172a; --md-panel: #1e293b; --md-border: #334155;
+      --md-prim: #38bdf8; --md-acc: #818cf8; --md-ok: #10b981;
+      --md-text: #f8fafc; --md-dim: #94a3b8;
+
+      --sk-bg: #16161a; --sk-panel: #202026; --sk-border: #d4d4d8;
+      --sk-prim: #a78bfa; --sk-acc: #6ee7b7; --sk-tert: #fde047;
+      --sk-text: #f3f4f6; --sk-dim: #a1a1aa;
+
+      --seam-halo: #05080f;
+      --scan-op: 0.08;
+      --grid-op: 0.09;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --px-bg: #eff6ff; --px-panel: #dbeafe; --px-border: #60a5fa;
+        --px-prim: #0284c7; --px-acc: #e11d48; --px-tert: #7c3aed;
+        --px-text: #0f172a; --px-dim: #1e40af; --px-ok: #16a34a;
+
+        --md-bg: #f8fafc; --md-panel: #f1f5f9; --md-border: #cbd5e1;
+        --md-prim: #0284c7; --md-acc: #4f46e5; --md-ok: #16a34a;
+        --md-text: #0f172a; --md-dim: #475569;
+
+        --sk-bg: #fffdf7; --sk-panel: #f5f0e6; --sk-border: #3f3f46;
+        --sk-prim: #6d28d9; --sk-acc: #059669; --sk-tert: #d97706;
+        --sk-text: #18181b; --sk-dim: #52525b;
+
+        --seam-halo: #ffffff;
+        --scan-op: 0.05;
+        --grid-op: 0.08;
+      }
+    }
+    .f-px { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+    .f-md { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+    .f-sk { font-family: 'Virgil', 'Architects Daughter', 'Comic Shanns', 'Kalam', 'Chalkboard SE', 'Segoe Print', cursive, sans-serif; }
+    .btn-link { transition: opacity 0.18s ease; }
+    .btn-link:hover { opacity: 0.88; }
+
+    </style>
+    <linearGradient id="hero-seam1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="var(--px-prim)" />
+      <stop offset="100%" stop-color="var(--md-prim)" />
+    </linearGradient>
+    <linearGradient id="hero-seam2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="var(--md-acc)" />
+      <stop offset="100%" stop-color="var(--sk-prim)" />
+    </linearGradient>
+    <linearGradient id="hero-md-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="var(--md-prim)" />
+      <stop offset="100%" stop-color="var(--md-acc)" />
+    </linearGradient>
+    <linearGradient id="hero-sk-tape" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="var(--sk-tert)" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="var(--sk-text)" stop-opacity="0.18" />
+    </linearGradient>
+    <pattern id="hero-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="4" y2="0" stroke="var(--px-prim)" stroke-width="1" opacity="var(--scan-op)" />
+    </pattern>
+    <pattern id="hero-px-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--px-prim)" stroke-width="0.6" opacity="var(--grid-op)" />
+    </pattern>
+    <pattern id="hero-sk-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--sk-border)" stroke-width="0.6" opacity="var(--grid-op)" />
+    </pattern>
+    <pattern id="hero-sk-hatch" width="9" height="9" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="var(--sk-prim)" stroke-width="1.35" opacity="0.52" />
+    </pattern>
+    <clipPath id="hero-clip-outer">
+      <rect x="0" y="0" width="850" height="220" rx="2" />
+    </clipPath>
+    <clipPath id="hero-clip-px">
+      <polygon points="0,0 306,0 242,220 0,220" />
+    </clipPath>
+    <clipPath id="hero-clip-md">
+      <polygon points="306,0 604,0 540,220 242,220" />
+    </clipPath>
+    <clipPath id="hero-clip-sk">
+      <polygon points="604,0 850,0 850,220 540,220" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#hero-clip-outer)">
+    <g clip-path="url(#hero-clip-px)">
+      <rect x="2" y="2" width="846" height="216" fill="var(--px-bg)" stroke="var(--px-border)" stroke-width="1.5" /><rect x="2" y="2" width="846" height="216" fill="url(#hero-px-grid)" /><rect x="2" y="2" width="846" height="216" fill="url(#hero-scan)" /><path d="M 2 22 L 2 2 L 22 2" fill="none" stroke="var(--px-prim)" stroke-width="3" /><path d="M 2 198 L 2 218 L 22 218" fill="none" stroke="var(--px-acc)" stroke-width="3" /><g transform="translate(34, 152)" opacity="0.45"><circle cx="0" cy="0" r="20" fill="none" stroke="var(--px-prim)" stroke-width="1" stroke-dasharray="3 2" /><circle cx="0" cy="0" r="10" fill="none" stroke="var(--px-prim)" stroke-width="0.9" /><line x1="-22" y1="0" x2="22" y2="0" stroke="var(--px-prim)" stroke-width="0.7" /><line x1="0" y1="-22" x2="0" y2="22" stroke="var(--px-prim)" stroke-width="0.7" /><path d="M 0 0 L 14 -14 A 20 20 0 0 1 20 0 Z" fill="var(--px-prim)" opacity="0.32" /></g><rect x="22" y="18" width="166" height="22" fill="var(--px-panel)" stroke="var(--px-prim)" stroke-width="1.2" /><rect x="30" y="26" width="6" height="6" fill="var(--px-acc)" /><text x="44" y="33" fill="var(--px-prim)" font-size="10.5" font-weight="700" letter-spacing="0.06em" class="f-px">01 // PIXEL HUD</text><rect x="34" y="172" width="176" height="24" fill="var(--px-panel)" stroke="var(--px-border)" stroke-width="1.2" /><line x1="34" y1="172" x2="42" y2="172" stroke="var(--px-prim)" stroke-width="2" /><line x1="202" y1="196" x2="210" y2="196" stroke="var(--px-acc)" stroke-width="2" /><text x="122" y="188" fill="var(--px-dim)" font-size="10" font-weight="700" text-anchor="middle" class="f-px">22 BLOCKS · 0 DEPS</text><text x="429" y="118" text-anchor="middle" font-size="56" font-weight="900" textLength="500" lengthAdjust="spacingAndGlyphs" fill="var(--px-acc)" opacity="0.85" class="f-px">README KIT</text><text x="427" y="116" text-anchor="middle" font-size="56" font-weight="900" textLength="500" lengthAdjust="spacingAndGlyphs" fill="var(--px-tert)" opacity="0.7" class="f-px">README KIT</text><text x="425" y="114" text-anchor="middle" font-size="56" font-weight="900" textLength="500" lengthAdjust="spacingAndGlyphs" fill="var(--px-prim)" class="f-px">README KIT</text><text x="425" y="145" text-anchor="middle" font-size="12" font-weight="700" textLength="600" lengthAdjust="spacingAndGlyphs" fill="var(--px-text)" opacity="0.9" class="f-px">UNIVERSAL DESIGN SYSTEM FOR GITHUB REPOSITORIES &amp; PROFILES</text>
+    </g>
+    <g clip-path="url(#hero-clip-md)">
+      <rect x="2" y="2" width="846" height="216" rx="14" fill="var(--md-bg)" stroke="var(--md-border)" stroke-width="1.2" /><ellipse cx="425" cy="95" rx="220" ry="95" fill="var(--md-prim)" opacity="0.08" /><ellipse cx="500" cy="145" rx="180" ry="70" fill="var(--md-acc)" opacity="0.07" /><line x1="250" y1="2" x2="604" y2="2" stroke="url(#hero-md-grad)" stroke-width="2.5" /><line x1="242" y1="218" x2="540" y2="218" stroke="url(#hero-md-grad)" stroke-width="1.4" opacity="0.55" /><rect x="348" y="18" width="154" height="22" rx="11" fill="var(--md-panel)" stroke="var(--md-border)" stroke-width="1" /><circle cx="364" cy="29" r="3.5" fill="var(--md-ok)" /><text x="431" y="33" fill="var(--md-text)" font-size="10.5" font-weight="700" text-anchor="middle" letter-spacing="0.04em" class="f-md">02 · MODERN CLEAN</text><rect x="292" y="172" width="232" height="24" rx="12" fill="var(--md-panel)" stroke="var(--md-prim)" stroke-width="1" opacity="0.95" /><text x="408" y="188" fill="var(--md-prim)" font-size="10.2" font-weight="700" text-anchor="middle" letter-spacing="0.03em" class="f-md">3 STYLES × 5 THEMES · AUTO DARK/LIGHT</text><line x1="312" y1="126" x2="512" y2="126" stroke="url(#hero-md-grad)" stroke-width="1.6" opacity="0.55" stroke-linecap="round" /><text x="425" y="114" text-anchor="middle" font-size="56" font-weight="800" textLength="500" lengthAdjust="spacingAndGlyphs" fill="var(--md-text)" class="f-md">README KIT</text><text x="425" y="145" text-anchor="middle" font-size="12" font-weight="600" textLength="600" lengthAdjust="spacingAndGlyphs" fill="var(--md-dim)" class="f-md">UNIVERSAL DESIGN SYSTEM FOR GITHUB REPOSITORIES &amp; PROFILES</text>
+    </g>
+    <g clip-path="url(#hero-clip-sk)">
+      <rect x="2" y="2" width="846" height="216" rx="8" fill="var(--sk-bg)" /><rect x="2" y="2" width="846" height="216" rx="8" fill="url(#hero-sk-grid)" /><polygon points="620 55, 845 2, 845 48, 660 80" fill="url(#hero-sk-hatch)" opacity="0.22" /><path d="M 2.49 2.06 Q 424.74 3.45 849.11 4.09" stroke="var(--sk-border)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 0.73 2.61 Q 424.67 2.1 849.35 2.31" stroke="var(--sk-border)" stroke-width="1.27" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 846.11 1.09 Q 848.53 108.65 847.08 219.05" stroke="var(--sk-border)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 846.65 1.53 Q 848.11 110.54 847.42 219.3" stroke="var(--sk-border)" stroke-width="1.27" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 847.35 216.32 Q 423.51 216.22 2.62 216.19" stroke="var(--sk-border)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 847.94 216.82 Q 425.65 217.08 0.84 216.71" stroke="var(--sk-border)" stroke-width="1.27" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 3.62 219.59 Q 3.17 110.88 2.15 1.13" stroke="var(--sk-border)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 3.85 217.81 Q 2.33 108.76 2.68 1.56" stroke="var(--sk-border)" stroke-width="1.27" stroke-linecap="round" fill="none" opacity="0.75" /><polygon points="776 -4, 862 42, 846 62, 756 14" fill="url(#hero-sk-tape)" stroke="var(--sk-tert)" stroke-width="0.7" opacity="0.9" /><path d="M 789.5,66.0 L 794.2,80.2 L 783.0,71.2 L 797.6,71.9 L 785.0,79.5 L 789.7,66.7" stroke="var(--sk-tert)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="var(--sk-tert)" /><path d="M 615.6,56.8 L 618.8,66.2 L 611.7,60.1 L 621.2,60.8 L 612.7,65.5 L 615.9,57.5" stroke="var(--sk-acc)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path d="M 765.3 120.0 Q 764.3 121.65 763.3 123.3 Q 761.65 125.25 760.0 127.2 Q 757.65 125.95 755.3 124.7 Q 754.5999999999999 122.35 753.9 120.0 Q 755.0 118.05 756.1 116.1 Q 758.05 115.55 760.0 115.0 Q 762.6 114.9 765.2 114.8 Q 766.05 117.4 766.9 120.0 Q 766.15 121.0 765.4 122.0" stroke="var(--sk-prim)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none" /><rect x="682" y="17" width="144" height="24" rx="5" fill="var(--sk-panel)" fill-opacity="1.0" />
+    <path d="M 680.66 17.53 Q 752.35 16.06 827.09 17.17" stroke="var(--sk-prim)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 681.01 17.79 Q 754.78 17.21 827.51 17.49" stroke="var(--sk-prim)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 826.62 16.7 Q 827.48 27.59 826.9 41.37" stroke="var(--sk-prim)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 826.86 14.92 Q 827.16 29.59 825.16 41.94" stroke="var(--sk-prim)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 827.08 41.16 Q 753.76 41.47 680.15 41.02" stroke="var(--sk-prim)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 827.5 41.48 Q 753.65 40.08 680.6 41.38" stroke="var(--sk-prim)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 681.01 41.89 Q 682.08 29.79 682.64 16.72" stroke="var(--sk-prim)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 681.57 42.35 Q 681.4 27.83 682.87 14.93" stroke="var(--sk-prim)" stroke-width="1.02" stroke-linecap="round" fill="none" opacity="0.75" /><text x="754" y="33" fill="var(--sk-prim)" font-size="11" font-weight="700" text-anchor="middle" class="f-sk">★ 03 // SKETCH</text><rect x="592" y="171" width="224" height="26" rx="5" fill="var(--sk-panel)" fill-opacity="1.0" />
+    <path d="M 591.38 172.15 Q 705.01 172.72 817.52 171.7" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 591.6 170.36 Q 702.65 171.96 817.84 171.92" stroke="var(--sk-border)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 817.19 168.96 Q 815.05 183.77 815.5 198.27" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 815.39 169.47 Q 816.22 183.65 815.96 198.64" stroke="var(--sk-border)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 818.0 198.17 Q 703.55 197.26 591.36 198.13" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 818.22 196.38 Q 703.82 196.25 591.58 196.34" stroke="var(--sk-border)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" />
+    <path d="M 592.09 198.86 Q 593.36 182.47 590.87 169.05" stroke="var(--sk-border)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 592.43 199.11 Q 593.25 184.68 591.46 169.54" stroke="var(--sk-border)" stroke-width="0.94" stroke-linecap="round" fill="none" opacity="0.75" /><text x="704" y="188" fill="var(--sk-dim)" font-size="10.8" font-weight="600" text-anchor="middle" class="f-sk">CLI · WASM STUDIO · MCP</text><path d="M 570.15 127.7 Q 626.41 126.24 685.34 124.09" stroke="var(--sk-acc)" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="1.0" />
+    <path d="M 570.54 127.98 Q 626.85 125.18 683.25 124.69" stroke="var(--sk-acc)" stroke-width="2.04" stroke-linecap="round" fill="none" opacity="0.75" /><text x="427" y="116" text-anchor="middle" font-size="56" font-weight="700" textLength="500" lengthAdjust="spacingAndGlyphs" fill="var(--sk-prim)" opacity="0.32" class="f-sk">README KIT</text><text x="425" y="114" text-anchor="middle" font-size="56" font-weight="700" textLength="500" lengthAdjust="spacingAndGlyphs" fill="var(--sk-text)" class="f-sk">README KIT</text><text x="425" y="145" text-anchor="middle" font-size="12" font-weight="600" textLength="600" lengthAdjust="spacingAndGlyphs" fill="var(--sk-dim)" class="f-sk">UNIVERSAL DESIGN SYSTEM FOR GITHUB REPOSITORIES &amp; PROFILES</text>
+    </g>
+    <!-- Diagonal style seams -->
+    <line x1="306.0" y1="0.0" x2="242.0" y2="220.0" stroke="var(--seam-halo)" stroke-width="6.0" opacity="0.72" /><line x1="306.0" y1="0.0" x2="242.0" y2="220.0" stroke="url(#hero-seam1)" stroke-width="2.2" />
+    <line x1="604.0" y1="0.0" x2="540.0" y2="220.0" stroke="var(--seam-halo)" stroke-width="6.0" opacity="0.72" /><line x1="604.0" y1="0.0" x2="540.0" y2="220.0" stroke="url(#hero-seam2)" stroke-width="2.2" />
+  </g>
+</svg>
